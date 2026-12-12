@@ -1,0 +1,557 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_policies": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_policies": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_policies": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-result-key-order",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_policies": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-api-stdout-diagnostic",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_policies": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-bounded-per-call-work",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: reimbursement.js"
+        },
+        "test_invalid_policies": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: reimbursement.js"
+        },
+        "test_invalid_requests": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: reimbursement.js"
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: reimbursement.js"
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: reimbursement.js"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_policies": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 65, in test_receipt_cutoff_and_presence\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 36, in good\n    assert result.returncode == 0, result.stderr.decode(errors=\"replace\")\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: node:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'approved'\n- 'denied'\n\n    at [eval]:10:8\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 'approved',\n  expected: 'denied',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n\n"
+        }
+      },
+      "id": "receipt-cutoff-exclusive",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_policies": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_invalid_requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 54, in test_outcomes_reasons_order\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 36, in good\n    assert result.returncode == 0, result.stderr.decode(errors=\"replace\")\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: node:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at [eval]:11:41\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n\n"
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "denied-claim-paid",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 92, in test_immutable_quiet_and_exit\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 37, in good\n    assert result.stderr == b\"\"\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_invalid_policies": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 84, in test_invalid_policies\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 37, in good\n    assert result.stderr == b\"\"\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_invalid_requests": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 75, in test_invalid_requests\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 37, in good\n    assert result.stderr == b\"\"\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 54, in test_outcomes_reasons_order\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 37, in good\n    assert result.stderr == b\"\"\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 65, in test_receipt_cutoff_and_presence\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 37, in good\n    assert result.stderr == b\"\"\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      },
+      "id": "api-writes-stderr",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_immutable_quiet_and_exit": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 92, in test_immutable_quiet_and_exit\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 36, in good\n    assert result.returncode == 0, result.stderr.decode(errors=\"replace\")\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: node:vm:149\n    return ReflectApply(super.runInContext, this, args);\n           ^\n\nError: Script execution timed out after 10000ms\n    at Script.runInContext (node:vm:149:12)\n    at Script.runInNewContext (node:vm:154:17)\n    at Object.runInNewContext (node:vm:310:38)\n    at f ([eval]:4:23)\n    at [eval]:10:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30) {\n  code: 'ERR_SCRIPT_EXECUTION_TIMEOUT'\n}\n\nNode.js v22.23.3\n\n"
+        },
+        "test_invalid_policies": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 84, in test_invalid_policies\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 36, in good\n    assert result.returncode == 0, result.stderr.decode(errors=\"replace\")\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: node:assert:602\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The validation function is expected to return \"true\". Received false\n\nCaught error:\n\nError: Script execution timed out after 10000ms\n    at [eval]:12:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: Error: Script execution timed out after 10000ms\n      at Script.runInContext (node:vm:149:12)\n      at Script.runInNewContext (node:vm:154:17)\n      at Object.runInNewContext (node:vm:310:38)\n      at f ([eval]:4:23)\n      at [eval]:12:20\n      at getActual (node:assert:609:5)\n      at Function.throws (node:assert:757:24)\n      at [eval]:12:9\n      at runScriptInThisContext (node:internal/vm:209:10)\n      at node:internal/process/execution:446:12 {\n    code: 'ERR_SCRIPT_EXECUTION_TIMEOUT'\n  },\n  expected: [Function (anonymous)],\n  operator: 'throws',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n\n"
+        },
+        "test_invalid_requests": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 75, in test_invalid_requests\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 36, in good\n    assert result.returncode == 0, result.stderr.decode(errors=\"replace\")\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: node:assert:602\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The validation function is expected to return \"true\". Received false\n\nCaught error:\n\nError: Script execution timed out after 10000ms\n    at [eval]:13:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: Error: Script execution timed out after 10000ms\n      at Script.runInContext (node:vm:149:12)\n      at Script.runInNewContext (node:vm:154:17)\n      at Object.runInNewContext (node:vm:310:38)\n      at f ([eval]:4:23)\n      at [eval]:13:20\n      at getActual (node:assert:609:5)\n      at Function.throws (node:assert:757:24)\n      at [eval]:13:9\n      at runScriptInThisContext (node:internal/vm:209:10)\n      at node:internal/process/execution:446:12 {\n    code: 'ERR_SCRIPT_EXECUTION_TIMEOUT'\n  },\n  expected: [Function (anonymous)],\n  operator: 'throws',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n\n"
+        },
+        "test_outcomes_reasons_order": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 54, in test_outcomes_reasons_order\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 36, in good\n    assert result.returncode == 0, result.stderr.decode(errors=\"replace\")\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: node:vm:149\n    return ReflectApply(super.runInContext, this, args);\n           ^\n\nError: Script execution timed out after 10000ms\n    at Script.runInContext (node:vm:149:12)\n    at Script.runInNewContext (node:vm:154:17)\n    at Object.runInNewContext (node:vm:310:38)\n    at f ([eval]:4:23)\n    at [eval]:9:18\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30) {\n  code: 'ERR_SCRIPT_EXECUTION_TIMEOUT'\n}\n\nNode.js v22.23.3\n\n"
+        },
+        "test_receipt_cutoff_and_presence": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 65, in test_receipt_cutoff_and_presence\n    self.run_js(\"\"\"\n  File \"/evaluator/native_tests.py\", line 51, in run_js\n    good(command([\"node\", \"-e\", self.BASE + code]))\n  File \"/evaluator/native_tests.py\", line 36, in good\n    assert result.returncode == 0, result.stderr.decode(errors=\"replace\")\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: node:vm:149\n    return ReflectApply(super.runInContext, this, args);\n           ^\n\nError: Script execution timed out after 10000ms\n    at Script.runInContext (node:vm:149:12)\n    at Script.runInNewContext (node:vm:154:17)\n    at Object.runInNewContext (node:vm:310:38)\n    at f ([eval]:4:23)\n    at [eval]:9:14\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30) {\n  code: 'ERR_SCRIPT_EXECUTION_TIMEOUT'\n}\n\nNode.js v22.23.3\n\n"
+        }
+      },
+      "id": "single-call-exceeds-ten-seconds",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "e76f843854d66bf5cbc0cc7e0b3adcc1b12e54f79f29531835877dcbfd33ac8e",
+  "package_id": "task-3c57d66953d17c766e57",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 31976,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "Actual old rejections of harmless result property order, stdout-only API diagnostics and 110ms bounded individual work remain preserved. Field sets are no longer ordered artificially; the explicit stderr restriction remains. The old 100-call/ten-second aggregate condition was not the source's individual-call limit. Each call now receives a real ten-second Node VM deadline, while the complete 55-call plan has sufficient outer budgets. Quiet module loading and direct no-CLI behavior remain tested.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite functional and timing checks on the supplied clarified input, not a financial-policy authority, historical R5/R6 result or independent reviewer qualification.",
+    "privacy": "Complete selected task, reference, native tests, check plan and metadata were read. Employee label E1, purpose Train and monetary/currency fixtures are authored examples rather than participant identities; no native source ID, personal host path, actual credential or private crosswalk is included.",
+    "runtime": "A dependency-free Node.js library plus standard-library Python checker in the pinned official Node 22.23.3/Python 3.11.2 image. All ten controls passed actual native and installed-wheel cold reproduction. The bounded-work equivalent passes; the over-deadline negative is rejected with the actual ERR_SCRIPT_EXECUTION_TIMEOUT after 10000ms, not merely an unexplained nonzero exit. Real non-root write/hidden-host-read denial and zero author-workspace reads were verified.",
+    "source_resolution": "The complete request and six actual user clarifications specify the callable CommonJS API, exact result fields, ordered complete reason codes, denial precedence and payment, inclusive receipt threshold including zero, strict request/policy types and safe integers, cleaned currency/text, explicit-undefined receipt rejection, unchanged inputs, no stderr, bounded individual calls and ordinary process exit. Request, clarification roles/content hashes and complete reference bytes were replayed against original bindings."
+  }
+}

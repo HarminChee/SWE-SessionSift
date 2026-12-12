@@ -1,0 +1,170 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_outcomes_reasons_order",
+      "id": "test_outcomes_reasons_order",
+      "quote": "can you change reimbursement.js so I can load it with `require('./reimbursement.js')`? I need a function called `assessReimbursement(request, policy)`. The request has employeeId, purpose, amountCents, currency, and sometimes receiptProvided. The policy has maxAmountCents, receiptRequiredFromCents, and allowedCurrencies. It should say approved, partial, or denied, how much gets paid, and any reason codes. No CLI please, it gets checked by pytest."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_receipt_cutoff_and_presence",
+      "id": "test_receipt_cutoff_and_presence",
+      "quote": "can you change reimbursement.js so I can load it with `require('./reimbursement.js')`? I need a function called `assessReimbursement(request, policy)`. The request has employeeId, purpose, amountCents, currency, and sometimes receiptProvided. The policy has maxAmountCents, receiptRequiredFromCents, and allowedCurrencies. It should say approved, partial, or denied, how much gets paid, and any reason codes. No CLI please, it gets checked by pytest."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_invalid_requests",
+      "id": "test_invalid_requests",
+      "quote": "can you change reimbursement.js so I can load it with `require('./reimbursement.js')`? I need a function called `assessReimbursement(request, policy)`. The request has employeeId, purpose, amountCents, currency, and sometimes receiptProvided. The policy has maxAmountCents, receiptRequiredFromCents, and allowedCurrencies. It should say approved, partial, or denied, how much gets paid, and any reason codes. No CLI please, it gets checked by pytest."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_invalid_policies",
+      "id": "test_invalid_policies",
+      "quote": "can you change reimbursement.js so I can load it with `require('./reimbursement.js')`? I need a function called `assessReimbursement(request, policy)`. The request has employeeId, purpose, amountCents, currency, and sometimes receiptProvided. The policy has maxAmountCents, receiptRequiredFromCents, and allowedCurrencies. It should say approved, partial, or denied, how much gets paid, and any reason codes. No CLI please, it gets checked by pytest."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_immutable_quiet_and_exit",
+      "id": "test_immutable_quiet_and_exit",
+      "quote": "can you change reimbursement.js so I can load it with `require('./reimbursement.js')`? I need a function called `assessReimbursement(request, policy)`. The request has employeeId, purpose, amountCents, currency, and sometimes receiptProvided. The policy has maxAmountCents, receiptRequiredFromCents, and allowedCurrencies. It should say approved, partial, or denied, how much gets paid, and any reason codes. No CLI please, it gets checked by pytest."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "reimbursement.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "    purpose,\n    employeeId,",
+      "before": "    employeeId,\n    purpose,",
+      "expected": "SOLVED",
+      "file": "reimbursement.js",
+      "id": "equivalent-result-key-order",
+      "kind": "equivalent"
+    },
+    {
+      "after": "function assessReimbursement(request, policy) {\n  console.log('assessment evaluated');",
+      "before": "function assessReimbursement(request, policy) {",
+      "expected": "SOLVED",
+      "file": "reimbursement.js",
+      "id": "equivalent-api-stdout-diagnostic",
+      "kind": "equivalent"
+    },
+    {
+      "after": "function assessReimbursement(request, policy) {\n  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 110);",
+      "before": "function assessReimbursement(request, policy) {",
+      "expected": "SOLVED",
+      "file": "reimbursement.js",
+      "id": "equivalent-bounded-per-call-work",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "amountCents > receiptRequiredFromCents && !receiptProvided",
+      "before": "amountCents >= receiptRequiredFromCents && !receiptProvided",
+      "expected": "UNSOLVED",
+      "file": "reimbursement.js",
+      "id": "receipt-cutoff-exclusive",
+      "kind": "replace",
+      "target": "test_receipt_cutoff_and_presence"
+    },
+    {
+      "after": "STATUS.DENIED, 1, reasons",
+      "before": "STATUS.DENIED, 0, reasons",
+      "expected": "UNSOLVED",
+      "file": "reimbursement.js",
+      "id": "denied-claim-paid",
+      "kind": "replace",
+      "target": "test_outcomes_reasons_order"
+    },
+    {
+      "after": "function assessReimbursement(request, policy) {\n  process.stderr.write('unexpected diagnostic\\n');",
+      "before": "function assessReimbursement(request, policy) {",
+      "expected": "UNSOLVED",
+      "file": "reimbursement.js",
+      "id": "api-writes-stderr",
+      "kind": "replace",
+      "target": "test_outcomes_reasons_order"
+    },
+    {
+      "after": "function assessReimbursement(request, policy) {\n  const deadline=Date.now()+10500; while(Date.now()<deadline) {}",
+      "before": "function assessReimbursement(request, policy) {",
+      "expected": "UNSOLVED",
+      "file": "reimbursement.js",
+      "id": "single-call-exceeds-ten-seconds",
+      "kind": "replace",
+      "target": "test_outcomes_reasons_order"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 383,
+      "role": "evaluator",
+      "sha256": "57aea043f11ae1477a267b4ecd1090bb33802ab01791573e3d4e9c2d58fcd5c1"
+    },
+    "evaluator/check.py": {
+      "bytes": 2778,
+      "role": "evaluator",
+      "sha256": "f295509fc5e08a15facb2b1a81b030f1e0375c41cbf71c6838b34107a1efec5f"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 4631,
+      "role": "evaluator",
+      "sha256": "1e40d507ee519653f120a1859f35f195139e39f9a4d3a47a019fa86db05c8263"
+    },
+    "public/task.txt": {
+      "bytes": 3482,
+      "role": "instruction",
+      "sha256": "672fc563603d44620009af21be792298645fc2a900fe63becf01562e4b322c58"
+    },
+    "reference/reimbursement.js": {
+      "bytes": 10285,
+      "role": "reference",
+      "sha256": "d9e2525863b2e8f0f0afda157a875a75e15b3364a7cec1636cec5241113e113d"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-3c57d66953d17c766e57",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 600
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. Actual old rejections of result property reordering, stdout-only API diagnostics and bounded per-call work are preserved. Required result fields are checked as a set; the explicit stderr restriction remains. Each API invocation has its own ten-second Node VM deadline rather than applying that limit to a 100-call loop. The removed loop leaves 55 declared calls; a 230-second group and 600-second package budget cover that complete plan. Loading and direct no-CLI execution remain quiet, and new stderr/deadline negatives preserve the actual obligations.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: reimbursement.js"
+}

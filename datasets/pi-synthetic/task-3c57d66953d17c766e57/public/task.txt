@@ -1,0 +1,23 @@
+can you change reimbursement.js so I can load it with `require('./reimbursement.js')`? I need a function called `assessReimbursement(request, policy)`. The request has employeeId, purpose, amountCents, currency, and sometimes receiptProvided. The policy has maxAmountCents, receiptRequiredFromCents, and allowedCurrencies. It should say approved, partial, or denied, how much gets paid, and any reason codes. No CLI please, it gets checked by pytest.
+
+--- Additional supplied source clarification 1 ---
+the output looks kinda wrong, and those two cases shouldn’t work like that. can you return exactly these fields and nothing else: `employeeId`, `purpose`, `amountCents`, `currency`, `receiptProvided`, `status`, `approvedAmountCents`, and `reasons`. status should be `approved`, `partial`, or `denied`, and reasons should only have `UNSUPPORTED_CURRENCY`, `RECEIPT_REQUIRED`, or `AMOUNT_EXCEEDS_LIMIT`. if the receipt threshold is met but there’s no receipt, deny it and pay 0. same if the currency isn’t supported. if it’s over the limit and wasn’t denied, make it partial and pay the policy max.
+
+--- Additional supplied source clarification 2 ---
+yeah, the reasons look mixed up. only add `RECEIPT_REQUIRED` when the amount is at or above the receipt threshold and there isn't a receipt. if it gets approved with a receipt, that reason shouldn't be there.
+
+also, if more than one thing applies, don't stop after the first one. collect all the applicable reasons in this order: `UNSUPPORTED_CURRENCY`, `RECEIPT_REQUIRED`, then `AMOUNT_EXCEEDS_LIMIT`. denial should still win over partial.
+
+--- Additional supplied source clarification 3 ---
+oh and one more thing I forgot. trim the employee ID and purpose, and trim the currency then make it uppercase. don’t modify either input object, but the currency in the returned result should be the cleaned-up one.
+
+if the request or policy is bad, throw a `TypeError` with `code` set to `INVALID_REQUEST`, rather than saying it was denied. both arguments must be actual objects, not null or arrays. employee ID and purpose need to be non-empty strings. the amount and policy maximum need to be positive, safe integer amounts in cents. the receipt threshold can be zero, but it still needs to be a safe integer that isn’t negative. currency codes need to be exactly three ASCII letters after trimming. if receiptProvided is there, it needs to be a real boolean. allowedCurrencies also needs at least one valid currency code in it.
+
+--- Additional supplied source clarification 4 ---
+oh, i missed two bits. if the receipt cutoff is 0, that still counts, so anything over 0 needs a receipt when there isn't one. also, every code in allowedCurrencies needs to be a valid three-letter code, not just one of them. if either of these is wrong, use the same invalid-input error as before. everything else looks okay.
+
+--- Additional supplied source clarification 5 ---
+one more edge case, if `receiptProvided` is there but its value is `undefined`, that still counts as being supplied and should cause the same invalid-input error. only leave it as false when the property isn't there at all. can you fix that?
+
+--- Additional supplied source clarification 6 ---
+that looks okay now. can you also make sure loading the file and using it never writes anything to standard error? and one call shouldn’t hang or take longer than around 10 seconds. after a normal call finishes, the process should still be able to exit like usual.
