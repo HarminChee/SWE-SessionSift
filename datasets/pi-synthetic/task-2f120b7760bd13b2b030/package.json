@@ -1,0 +1,160 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_real_listener_health_example_and_currency",
+      "id": "test_real_listener_health_example_and_currency",
+      "quote": "Hi! Sorry if this is a silly way to start, but I\u2019m trying to make a small cost-alert service in server.py. I want to run it with `PORT=<free port> python server.py`, and it should only listen on 127.0.0.1. Can `GET /health` return HTTP 200 with exactly `{\"status\":\"ok\"}` as JSON? For `POST /alerts`, can it take an account, starting cost, current cost, and alert threshold, then tell me if the increase looks unusual? I don\u2019t want it to need any cloud login keys or outside services. One example I\u2019d like to try is `{\"account\":\"acme-prod\",\"baseline_cost\":100,\"current_cost\":135,\"threshold_percent\":25,\"currency\":\"usd\"}`. I\u2019m not sure what \u201canomaly\u201d means here\u2014does it just compare the increase with the threshold?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_decreases_equal_threshold_zero_baselines_and_raw_rounding",
+      "id": "test_decreases_equal_threshold_zero_baselines_and_raw_rounding",
+      "quote": "Hi! Sorry if this is a silly way to start, but I\u2019m trying to make a small cost-alert service in server.py. I want to run it with `PORT=<free port> python server.py`, and it should only listen on 127.0.0.1. Can `GET /health` return HTTP 200 with exactly `{\"status\":\"ok\"}` as JSON? For `POST /alerts`, can it take an account, starting cost, current cost, and alert threshold, then tell me if the increase looks unusual? I don\u2019t want it to need any cloud login keys or outside services. One example I\u2019d like to try is `{\"account\":\"acme-prod\",\"baseline_cost\":100,\"current_cost\":135,\"threshold_percent\":25,\"currency\":\"usd\"}`. I\u2019m not sure what \u201canomaly\u201d means here\u2014does it just compare the increase with the threshold?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_error_shapes_content_type_and_survival",
+      "id": "test_error_shapes_content_type_and_survival",
+      "quote": "Hi! Sorry if this is a silly way to start, but I\u2019m trying to make a small cost-alert service in server.py. I want to run it with `PORT=<free port> python server.py`, and it should only listen on 127.0.0.1. Can `GET /health` return HTTP 200 with exactly `{\"status\":\"ok\"}` as JSON? For `POST /alerts`, can it take an account, starting cost, current cost, and alert threshold, then tell me if the increase looks unusual? I don\u2019t want it to need any cloud login keys or outside services. One example I\u2019d like to try is `{\"account\":\"acme-prod\",\"baseline_cost\":100,\"current_cost\":135,\"threshold_percent\":25,\"currency\":\"usd\"}`. I\u2019m not sure what \u201canomaly\u201d means here\u2014does it just compare the increase with the threshold?"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "server.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "json.dumps(payload, indent=2)",
+      "before": "json.dumps(payload, separators=(\",\", \":\"))",
+      "expected": "SOLVED",
+      "file": "server.py",
+      "id": "equivalent-pretty-health-json",
+      "kind": "equivalent"
+    },
+    {
+      "after": "self.send_header(\"content-type\", \"application/json\")",
+      "before": "self.send_header(\"Content-Type\", \"application/json\")",
+      "expected": "SOLVED",
+      "file": "server.py",
+      "id": "equivalent-case-insensitive-http-header",
+      "kind": "equivalent"
+    },
+    {
+      "after": "self.send_header(\"Content-Type\", \"application/json; charset=utf-8\")",
+      "before": "self.send_header(\"Content-Type\", \"application/json\")",
+      "expected": "SOLVED",
+      "file": "server.py",
+      "id": "equivalent-json-content-type-parameter",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "is_anomaly = increase_raw > threshold",
+      "before": "is_anomaly = increase_raw >= threshold",
+      "expected": "UNSOLVED",
+      "file": "server.py",
+      "id": "equal-threshold-not-alert",
+      "kind": "replace",
+      "target": "test_decreases_equal_threshold_zero_baselines_and_raw_rounding"
+    },
+    {
+      "after": "is_anomaly = round(increase_raw, ROUND_PERCENT) >= threshold",
+      "before": "is_anomaly = increase_raw >= threshold",
+      "expected": "UNSOLVED",
+      "file": "server.py",
+      "id": "rounded-before-comparison",
+      "kind": "replace",
+      "target": "test_decreases_equal_threshold_zero_baselines_and_raw_rounding"
+    },
+    {
+      "after": "self._send_json(HTTPStatus.OK, {\"status\": \"wrong\"})",
+      "before": "self._send_json(HTTPStatus.OK, {\"status\": \"ok\"})",
+      "expected": "UNSOLVED",
+      "file": "server.py",
+      "id": "wrong-health-json-value",
+      "kind": "replace",
+      "target": "test_real_listener_health_example_and_currency"
+    },
+    {
+      "after": "self.send_header(\"Content-Type\", \"text/plain\")",
+      "before": "self.send_header(\"Content-Type\", \"application/json\")",
+      "expected": "UNSOLVED",
+      "file": "server.py",
+      "id": "wrong-response-media-type",
+      "kind": "replace",
+      "target": "test_real_listener_health_example_and_currency"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 296,
+      "role": "evaluator",
+      "sha256": "fb126bddd29c2ab451344cab29bd798bf9f04d41087a490141cf8c59628a6ef7"
+    },
+    "evaluator/check.py": {
+      "bytes": 2474,
+      "role": "evaluator",
+      "sha256": "787f5e9771c77d723d1d6dca7975352c79a287719c492667b2e36847a829600c"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5719,
+      "role": "evaluator",
+      "sha256": "7823acb567a71881790f57c199e34498eebe93aef3c12eee1a561b876f8bca9d"
+    },
+    "public/task.txt": {
+      "bytes": 3308,
+      "role": "instruction",
+      "sha256": "8751f1860b4cec4b8dcac7d204c778dab563e3413f06e2d2ef2c5d46c1e4a39f"
+    },
+    "reference/server.py": {
+      "bytes": 11974,
+      "role": "reference",
+      "sha256": "a34141efadd05237e1360045a81376c7a0ef58ffdff3acb00e5a1d0a7438fa38"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-2f120b7760bd13b2b030",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. The checker now compares the health JSON object semantically and handles HTTP field names and media types case-insensitively, allowing a UTF-8 parameter. All actual loopback/PORT, status, exact payload-field, numerical, threshold and error obligations remain. Original false rejections are preserved; wrong JSON content and a non-JSON media type are explicit negative controls.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native Python task: server.py"
+}

@@ -1,0 +1,477 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-pretty-health-json",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-case-insensitive-http-header",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-json-content-type-parameter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.py"
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.py"
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.py"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 52, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 97, in test_decreases_equal_threshold_zero_baselines_and_raw_rounding\n    assert value[\"is_anomaly\"] is anomaly\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equal-threshold-not-alert",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 52, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 97, in test_decreases_equal_threshold_zero_baselines_and_raw_rounding\n    assert value[\"is_anomaly\"] is anomaly\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "rounded-before-comparison",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 52, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 76, in test_real_listener_health_example_and_currency\n    assert status == 200 and json.loads(body) == {\"status\": \"ok\"}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      },
+      "id": "wrong-health-json-value",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_decreases_equal_threshold_zero_baselines_and_raw_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_error_shapes_content_type_and_survival": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 52, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 110, in test_error_shapes_content_type_and_survival\n    assert headers[\"content-type\"].split(\";\", 1)[0].strip().lower() == \"application/json\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_real_listener_health_example_and_currency": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 52, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 77, in test_real_listener_health_example_and_currency\n    assert headers[\"content-type\"].split(\";\", 1)[0].strip().lower() == \"application/json\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      },
+      "id": "wrong-response-media-type",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "1b104f509ac261af1a1e8095a4bbcea737e9f9d265cd8a3cb342bea18739f5a9",
+  "package_id": "task-2f120b7760bd13b2b030",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 33810,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "Actual old rejections of pretty JSON, lowercase HTTP header names and an application/json UTF-8 parameter remain preserved. The source specifies JSON values and a media type, not raw serializer whitespace or header capitalization. The new checker compares the health object semantically and normalizes HTTP names/media types while retaining every listener, status, field, arithmetic and error obligation. Wrong health content and text/plain are additional negatives.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite functional checks on the explicitly supplied clarified input; no production-security, historical initial-only replay, formal R5/R6 or independent reviewer qualification claim.",
+    "privacy": "Complete selected task, reference, native test closure, check plan and metadata were read. The source's acme-prod account and A are demonstration labels, not recovered private account identifiers; the service requires no cloud credentials or external calls. Native source IDs, private host paths and source crosswalks are absent.",
+    "runtime": "A standard-library-only Python service in the pinned official Python 3.12.10 image. Tests actually launch the service using a dynamically selected PORT, observe the 127.0.0.1 listener, make HTTP requests and close the process. All ten controls passed native and installed-wheel cold reproduction with zero author-workspace reads and real write/hidden-host-file denial probes.",
+    "source_resolution": "The complete original request and five actual user clarifications define the PORT-driven loopback-only service, exact health object, successful alert field set, decreases and inclusive threshold behavior, both zero-baseline cases, two-decimal displayed increase, full-precision comparison, currency normalization/default and JSON 400/404 errors. Original request, clarification content hashes/roles and complete reference bytes were replayed against their bound source artifacts."
+  }
+}

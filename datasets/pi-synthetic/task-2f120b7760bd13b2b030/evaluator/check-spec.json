@@ -1,0 +1,12 @@
+{
+  "check_ids": [
+    "test_real_listener_health_example_and_currency",
+    "test_decreases_equal_threshold_zero_baselines_and_raw_rounding",
+    "test_error_shapes_content_type_and_survival"
+  ],
+  "dependencies": [],
+  "required_outputs": [
+    "server.py"
+  ],
+  "test_class": "TestAlerts"
+}

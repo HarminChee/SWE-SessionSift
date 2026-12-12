@@ -1,0 +1,16 @@
+Hi! Sorry if this is a silly way to start, but I’m trying to make a small cost-alert service in server.py. I want to run it with `PORT=<free port> python server.py`, and it should only listen on 127.0.0.1. Can `GET /health` return HTTP 200 with exactly `{"status":"ok"}` as JSON? For `POST /alerts`, can it take an account, starting cost, current cost, and alert threshold, then tell me if the increase looks unusual? I don’t want it to need any cloud login keys or outside services. One example I’d like to try is `{"account":"acme-prod","baseline_cost":100,"current_cost":135,"threshold_percent":25,"currency":"usd"}`. I’m not sure what “anomaly” means here—does it just compare the increase with the threshold?
+
+--- Additional supplied source clarification 1 ---
+Hi! Sorry, but I don’t think the 400 response is right here. If the cost goes from 100 to 90, that should still be accepted, even when the threshold is 0, and I’d expect an HTTP 200 response. Could you also change the response fields to `increase_percent`, `threshold_percent`, `is_anomaly`, and `status`? Please leave out the extra `method` field. For the status, I’d like it to be `alert` when the increase is equal to or above the threshold, and `ok` when it’s below the threshold.
+
+--- Additional supplied source clarification 2 ---
+Yes, please handle the zero-baseline case like I described. If both costs are 0, `increase_percent` should be 0.0, `is_anomaly` should be false, and `status` should be `ok`. If the current cost is greater than 0 while the baseline is 0, I’m not sure how to describe the percentage, but I’d like `increase_percent` to be null. It should still be treated as an anomaly, with `status` set to `alert`. Also, when the cost goes from 3 to 5, `increase_percent` should be 66.67, not 66.6667. The successful response should only include `account`, `currency`, `baseline_cost`, `current_cost`, `increase_percent`, `threshold_percent`, `is_anomaly`, and `status`, so please remove the extra message field.
+
+--- Additional supplied source clarification 3 ---
+Sorry, I think the currency formatting is still a bit off. If I send " usd ", could you remove the extra spaces and return "USD"? Also, when I leave the currency out, could it default to "USD" in uppercase? Please check the example response as well so it uses uppercase too.
+
+--- Additional supplied source clarification 4 ---
+Sorry, maybe I’m misunderstanding this, but the rounding-check result looks wrong to me. For a baseline of 80, a current cost of 101.23592, and a threshold of 26.542, the increase before rounding is about 26.5449%, so I’d expect `is_anomaly: true` and `status: "alert"`, even though the displayed increase is rounded to 26.54. Could you compare the increase before rounding with the threshold before rounding, instead of comparing the rounded value?
+
+--- Additional supplied source clarification 5 ---
+Thanks, the numbers look right now. I noticed one more thing when I tried sending bad input: if I send malformed JSON, could the service return HTTP 400 with a JSON object that has an `error` field instead of crashing? An unknown route should also return HTTP 404 with that same JSON error shape. Please make sure all of those error responses still have the `Content-Type: application/json` header.
