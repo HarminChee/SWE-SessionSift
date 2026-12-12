@@ -6,8 +6,8 @@ belong here. A question count, a directory or a successful hash check is not a
 claim that a task is runnable.
 
 Each package contains an anonymous ID, the complete selected request and inputs,
-a substantive reference, a task-specific evaluator, controls, attribution and an
-immutable runtime profile. Synthetic upstream requests are explicitly labeled;
+a substantive reference, task-specific acceptance, attribution and a pinned
+runtime or review consumer. Synthetic upstream requests are explicitly labeled;
 they are not represented as requests from verified human users.
 Package v3 also pins the actual framework and evaluator source bytes. Use the
 repository revision accompanying the package; changing the implementation
@@ -18,7 +18,27 @@ Original request text can contain meaningful Markdown line breaks, and
 source-bound test projections preserve separator lines. Their scoped Git
 whitespace rules do not alter the framework code's formatting checks.
 
-## Prepare and check
+## Obtain the published packages
+
+The current packages are on the publication branch, not necessarily on `main`:
+
+```sh
+git clone --branch dataset-release-20261212 https://github.com/HarminChee/SWE-SessionSift.git
+cd SWE-SessionSift
+```
+
+Read each entry's `evaluation_mode` in `index.json`:
+
+- `native_automated`: executable task-specific checks and declared controls.
+- `operator_semantic_review`: source-bound questions requiring an explicit
+  operator judgment. These are **not automatically graded coding tasks**.
+
+Do not combine native control results with operator-supplied semantic decisions
+as though they were the same measurement. Both formats preserve their source
+origin, including the distinction between conversation-derived and simulated
+requests.
+
+## Native automated packages
 
 Install this repository with Python 3.10 or newer:
 
@@ -78,6 +98,39 @@ runs the reference, harmless whitespace and declared implementation equivalents,
 task-specific incorrect submissions. A failed control stops the check and
 returns a nonzero CLI exit. Infrastructure errors remain distinct from
 incorrect submissions. Save execution receipts outside the immutable package.
+
+## Operator-reviewed questions
+
+Packages using `sessionsift.semantic-review-package/v1` preserve the original
+question, reference and task-specific rubric. Their consumer is byte-bound along
+with the SDK. It reads data only; it does not run a Candidate's program or call a
+model provider. Use the consumer included in the selected package:
+
+```sh
+python PACKAGE/evaluator/review.py verify PACKAGE --output VERIFY.json
+python PACKAGE/evaluator/review.py prepare PACKAGE --workspace CANDIDATE_WORKSPACE --output PREPARE.json
+python PACKAGE/evaluator/review.py review-packet PACKAGE --answer CANDIDATE_WORKSPACE/answer.txt --evaluation-id EVAL_ID --origin submission --output HOST_PACKET.json
+python PACKAGE/evaluator/review.py check PACKAGE --answer CANDIDATE_WORKSPACE/answer.txt --assessment HOST_ASSESSMENT.json --evaluation-id EVAL_ID --origin submission --output RESULT.json
+```
+
+On Windows, the corresponding script path is `PACKAGE\evaluator\review.py`.
+Keep result files outside the immutable package, and the host packet and
+assessment outside the Candidate answer directory. `prepare` exposes only the
+task and declared source inputs, not the reference or rubric.
+
+The operator reads the complete actual answer and source context, then fills the
+bound `assessment_template` in the review packet. Null/empty template fields
+are deliberately invalid. Every criterion needs a decision and substantive
+reason; positive content claims require an exact span of the **actual answer**.
+The reference is never substituted for the submitted answer.
+
+Without an assessment, `check` returns `OPERATOR_REVIEW_REQUIRED` with outcome
+`NOT_EVALUABLE` and exit code 3. Malformed or mismatched review bindings exit 2.
+A valid explicit assessment yields `SOLVED`, `UNSOLVED` or `NOT_EVALUABLE`.
+Protocol-control tests validate these bindings and transitions; they do not
+constitute automatic semantic judgments or certify reviewer identity or
+independence. This preserves the original human-assisted acceptance mode rather
+than inventing a keyword grader or new model evaluations.
 
 ## Boundaries
 
