@@ -76,6 +76,16 @@ swe-sessionsift-mcp --role candidate --case private-case.json --study .sessionsi
 The host-selected case and study are command-line configuration. Candidate tool
 arguments cannot select arbitrary cases, studies or filesystem roots.
 
+The host must restrict the **whole candidate client**, not just this connection.
+Allow only the candidate server's tools; disable separate filesystem/search,
+terminal, curator and unrelated MCP capabilities. Use an isolated client
+workspace with no private files, open private editors, attached reviewer
+packets or automatic private context. Keep the case and study storage outside
+that client-visible environment. A Docker command's mount boundary does not
+constrain another tool independently granted to the same model. These are
+deployment requirements, not guarantees that an MCP server can impose on an
+arbitrary client.
+
 Tools:
 
 - `get_task`: current released request and public file inventory;

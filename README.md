@@ -94,6 +94,12 @@ turns, and cannot score itself. Add a pinned `--image` to enable isolated
 The server writes protocol messages only to stdout. Keep curator and candidate
 connections in separate agent contexts. [Complete setup and workflow](docs/agents.md).
 
+**MCP is a capability surface, not a sandbox for the entire agent client.**
+Allow the candidate only its candidate-server tools. Disable other filesystem,
+terminal, curator and unrelated MCP tools, and keep private files out of its
+workspace, open editors, attachments and automatic context. This server cannot
+prevent a separately granted host tool from reading hidden material.
+
 ## What is included?
 
 | Layer | Implemented behavior |
