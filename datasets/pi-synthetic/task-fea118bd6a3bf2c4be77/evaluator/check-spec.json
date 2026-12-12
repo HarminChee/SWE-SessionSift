@@ -1,0 +1,21 @@
+{
+  "check_ids": [
+    "exact-export-silent-import",
+    "exact-sections-summary",
+    "dedup-latest-tie-sort",
+    "preserve-empty-untrimmed-values",
+    "invalid-schema-and-atomic-cli"
+  ],
+  "checker": "report",
+  "dependencies": [],
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "report.js"
+  ],
+  "test_class": "report"
+}

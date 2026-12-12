@@ -1,0 +1,507 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-export-silent-import": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-sections-summary": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-export-silent-import": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-sections-summary": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-export-silent-import": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-sections-summary": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-nonenumerable-report-export",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-export-silent-import": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-sections-summary": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-additional-report-helper",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-export-silent-import": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-sections-summary": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-sort-input-array-in-place",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: report.js"
+        },
+        "exact-export-silent-import": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: report.js"
+        },
+        "exact-sections-summary": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: report.js"
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: report.js"
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: report.js"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 83, in <lambda>\n    check(\"dedup-latest-tie-sort\", lambda: node(prefix + \"\"\"\n                                           ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "exact-export-silent-import": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-sections-summary": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 76, in <lambda>\n    check(\"exact-sections-summary\", lambda: node(prefix + \"\"\"\n                                            ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 123, in invalid\n    eq(json.loads(raw)[\"summary\"], {\"total\": 3, \"pass\": 1, \"attention\": 0, \"fail\": 2, \"findings\": 3})\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ({'total': 3, 'pass': 1, 'attention': 1, 'fail': 1, 'findings': 4}, {'total': 3, 'pass': 1, 'attention': 0, 'fail': 2, 'findings': 3})\n"
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "first-tie-wins",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 83, in <lambda>\n    check(\"dedup-latest-tie-sort\", lambda: node(prefix + \"\"\"\n                                           ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "exact-export-silent-import": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "exact-sections-summary": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 76, in <lambda>\n    check(\"exact-sections-summary\", lambda: node(prefix + \"\"\"\n                                            ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 123, in invalid\n    eq(json.loads(raw)[\"summary\"], {\"total\": 3, \"pass\": 1, \"attention\": 0, \"fail\": 2, \"findings\": 3})\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ({'total': 5, 'pass': 1, 'attention': 1, 'fail': 3, 'findings': 6}, {'total': 3, 'pass': 1, 'attention': 0, 'fail': 2, 'findings': 3})\n"
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "discard-deduplication",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "dedup-latest-tie-sort": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 83, in <lambda>\n    check(\"dedup-latest-tie-sort\", lambda: node(prefix + \"\"\"\n                                           ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "exact-export-silent-import": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 75, in <lambda>\n    versions(\"node\"), eq(node(\"assert.equal(typeof require('./report').assembleInspectionReport,'function');\"), \"\")))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "exact-sections-summary": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 76, in <lambda>\n    check(\"exact-sections-summary\", lambda: node(prefix + \"\"\"\n                                            ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "invalid-schema-and-atomic-cli": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 101, in invalid\n    node(prefix + \"\"\"\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "preserve-empty-untrimmed-values": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 93, in <lambda>\n    check(\"preserve-empty-untrimmed-values\", lambda: node(prefix + \"\"\"\n                                                     ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        }
+      },
+      "id": "missing-required-report-function",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "589dda259ea53b3c90ee1ddacba6138fa50f8c3d808dfe0ba14f93c2040ca5d9",
+  "package_id": "task-fea118bd6a3bf2c4be77",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 25991,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "The source requires a callable assembleInspectionReport but not exclusive/enumerable exports or an immutable input array. Three real false rejections were retained. The new checker accepts harmless additional helpers, non-enumerable required exports and array reordering that preserves source output semantics; it keeps all exact data/output obligations and adds a missing-required-function negative.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite native checks on the supplied clarified input, not historical initial-only replay, formal R5/R6 results or an independent reviewer approval.",
+    "privacy": "Complete selected task, implementation, tests, check plan and metadata were read. House/room labels, dates, short record IDs and temporary output names are authored test data, not participant identities. Original source IDs, event locators, private mappings and personal paths are not public.",
+    "runtime": "Dependency-free Node.js product and standard-library Python checker in the pinned official Node 22.23.3/Python 3.11.2 image. All nine controls passed fresh native and guarded installed-wheel cold reproduction, including actual non-root writes and hidden-host-file read denial.",
+    "source_input_repair": "The earlier private native/cold consumer omitted a differently named bound clarification carrier. Its original inputs and captures remain unchanged; the complete actual user messages are now explicitly supplied rather than reconstructed from the checker or reference.",
+    "source_resolution": "The initial request and seven complete user clarifications define the exact input fields, untrimmed/empty string rules, real dates, allowed statuses, optional findings, output sections and labels, latest-by-area deduplication with later-input ties, section sort order, retained-only summary counts, exact CLI usage error, validation before creating output, and two-space JSON with exactly one final newline. Initial and followup messages were reverified against original native roles, locators, full text and exact wire digests."
+  }
+}

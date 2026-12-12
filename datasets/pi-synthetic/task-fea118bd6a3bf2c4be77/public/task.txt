@@ -1,0 +1,22 @@
+can you make a little CommonJS file named `report.js`? I want to run it like `node report.js INPUT.json OUTPUT.json`, where it reads the property inspection records and puts a neat, predictable JSON report at exactly that output location. if it works, it shouldn’t print anything to stdout. also, I need to be able to require it and use `assembleInspectionReport(inputObject)` without the command-line part running
+
+--- Additional supplied source clarification 1 ---
+hmm, not quite. the input thing needs to be an object with a non-empty string `property` and an `inspections` array, and if it’s not valid it should fail, not guess or quietly accept it anyway. also, if the command line gets the wrong number of things, it should exit with status 1 and write exactly `Error: Usage: node report.js <input.json> <output.json>` plus one newline to stderr. can you fix that part first? please don’t add the field aliases or fallback values yet.
+
+--- Additional supplied source clarification 2 ---
+hmm, yeah, the inspection bit still feels like it came from some other kind of thing. each one should have a string `id`, string `area`, string `inspectedAt` in exactly `YYYY-MM-DD`, and a `status` that can only be `pass`, `attention`, or `fail`. `findings` can be left out, but if it’s there it needs to be an array of strings. dates that don’t actually exist on the calendar should fail too. can you swap out the made-up status, severity, address, and the rest of that inspection stuff for this exact shape?
+
+--- Additional supplied source clarification 3 ---
+yes, I mean the values exactly as they are, so please take out the trimming, lowercasing, made-up defaults, and the special case for `null` findings. the error messages matter too: for dates that aren’t real, it needs to include `inspectedAt must be`; for statuses that aren’t allowed, `status must be`; and for bad findings, `findings must be`. how it’s wrapped after that doesn’t matter.
+
+--- Additional supplied source clarification 4 ---
+okay, so the output is the bit i meant. it should just have `property`, a `summary`, and `sections`—nothing extra like `version` or a list of inspections at the top. the summary needs `total`, `pass`, `attention`, `fail`, and `findings`. each section should have `status`, `label`, and an `inspections` array, and the labels need to be `Failed checks`, `Needs attention`, and `Passed checks`, in that order.
+
+--- Additional supplied source clarification 5 ---
+for areas that show up more than once, keep just the one with the newest `inspectedAt`. if they have the same date, the later one in the input should win. within each section, put the newer dates first, then sort by area from A to Z, not by id. the summary and finding count should only count the inspections that are left.
+
+--- Additional supplied source clarification 6 ---
+one last thing: if `property` is missing or empty, stderr needs to include `property must be`; if `inspections` isn’t an array, it needs `inspections must be an array`; and bad JSON should include `Error:`. those cases should fail before making a new output file, and stdout should stay empty.
+
+--- Additional supplied source clarification 7 ---
+hmm, only `property` should need actual stuff in it. the `id`, `area`, and each finding can just be strings, so keep them even when they’re empty. spaces-only `property` is still okay too, since it isn’t empty. can you change that and do one last check that the pretty JSON uses two spaces and ends with exactly one newline?

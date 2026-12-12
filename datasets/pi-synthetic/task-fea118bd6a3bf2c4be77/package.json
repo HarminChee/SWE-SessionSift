@@ -1,0 +1,161 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: exact-export-silent-import",
+      "id": "exact-export-silent-import",
+      "quote": "can you make a little CommonJS file named `report.js`? I want to run it like `node report.js INPUT.json OUTPUT.json`, where it reads the property inspection records and puts a neat, predictable JSON report at exactly that output location. if it works, it shouldn\u2019t print anything to stdout. also, I need to be able to require it and use `assembleInspectionReport(inputObject)` without the command-line part running"
+    },
+    {
+      "description": "Source-specific native behavioral group: exact-sections-summary",
+      "id": "exact-sections-summary",
+      "quote": "can you make a little CommonJS file named `report.js`? I want to run it like `node report.js INPUT.json OUTPUT.json`, where it reads the property inspection records and puts a neat, predictable JSON report at exactly that output location. if it works, it shouldn\u2019t print anything to stdout. also, I need to be able to require it and use `assembleInspectionReport(inputObject)` without the command-line part running"
+    },
+    {
+      "description": "Source-specific native behavioral group: dedup-latest-tie-sort",
+      "id": "dedup-latest-tie-sort",
+      "quote": "can you make a little CommonJS file named `report.js`? I want to run it like `node report.js INPUT.json OUTPUT.json`, where it reads the property inspection records and puts a neat, predictable JSON report at exactly that output location. if it works, it shouldn\u2019t print anything to stdout. also, I need to be able to require it and use `assembleInspectionReport(inputObject)` without the command-line part running"
+    },
+    {
+      "description": "Source-specific native behavioral group: preserve-empty-untrimmed-values",
+      "id": "preserve-empty-untrimmed-values",
+      "quote": "can you make a little CommonJS file named `report.js`? I want to run it like `node report.js INPUT.json OUTPUT.json`, where it reads the property inspection records and puts a neat, predictable JSON report at exactly that output location. if it works, it shouldn\u2019t print anything to stdout. also, I need to be able to require it and use `assembleInspectionReport(inputObject)` without the command-line part running"
+    },
+    {
+      "description": "Source-specific native behavioral group: invalid-schema-and-atomic-cli",
+      "id": "invalid-schema-and-atomic-cli",
+      "quote": "can you make a little CommonJS file named `report.js`? I want to run it like `node report.js INPUT.json OUTPUT.json`, where it reads the property inspection records and puts a neat, predictable JSON report at exactly that output location. if it works, it shouldn\u2019t print anything to stdout. also, I need to be able to require it and use `assembleInspectionReport(inputObject)` without the command-line part running"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "report.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "module.exports = Object.defineProperty({}, 'assembleInspectionReport', {value: assembleInspectionReport});",
+      "before": "module.exports = {assembleInspectionReport};",
+      "expected": "SOLVED",
+      "file": "report.js",
+      "id": "equivalent-nonenumerable-report-export",
+      "kind": "equivalent"
+    },
+    {
+      "after": "module.exports = {assembleInspectionReport, validDate};",
+      "before": "module.exports = {assembleInspectionReport};",
+      "expected": "SOLVED",
+      "file": "report.js",
+      "id": "equivalent-additional-report-helper",
+      "kind": "equivalent"
+    },
+    {
+      "after": "inputObject.inspections.sort((a, b) => a.area < b.area ? -1 : a.area > b.area ? 1 : 0);\n  return {property: inputObject.property, summary, sections};",
+      "before": "return {property: inputObject.property, summary, sections};",
+      "expected": "SOLVED",
+      "file": "report.js",
+      "id": "equivalent-sort-input-array-in-place",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "retained.get(row.area).inspectedAt < row.inspectedAt",
+      "before": "retained.get(row.area).inspectedAt <= row.inspectedAt",
+      "expected": "UNSOLVED",
+      "file": "report.js",
+      "id": "first-tie-wins",
+      "kind": "replace",
+      "target": "dedup-latest-tie-sort"
+    },
+    {
+      "after": "const rows = inputObject.inspections;",
+      "before": "const rows = [...retained.values()];",
+      "expected": "UNSOLVED",
+      "file": "report.js",
+      "id": "discard-deduplication",
+      "kind": "replace",
+      "target": "exact-sections-summary"
+    },
+    {
+      "after": "module.exports = {};",
+      "before": "module.exports = {assembleInspectionReport};",
+      "expected": "UNSOLVED",
+      "file": "report.js",
+      "id": "missing-required-report-function",
+      "kind": "replace",
+      "target": "exact-export-silent-import"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 835,
+      "role": "metadata",
+      "sha256": "cbcccf10ad1bbe8c9ac5df09fe7687d9b70c66e9ef7f98bd7c7e8546fcf4379c"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "e8fc9b968b53b47c6b41910fee65f3fbfaf59c01b5e04b7f82d66739956fe88a"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 387,
+      "role": "evaluator",
+      "sha256": "7d252a17349b85c80b140a3b4d1eb6e64bd4a3a0aabf0f2095e3adb1b238fc08"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5863,
+      "role": "evaluator",
+      "sha256": "58fb80e19a06c3105faf99f4333a4897b15503202e435c12c86df5769ed20e0f"
+    },
+    "public/task.txt": {
+      "bytes": 3529,
+      "role": "instruction",
+      "sha256": "842801a06aa660f0f0ec69694f3bd5f7a2a01ef981c250633abbb6004a7a4691"
+    },
+    "reference/report.js": {
+      "bytes": 3186,
+      "role": "reference",
+      "sha256": "668d498d411a51b863c70fee03561190ca3b74fe8894a544e8ad3add7501eb82"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-fea118bd6a3bf2c4be77",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound native checker are projected. Check identities follow the original helper's exact output convention. This selected input profile is not historical initial-only replay. This version restores the complete source-bound actual user clarifications omitted by an earlier consumer that recognized only a different carrier name. All text, native event identities, chronology and original wire hashes were reverified. Raw locators and private provenance remain host-only; no assistant answer or generated metadata is substituted for user requirements. The source requires a callable assembleInspectionReport, not an enumerable-only or exclusive export set or an immutable input array. Keep exact source output fields, original record values, deduplication/tie/sort semantics, errors, file location and two-space final-newline formatting. Verify the required callable without rejecting harmless helpers or in-place array reordering.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: report.js"
+}
