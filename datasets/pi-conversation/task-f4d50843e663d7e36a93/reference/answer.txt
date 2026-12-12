@@ -1,0 +1,7 @@
+I would keep rules and notes separate by purpose. Rules are durable instructions/preferences about how the agent should behave. Notes are remembered information: findings, decisions, useful context and scratch work that may help later but should not automatically become instructions.
+
+That makes notes additive rather than a second rules file. Workbook-specific facts should remain scoped to that workbook. Cross-session/cross-workbook notes can still make sense for genuinely reusable material—the cross-workbook scratchpad you ultimately allow—without making every workbook note global. Scope should be explicit and visible.
+
+An auto-maintained index would be a small catalog of note IDs/paths, titles, scope, brief summaries or tags, and update times. Update or regenerate it when notes are created, edited, renamed or removed, and retain a repair/rebuild path for stale entries. Retrieval can first use the index to locate relevant notes and then read their actual content; the index is not a replacement for the notes.
+
+This is a proposed organization, not a claim that the index is implemented. A reasonable initial version can be simple and deterministic; a particular database, filename convention or embedding system is not inherent in your request.

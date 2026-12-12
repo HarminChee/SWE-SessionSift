@@ -124,6 +124,13 @@ are deliberately invalid. Every criterion needs a decision and substantive
 reason; positive content claims require an exact span of the **actual answer**.
 The reference is never substituted for the submitted answer.
 
+Newer bound consumers also expose per-criterion `evidence_options`. A rubric can
+permit whole-answer noncontradiction or absent-condition evidence without
+inventing a quotation or requiring an unasked disclaimer. Those variants are
+restricted to their host-bound criterion kind; they can never satisfy required
+positive content. Always use the exact consumer shipped with the package, not
+an unrelated version's receipt or template.
+
 Without an assessment, `check` returns `OPERATOR_REVIEW_REQUIRED` with outcome
 `NOT_EVALUABLE` and exit code 3. Malformed or mismatched review bindings exit 2.
 A valid explicit assessment yields `SOLVED`, `UNSOLVED` or `NOT_EVALUABLE`.

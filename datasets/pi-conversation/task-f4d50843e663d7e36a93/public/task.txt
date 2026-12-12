@@ -1,0 +1,7 @@
+Say more about the auto-maintained notes index?
+
+Hm, I'm wondering now if a cross-session notes makes sense. We already have the 'rules' for the user and for the workbook. What do notes give us additively?
+
+Sure. But in that case, aren't notes actually workbook specific?
+
+Eh, actually I think it's fine. We could keep notes for things that don't fit into the rules? Otherwise there's no cross-workbook scratchpad I guess
