@@ -1,0 +1,25 @@
+Hi! Sorry if this is a basic question, but could you help me make a small Node.js script named `breadcrumbs.js`? I’d like it to read a route JSON file and show a summary that’s easy to read. Could I run it with `node breadcrumbs.js <route.json>`? Please don’t add any outside packages. The file needs to have a JSON list of route sections, each with `from`, `to`, and a number for `distanceKm`. Then it should print the full distance and the running distance after each section.
+
+--- Additional supplied source clarification 1 ---
+Thanks! I’m sorry, I didn’t explain the output clearly enough. Could you make it print only pretty-printed JSON, with the properties in this exact order: `{"totalKm": number, "breadcrumbs": [{"from": string, "to": string, "legKm": number, "cumulativeKm": number}]}`. Please use two spaces for each indentation level and finish with one newline.
+
+There shouldn’t be anything written to stderr unless the command is used incorrectly. If there isn’t exactly one file argument—including when someone gives two arguments—please print nothing to stdout, write exactly `Usage: node breadcrumbs.js <route.json>` followed by a newline to stderr, and exit with code 1. Please don’t try to use the first file when two are provided.
+
+--- Additional supplied source clarification 2 ---
+Sorry, I chose the wrong error behavior earlier. Could you please fix it so invalid input writes a one-line message to stderr and leaves stdout empty? Please use these exact messages: `Error: could not read route file` when the file is missing or cannot be read, `Error: route must be valid JSON` for malformed JSON, and `Error: route must be a JSON array` when the route is not an array. Each message should end with a newline and exit with code 1.
+
+Also, an empty object should now show the non-array message instead of producing no output.
+
+--- Additional supplied source clarification 3 ---
+Sorry if I wasn’t clear before. Could you please add these validation messages too? For the first item in `[None]`, I need it to print exactly `Error: legs[0] must be an object` and then a newline. For the other messages, please replace `i` with the actual zero-based index, like `legs[0]` or `legs[1]`.
+
+When the validation fails, I need stdout to stay empty, the one-line message to go to stderr, and the script to exit with code 1. Please use these exact messages:
+- `Error: legs[i] must contain non-empty string from and to fields`
+- `Error: legs[i].distanceKm must be a non-negative finite number`
+- `Error: legs[i].from must equal the previous leg's to`
+- `Error: cumulative distance is not finite`
+
+Thanks so much for your help!
+
+--- Additional supplied source clarification 4 ---
+Thanks! The zero-distance leg looks good, but the halfway value shouldn’t round down. Could you round each leg and cumulative value separately to no more than two decimal places, with exact halfway values rounded up? Please calculate the cumulative distance from the original values before rounding. For that route, I expect the A–B leg and cumulative values to be 1.01, and the final total and cumulative value to be 3.01.

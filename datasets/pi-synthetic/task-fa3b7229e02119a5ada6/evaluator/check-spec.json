@@ -1,0 +1,22 @@
+{
+  "check_ids": [
+    "breadcrumbs-cli-shape-order-and-empty",
+    "breadcrumbs-half-up-and-unrounded-cumulative",
+    "breadcrumbs-exact-schema-errors",
+    "breadcrumbs-continuity-and-overflow",
+    "breadcrumbs-exact-usage-and-file-errors"
+  ],
+  "checker": "breadcrumbs",
+  "dependencies": [],
+  "main": "breadcrumbs.js",
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "breadcrumbs.js"
+  ],
+  "test_class": "breadcrumbs"
+}

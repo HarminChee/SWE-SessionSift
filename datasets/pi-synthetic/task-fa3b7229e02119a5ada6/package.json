@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: breadcrumbs-cli-shape-order-and-empty",
+      "id": "breadcrumbs-cli-shape-order-and-empty",
+      "quote": "Hi! Sorry if this is a basic question, but could you help me make a small Node.js script named `breadcrumbs.js`? I\u2019d like it to read a route JSON file and show a summary that\u2019s easy to read. Could I run it with `node breadcrumbs.js <route.json>`? Please don\u2019t add any outside packages. The file needs to have a JSON list of route sections, each with `from`, `to`, and a number for `distanceKm`. Then it should print the full distance and the running distance after each section."
+    },
+    {
+      "description": "Source-specific native behavioral group: breadcrumbs-half-up-and-unrounded-cumulative",
+      "id": "breadcrumbs-half-up-and-unrounded-cumulative",
+      "quote": "Hi! Sorry if this is a basic question, but could you help me make a small Node.js script named `breadcrumbs.js`? I\u2019d like it to read a route JSON file and show a summary that\u2019s easy to read. Could I run it with `node breadcrumbs.js <route.json>`? Please don\u2019t add any outside packages. The file needs to have a JSON list of route sections, each with `from`, `to`, and a number for `distanceKm`. Then it should print the full distance and the running distance after each section."
+    },
+    {
+      "description": "Source-specific native behavioral group: breadcrumbs-exact-schema-errors",
+      "id": "breadcrumbs-exact-schema-errors",
+      "quote": "Hi! Sorry if this is a basic question, but could you help me make a small Node.js script named `breadcrumbs.js`? I\u2019d like it to read a route JSON file and show a summary that\u2019s easy to read. Could I run it with `node breadcrumbs.js <route.json>`? Please don\u2019t add any outside packages. The file needs to have a JSON list of route sections, each with `from`, `to`, and a number for `distanceKm`. Then it should print the full distance and the running distance after each section."
+    },
+    {
+      "description": "Source-specific native behavioral group: breadcrumbs-continuity-and-overflow",
+      "id": "breadcrumbs-continuity-and-overflow",
+      "quote": "Hi! Sorry if this is a basic question, but could you help me make a small Node.js script named `breadcrumbs.js`? I\u2019d like it to read a route JSON file and show a summary that\u2019s easy to read. Could I run it with `node breadcrumbs.js <route.json>`? Please don\u2019t add any outside packages. The file needs to have a JSON list of route sections, each with `from`, `to`, and a number for `distanceKm`. Then it should print the full distance and the running distance after each section."
+    },
+    {
+      "description": "Source-specific native behavioral group: breadcrumbs-exact-usage-and-file-errors",
+      "id": "breadcrumbs-exact-usage-and-file-errors",
+      "quote": "Hi! Sorry if this is a basic question, but could you help me make a small Node.js script named `breadcrumbs.js`? I\u2019d like it to read a route JSON file and show a summary that\u2019s easy to read. Could I run it with `node breadcrumbs.js <route.json>`? Please don\u2019t add any outside packages. The file needs to have a JSON list of route sections, each with `from`, `to`, and a number for `distanceKm`. Then it should print the full distance and the running distance after each section."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "breadcrumbs.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "total += roundKm(leg.distanceKm);",
+      "before": "total += leg.distanceKm;",
+      "expected": "UNSOLVED",
+      "file": "breadcrumbs.js",
+      "id": "sum-rounded-legs",
+      "kind": "replace",
+      "target": "breadcrumbs-half-up-and-unrounded-cumulative"
+    },
+    {
+      "after": "Number(digits.charAt(firstDropped)) > 5",
+      "before": "Number(digits.charAt(firstDropped)) >= 5",
+      "expected": "UNSOLVED",
+      "file": "breadcrumbs.js",
+      "id": "round-half-down",
+      "kind": "replace",
+      "target": "breadcrumbs-half-up-and-unrounded-cumulative"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 487,
+      "role": "evaluator",
+      "sha256": "cb072a270f28069a5eb97378f891f3be829cd7e406954d140ae73a9db1bd7ac5"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5377,
+      "role": "evaluator",
+      "sha256": "f8b9742153d70c4a46b22feed63211a3d343e84d141077fc856d308b10faa50e"
+    },
+    "public/task.txt": {
+      "bytes": 3136,
+      "role": "instruction",
+      "sha256": "a2c89d751cd7f5b7f853386ddfc949086c27650b76de20346de66819035d7caf"
+    },
+    "reference/breadcrumbs.js": {
+      "bytes": 6597,
+      "role": "reference",
+      "sha256": "1c538ea9fbc14871092c6654cd1e28f01e3a7991cf938e044dc323a13e43f124"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-fa3b7229e02119a5ada6",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: breadcrumbs.js"
+}
