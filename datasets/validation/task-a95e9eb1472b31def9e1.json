@@ -1,0 +1,597 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-pretty-sorted-json",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-compact-sorted-json",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-multiline-data-error",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: hazel_dormancy.py"
+        },
+        "hazel-cli-usage": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: hazel_dormancy.py"
+        },
+        "hazel-invalid-api-values": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: hazel_dormancy.py"
+        },
+        "hazel-load-and-clean": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: hazel_dormancy.py"
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: hazel_dormancy.py"
+        },
+        "hazel-summary-and-empty": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: hazel_dormancy.py"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 33, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 138, in cli_good_bad\n    eq(json.loads(text, object_pairs_hook=ordered_object), summary)\n  File \"/evaluator/native_tests.py\", line 28, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ({'by_species': {'Hazel': 5, 'hazel': 0}, 'by_status': {'active': 2, 'dormant': 3, 'unknown': 0}, 'total': 0}, {'by_species': {'Hazel': 5, 'hazel': 0}, 'by_status': {'active': 2, 'dormant': 3, 'unknown': 0}, 'total': 5})\n"
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 33, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 117, in summary_empty\n    eq(m.summarize_logs(expected), summary)\n  File \"/evaluator/native_tests.py\", line 28, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ({'by_species': {'Hazel': 5, 'hazel': 0}, 'by_status': {'active': 2, 'dormant': 3, 'unknown': 0}, 'total': 0}, {'by_species': {'Hazel': 5, 'hazel': 0}, 'by_status': {'active': 2, 'dormant': 3, 'unknown': 0}, 'total': 5})\n"
+        }
+      },
+      "id": "wrong-total",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 33, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 143, in cli_good_bad\n    error(p, 2, message or \"error:\")\n  File \"/evaluator/native_tests.py\", line 57, in error\n    eq(proc.returncode, code)\n  File \"/evaluator/native_tests.py\", line 28, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (0, 2)\n"
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 33, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 127, in bad_api\n    raises(lambda: m.load_logs(name), message=message, exact_type=True)\n  File \"/evaluator/native_tests.py\", line 92, in raises\n    raise AssertionError(\"required exception was not raised\")\nAssertionError: required exception was not raised\n"
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "accept-unknown-status",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 33, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 138, in cli_good_bad\n    eq(json.loads(text, object_pairs_hook=ordered_object), summary)\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 359, in loads\n    return cls(**kw).decode(s)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 135, in ordered_object\n    eq(keys, sorted(keys))\n  File \"/evaluator/native_tests.py\", line 28, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (['total', 'by_status', 'by_species'], ['by_species', 'by_status', 'total'])\n"
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "unsorted-json-keys",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "hazel-cli-success-and-data-errors": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 33, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 132, in cli_good_bad\n    assert text.endswith(\"\\n\"), \"JSON output must end with a newline\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: JSON output must end with a newline\n"
+        },
+        "hazel-cli-usage": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-invalid-api-values": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-load-and-clean": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-malformed-csv-and-utf8": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "hazel-summary-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "missing-json-final-newline",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "4d626dd7ffaae8a0beb80665a8c9f5f91ec20b922bcc0529de4c8e53f22528dd",
+  "package_id": "task-a95e9eb1472b31def9e1",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 32351,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "The old checker actually rejected correct pretty JSON, compact JSON and a full multiline diagnostic. Their original UNSOLVED captures remain private and unchanged. The new checker tests exact parsed summary values and sorted unique keys at every object level plus the final newline, instead of a reference-specific space pattern. It removes only the unsourced physical-line count from diagnostics; exit status, required text, stderr routing, no stdout and no traceback remain checked. New wrong-order and missing-newline controls ensure the source obligations are not lost.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite behavioral checks on the explicitly supplied clarified input, not historical initial-only replay, formal R5/R6 results or independent reviewer qualification.",
+    "privacy": "Complete selected task, reference, native test closure, check plan and metadata were reviewed. Species names, calendar dates and temporary CSV fixture names are authored examples rather than participant identities; no native source ID, personal path or private crosswalk enters the package.",
+    "runtime": "A pinned official Python 3.12.10 image with only the standard library. Five positive/equivalent and five empty/negative controls passed both native evaluation and installed-wheel cold reproduction with zero author-workspace reads and real write/hidden-file denial probes.",
+    "source_resolution": "The exact original request and seven actual user clarifications specify trimmed CSV fields, status normalization and three-status ordering, plain nonnegative integer counts, real YYYY-MM-DD dates, ordinary ValueError for invalid rows, missing-column text, summary shape and sums, empty rows and extra columns, sorted JSON keys, a final newline, lowercase usage/error prefixes, stdout/stderr routing, exit 2 and no traceback. The complete source and recovered reference were replayed against their original bound bytes. Later corrections override earlier output-order suggestions."
+  }
+}

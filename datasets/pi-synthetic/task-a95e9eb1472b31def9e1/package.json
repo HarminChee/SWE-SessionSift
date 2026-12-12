@@ -1,0 +1,175 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: hazel-load-and-clean",
+      "id": "hazel-load-and-clean",
+      "quote": "can you make a little Python file named `hazel_dormancy.py` for my hazel dormancy logs? it should have a `load_logs(path)` thing that reads a UTF-8 CSV file with date, species, status, and count, cleans up the text, makes status lowercase, changes count to a whole number, and gives back rows with only those four things in them. then please add `summarize_logs(records)` to add things up by species and status. it also needs to work from the command line with one CSV path, print the summary as JSON with the keys in order and end it with a newline. if the usage is wrong or the log data is bad, it should exit with code 2 and show the error somewhere that isn't the normal output, with nothing printed there."
+    },
+    {
+      "description": "Source-specific native behavioral group: hazel-summary-and-empty",
+      "id": "hazel-summary-and-empty",
+      "quote": "can you make a little Python file named `hazel_dormancy.py` for my hazel dormancy logs? it should have a `load_logs(path)` thing that reads a UTF-8 CSV file with date, species, status, and count, cleans up the text, makes status lowercase, changes count to a whole number, and gives back rows with only those four things in them. then please add `summarize_logs(records)` to add things up by species and status. it also needs to work from the command line with one CSV path, print the summary as JSON with the keys in order and end it with a newline. if the usage is wrong or the log data is bad, it should exit with code 2 and show the error somewhere that isn't the normal output, with nothing printed there."
+    },
+    {
+      "description": "Source-specific native behavioral group: hazel-invalid-api-values",
+      "id": "hazel-invalid-api-values",
+      "quote": "can you make a little Python file named `hazel_dormancy.py` for my hazel dormancy logs? it should have a `load_logs(path)` thing that reads a UTF-8 CSV file with date, species, status, and count, cleans up the text, makes status lowercase, changes count to a whole number, and gives back rows with only those four things in them. then please add `summarize_logs(records)` to add things up by species and status. it also needs to work from the command line with one CSV path, print the summary as JSON with the keys in order and end it with a newline. if the usage is wrong or the log data is bad, it should exit with code 2 and show the error somewhere that isn't the normal output, with nothing printed there."
+    },
+    {
+      "description": "Source-specific native behavioral group: hazel-cli-success-and-data-errors",
+      "id": "hazel-cli-success-and-data-errors",
+      "quote": "can you make a little Python file named `hazel_dormancy.py` for my hazel dormancy logs? it should have a `load_logs(path)` thing that reads a UTF-8 CSV file with date, species, status, and count, cleans up the text, makes status lowercase, changes count to a whole number, and gives back rows with only those four things in them. then please add `summarize_logs(records)` to add things up by species and status. it also needs to work from the command line with one CSV path, print the summary as JSON with the keys in order and end it with a newline. if the usage is wrong or the log data is bad, it should exit with code 2 and show the error somewhere that isn't the normal output, with nothing printed there."
+    },
+    {
+      "description": "Source-specific native behavioral group: hazel-malformed-csv-and-utf8",
+      "id": "hazel-malformed-csv-and-utf8",
+      "quote": "can you make a little Python file named `hazel_dormancy.py` for my hazel dormancy logs? it should have a `load_logs(path)` thing that reads a UTF-8 CSV file with date, species, status, and count, cleans up the text, makes status lowercase, changes count to a whole number, and gives back rows with only those four things in them. then please add `summarize_logs(records)` to add things up by species and status. it also needs to work from the command line with one CSV path, print the summary as JSON with the keys in order and end it with a newline. if the usage is wrong or the log data is bad, it should exit with code 2 and show the error somewhere that isn't the normal output, with nothing printed there."
+    },
+    {
+      "description": "Source-specific native behavioral group: hazel-cli-usage",
+      "id": "hazel-cli-usage",
+      "quote": "can you make a little Python file named `hazel_dormancy.py` for my hazel dormancy logs? it should have a `load_logs(path)` thing that reads a UTF-8 CSV file with date, species, status, and count, cleans up the text, makes status lowercase, changes count to a whole number, and gives back rows with only those four things in them. then please add `summarize_logs(records)` to add things up by species and status. it also needs to work from the command line with one CSV path, print the summary as JSON with the keys in order and end it with a newline. if the usage is wrong or the log data is bad, it should exit with code 2 and show the error somewhere that isn't the normal output, with nothing printed there."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "hazel_dormancy.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "print(json.dumps(summary, ensure_ascii=False, sort_keys=True, indent=2))",
+      "before": "print(json.dumps(summary, ensure_ascii=False, sort_keys=True))",
+      "expected": "SOLVED",
+      "file": "hazel_dormancy.py",
+      "id": "equivalent-pretty-sorted-json",
+      "kind": "equivalent"
+    },
+    {
+      "after": "print(json.dumps(summary, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")))",
+      "before": "print(json.dumps(summary, ensure_ascii=False, sort_keys=True))",
+      "expected": "SOLVED",
+      "file": "hazel_dormancy.py",
+      "id": "equivalent-compact-sorted-json",
+      "kind": "equivalent"
+    },
+    {
+      "after": "print(f\"error: {exc}\\nPlease check the input.\", file=sys.stderr)",
+      "before": "print(f\"error: {exc}\", file=sys.stderr)",
+      "expected": "SOLVED",
+      "file": "hazel_dormancy.py",
+      "id": "equivalent-multiline-data-error",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "\"total\": 0,",
+      "before": "\"total\": total,",
+      "expected": "UNSOLVED",
+      "file": "hazel_dormancy.py",
+      "id": "wrong-total",
+      "kind": "replace",
+      "target": "hazel-summary-and-empty"
+    },
+    {
+      "after": "if False:",
+      "before": "if text not in STATUSES:",
+      "expected": "UNSOLVED",
+      "file": "hazel_dormancy.py",
+      "id": "accept-unknown-status",
+      "kind": "replace",
+      "target": "hazel-invalid-api-values"
+    },
+    {
+      "after": "print(json.dumps(dict(reversed(list(summary.items()))), ensure_ascii=False))",
+      "before": "print(json.dumps(summary, ensure_ascii=False, sort_keys=True))",
+      "expected": "UNSOLVED",
+      "file": "hazel_dormancy.py",
+      "id": "unsorted-json-keys",
+      "kind": "replace",
+      "target": "hazel-cli-success-and-data-errors"
+    },
+    {
+      "after": "print(json.dumps(summary, ensure_ascii=False, sort_keys=True), end=\"\")",
+      "before": "print(json.dumps(summary, ensure_ascii=False, sort_keys=True))",
+      "expected": "UNSOLVED",
+      "file": "hazel_dormancy.py",
+      "id": "missing-json-final-newline",
+      "kind": "replace",
+      "target": "hazel-cli-success-and-data-errors"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 441,
+      "role": "evaluator",
+      "sha256": "30e0efcf601e12e67fc71f3987747bd44758764ca2a2cd048e0f6aae70b1f346"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 6090,
+      "role": "evaluator",
+      "sha256": "33768908a1442e2aa924fa5d8348c8ab8f871eddad0127f99ebf6fd9e2244a1f"
+    },
+    "public/task.txt": {
+      "bytes": 4324,
+      "role": "instruction",
+      "sha256": "1d8fe64aae97af623992e3c9a41474f40f9263e91baf7876c088b563adb9113f"
+    },
+    "reference/hazel_dormancy.py": {
+      "bytes": 6288,
+      "role": "reference",
+      "sha256": "8268c21b78b307170f0a9c46bdeddf11c74ec4ac4f668481b0153a9ea4ba8899"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-a95e9eb1472b31def9e1",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. A separately preserved native counterexample audit found unsupported exact JSON spacing and single-physical-line stderr restrictions. The new checker accepts equivalent JSON whitespace while still requiring exact content, sorted unique keys and the final newline. Data-error prefixes, messages, stderr routing, no traceback and exit codes are unchanged; only the unsupported line count is removed.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: hazel_dormancy.py"
+}

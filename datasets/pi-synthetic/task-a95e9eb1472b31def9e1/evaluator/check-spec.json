@@ -1,0 +1,23 @@
+{
+  "check_ids": [
+    "hazel-load-and-clean",
+    "hazel-summary-and-empty",
+    "hazel-invalid-api-values",
+    "hazel-cli-success-and-data-errors",
+    "hazel-malformed-csv-and-utf8",
+    "hazel-cli-usage"
+  ],
+  "checker": "hazel",
+  "dependencies": [],
+  "main": "hazel_dormancy.py",
+  "node_version": null,
+  "python_version": [
+    3,
+    12,
+    10
+  ],
+  "required_outputs": [
+    "hazel_dormancy.py"
+  ],
+  "test_class": "hazel"
+}

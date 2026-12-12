@@ -1,0 +1,30 @@
+can you make a little Python file named `hazel_dormancy.py` for my hazel dormancy logs? it should have a `load_logs(path)` thing that reads a UTF-8 CSV file with date, species, status, and count, cleans up the text, makes status lowercase, changes count to a whole number, and gives back rows with only those four things in them. then please add `summarize_logs(records)` to add things up by species and status. it also needs to work from the command line with one CSV path, print the summary as JSON with the keys in order and end it with a newline. if the usage is wrong or the log data is bad, it should exit with code 2 and show the error somewhere that isn't the normal output, with nothing printed there.
+
+--- Additional supplied source clarification 1 ---
+yeah, that isn’t the list shape I meant. can you make `summarize_logs(records)` return an object with just `total`, `by_species`, and `by_status`? for the two rows, `total` should be 5 and `by_species` should have hazel at 5. also, please keep all three status keys in there even though unknown wasn’t used. and counts should only take regular whole-number text, not decimal or science-number stuff. can you fix that and show the command output again?
+
+--- Additional supplied source clarification 2 ---
+hmm, can you change it so it doesn’t make up statuses the log didn’t have? just use active, dormant, and unknown, in that order, and put 0 in for any missing ones. after trimming and making the status lowercase, it should only be one of those. species doesn’t need changing, that part’s fine. can you also check that the date is an actual YYYY-MM-DD date, species isn’t empty, counts aren’t below zero, and if a needed column is missing it fails clearly? the missing-column error needs to include the exact words `missing required column`.
+
+--- Additional supplied source clarification 3 ---
+okay so `2024-02-30` isn’t a real date, so yeah that part’s right. but the JSON keys should be sorted, so it should be `by_species`, then `by_status`, then `total`, not `total` first. can you change the successful output to that order?
+
+also for bad file data, stderr needs lowercase `error:` with no traceback. usage errors should have lowercase `usage:`. extra columns in the CSV can just be ignored, and rows that’re completely empty should be skipped.
+
+--- Additional supplied source clarification 4 ---
+hmm, that output looks cut off maybe? I need the error to clearly show the full exact text `missing required column`, not just `r:` or something at the end. can you check that case again and make sure the whole error actually gets printed?
+
+and yeah, `2024-02-30` should still be rejected—I was just checking how the message looks, not asking to let it through. I need any bad log data to show as a lowercase `error:` message, with no traceback. can you also check malformed CSV and invalid UTF-8 so those don’t leak a traceback either?
+
+--- Additional supplied source clarification 5 ---
+okay, I’m not quite done yet. the missing-column and bad-date results look right, I think. the part I’m still unsure about is when there are no actual log rows: it still needs to include active, dormant, and unknown, all at 0, with `by_species` as an empty object. can you check that exact case, along with a completely blank row and an extra column, without changing anything that already works for a valid file?
+
+--- Additional supplied source clarification 6 ---
+yeah, those are the messages I was after: a file without `status` should say `missing required column`, and `2024-02-30` should still get rejected because it isn’t a real date. so those parts seem right, I don’t see anything else off now, I think it’s good.
+
+--- Additional supplied source clarification 7 ---
+hmm, the bad-row part still isn’t quite what I meant. can you make `load_logs` itself raise a normal `ValueError` for those, not the other log-specific error? I’m worried the checks might not even be happening.
+
+please check that a missing `status` column, `2024-02-30`, blank species, `sideways`, a negative count, and a fractional count all fail as `ValueError`, while a good file still loads.
+
+also, the command line part should still turn those failures into exit 2, show a lowercase `error:` message with no traceback, and print nothing to stdout.
