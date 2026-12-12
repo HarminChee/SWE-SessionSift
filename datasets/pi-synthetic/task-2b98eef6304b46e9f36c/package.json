@@ -1,0 +1,183 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: exact-exports-and-silent-require",
+      "id": "exact-exports-and-silent-require",
+      "quote": "Hi! Sorry if this is a silly question. I\u2019m trying to make a small CommonJS module called `world-clock.js` that I can load using `require('./world-clock')`. It should compare timestamps and show each time in an IANA time zone I choose. Could you keep it to things that already come with Node, without adding any outside packages? I need it to export exactly `compareInstants(first, second)`, `formatInZone(instant, timeZone)`, `compareLocalClocks(first, firstZone, second, secondZone)`, and `differenceInSeconds(first, second)`. The timestamps should be strings like `2025-01-01T00:00:00Z`, and they may have 1\u20133 fractional digits and an explicit `\u00b1HH:MM` offset."
+    },
+    {
+      "description": "Source-specific native behavioral group: instant-and-fraction-order",
+      "id": "instant-and-fraction-order",
+      "quote": "Hi! Sorry if this is a silly question. I\u2019m trying to make a small CommonJS module called `world-clock.js` that I can load using `require('./world-clock')`. It should compare timestamps and show each time in an IANA time zone I choose. Could you keep it to things that already come with Node, without adding any outside packages? I need it to export exactly `compareInstants(first, second)`, `formatInZone(instant, timeZone)`, `compareLocalClocks(first, firstZone, second, secondZone)`, and `differenceInSeconds(first, second)`. The timestamps should be strings like `2025-01-01T00:00:00Z`, and they may have 1\u20133 fractional digits and an explicit `\u00b1HH:MM` offset."
+    },
+    {
+      "description": "Source-specific native behavioral group: iana-formats-dst",
+      "id": "iana-formats-dst",
+      "quote": "Hi! Sorry if this is a silly question. I\u2019m trying to make a small CommonJS module called `world-clock.js` that I can load using `require('./world-clock')`. It should compare timestamps and show each time in an IANA time zone I choose. Could you keep it to things that already come with Node, without adding any outside packages? I need it to export exactly `compareInstants(first, second)`, `formatInZone(instant, timeZone)`, `compareLocalClocks(first, firstZone, second, secondZone)`, and `differenceInSeconds(first, second)`. The timestamps should be strings like `2025-01-01T00:00:00Z`, and they may have 1\u20133 fractional digits and an explicit `\u00b1HH:MM` offset."
+    },
+    {
+      "description": "Source-specific native behavioral group: local-vs-instant",
+      "id": "local-vs-instant",
+      "quote": "Hi! Sorry if this is a silly question. I\u2019m trying to make a small CommonJS module called `world-clock.js` that I can load using `require('./world-clock')`. It should compare timestamps and show each time in an IANA time zone I choose. Could you keep it to things that already come with Node, without adding any outside packages? I need it to export exactly `compareInstants(first, second)`, `formatInZone(instant, timeZone)`, `compareLocalClocks(first, firstZone, second, secondZone)`, and `differenceInSeconds(first, second)`. The timestamps should be strings like `2025-01-01T00:00:00Z`, and they may have 1\u20133 fractional digits and an explicit `\u00b1HH:MM` offset."
+    },
+    {
+      "description": "Source-specific native behavioral group: timestamp-validation-all-functions",
+      "id": "timestamp-validation-all-functions",
+      "quote": "Hi! Sorry if this is a silly question. I\u2019m trying to make a small CommonJS module called `world-clock.js` that I can load using `require('./world-clock')`. It should compare timestamps and show each time in an IANA time zone I choose. Could you keep it to things that already come with Node, without adding any outside packages? I need it to export exactly `compareInstants(first, second)`, `formatInZone(instant, timeZone)`, `compareLocalClocks(first, firstZone, second, secondZone)`, and `differenceInSeconds(first, second)`. The timestamps should be strings like `2025-01-01T00:00:00Z`, and they may have 1\u20133 fractional digits and an explicit `\u00b1HH:MM` offset."
+    },
+    {
+      "description": "Source-specific native behavioral group: timezone-errors-and-negative-zero",
+      "id": "timezone-errors-and-negative-zero",
+      "quote": "Hi! Sorry if this is a silly question. I\u2019m trying to make a small CommonJS module called `world-clock.js` that I can load using `require('./world-clock')`. It should compare timestamps and show each time in an IANA time zone I choose. Could you keep it to things that already come with Node, without adding any outside packages? I need it to export exactly `compareInstants(first, second)`, `formatInZone(instant, timeZone)`, `compareLocalClocks(first, firstZone, second, secondZone)`, and `differenceInSeconds(first, second)`. The timestamps should be strings like `2025-01-01T00:00:00Z`, and they may have 1\u20133 fractional digits and an explicit `\u00b1HH:MM` offset."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "world-clock.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "module.exports = Object.defineProperties({}, {\n  compareInstants: {value: compareInstants}, formatInZone: {value: formatInZone},\n  compareLocalClocks: {value: compareLocalClocks}, differenceInSeconds: {value: differenceInSeconds}\n});",
+      "before": "module.exports = {compareInstants, formatInZone, compareLocalClocks, differenceInSeconds};",
+      "expected": "SOLVED",
+      "file": "world-clock.js",
+      "id": "equivalent-nonenumerable-exact-exports",
+      "kind": "equivalent"
+    },
+    {
+      "after": "return first === second ? 0 : first < second ? -10 : 10;",
+      "before": "return first === second ? 0 : first < second ? -1 : 1;",
+      "expected": "SOLVED",
+      "file": "world-clock.js",
+      "id": "equivalent-comparator-magnitude",
+      "kind": "equivalent"
+    },
+    {
+      "after": "return -Math.sign(second - first);",
+      "before": "return first === second ? 0 : first < second ? -1 : 1;",
+      "expected": "SOLVED",
+      "file": "world-clock.js",
+      "id": "equivalent-reverse-sign-comparator",
+      "kind": "equivalent"
+    },
+    {
+      "after": "return {local, zone, offset, readable: local};",
+      "before": "return {local, zone, offset};",
+      "expected": "SOLVED",
+      "file": "world-clock.js",
+      "id": "equivalent-additional-format-property",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "(instant(second) - instant(first)) / 1000",
+      "before": "(instant(first) - instant(second)) / 1000",
+      "expected": "UNSOLVED",
+      "file": "world-clock.js",
+      "id": "reverse-difference",
+      "kind": "replace",
+      "target": "instant-and-fraction-order"
+    },
+    {
+      "after": "return {local, zone, offset: '+00:00'};",
+      "before": "return {local, zone, offset};",
+      "expected": "UNSOLVED",
+      "file": "world-clock.js",
+      "id": "wrong-zone-offset",
+      "kind": "replace",
+      "target": "iana-formats-dst"
+    },
+    {
+      "after": "module.exports = {compareInstants, formatInZone, compareLocalClocks, differenceInSeconds};\nObject.defineProperty(module.exports, 'extra', {value: 1});",
+      "before": "module.exports = {compareInstants, formatInZone, compareLocalClocks, differenceInSeconds};",
+      "expected": "UNSOLVED",
+      "file": "world-clock.js",
+      "id": "extra-nonenumerable-export",
+      "kind": "replace",
+      "target": "exact-exports-and-silent-require"
+    },
+    {
+      "after": "return first === second ? 0 : first < second ? 1 : -1;",
+      "before": "return first === second ? 0 : first < second ? -1 : 1;",
+      "expected": "UNSOLVED",
+      "file": "world-clock.js",
+      "id": "reverse-comparison-order",
+      "kind": "replace",
+      "target": "instant-and-fraction-order"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 835,
+      "role": "metadata",
+      "sha256": "cbcccf10ad1bbe8c9ac5df09fe7687d9b70c66e9ef7f98bd7c7e8546fcf4379c"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "e8fc9b968b53b47c6b41910fee65f3fbfaf59c01b5e04b7f82d66739956fe88a"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 426,
+      "role": "evaluator",
+      "sha256": "3391fb1f527d3b52e3211ea1468a37158c7a92ca22df51b62aeaf69e3bce129c"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5100,
+      "role": "evaluator",
+      "sha256": "a2da80a52bb1a4f8a179054689b0bec05afa309882b3583f0d46b5cc78aa6a9f"
+    },
+    "public/task.txt": {
+      "bytes": 3803,
+      "role": "instruction",
+      "sha256": "49cd4500429ea33b2de4f5c21b8b475125d0c5449f94e1d06f0697cd5dd2a7a4"
+    },
+    "reference/world-clock.js": {
+      "bytes": 3281,
+      "role": "reference",
+      "sha256": "2c2a13a7ca9aa6c1bfe2c9241942e6548aba4b68cfd3d65eb7094ae5cb1dba13"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-2b98eef6304b46e9f36c",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound native checker are projected. Check identities follow the original helper's exact output convention. This selected input profile is not historical initial-only replay. This version restores the complete source-bound actual user clarifications omitted by an earlier consumer that recognized only a different carrier name. All text, native event identities, chronology and original wire hashes were reverified. Raw locators and private provenance remain host-only; no assistant answer or generated metadata is substituted for user requirements. New native checks preserve exactly four exported names without requiring enumerability, evaluate numeric ordering by sign without fixing nonzero magnitude, and check all required format fields without prohibiting unspecified additional properties. The explicit no-negative-zero requirement for differenceInSeconds remains unchanged, as do all timestamps, offsets, IANA, DST and error checks. Actual old false rejections and all original controls are preserved.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: world-clock.js"
+}

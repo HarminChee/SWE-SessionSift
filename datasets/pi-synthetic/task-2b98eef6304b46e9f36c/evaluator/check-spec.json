@@ -1,0 +1,22 @@
+{
+  "check_ids": [
+    "exact-exports-and-silent-require",
+    "instant-and-fraction-order",
+    "iana-formats-dst",
+    "local-vs-instant",
+    "timestamp-validation-all-functions",
+    "timezone-errors-and-negative-zero"
+  ],
+  "checker": "clock",
+  "dependencies": [],
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "world-clock.js"
+  ],
+  "test_class": "clock"
+}

@@ -1,0 +1,652 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-nonenumerable-exact-exports",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-comparator-magnitude",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-reverse-sign-comparator",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-additional-format-property",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: world-clock.js"
+        },
+        "iana-formats-dst": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: world-clock.js"
+        },
+        "instant-and-fraction-order": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: world-clock.js"
+        },
+        "local-vs-instant": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: world-clock.js"
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: world-clock.js"
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: world-clock.js"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 22, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 69, in <lambda>\n    check(\"instant-and-fraction-order\", lambda: node(prefix + \"\"\"\n                                                ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 41, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 36, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 18, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reverse-difference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 22, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 77, in <lambda>\n    check(\"iana-formats-dst\", lambda: node(prefix + \"\"\"\n                                      ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 41, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 36, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 18, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "instant-and-fraction-order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "wrong-zone-offset",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 22, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 68, in <lambda>\n    versions(\"node\"), eq(node(prefix + \"assert.deepEqual(Reflect.ownKeys(m).sort(),['compareInstants','compareLocalClocks','differenceInSeconds','formatInZone']);\"), \"\")))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 41, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 36, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 18, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "local-vs-instant": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "extra-nonenumerable-export",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "exact-exports-and-silent-require": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "iana-formats-dst": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "instant-and-fraction-order": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 22, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 69, in <lambda>\n    check(\"instant-and-fraction-order\", lambda: node(prefix + \"\"\"\n                                                ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 41, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 36, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 18, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "local-vs-instant": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 22, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 85, in <lambda>\n    check(\"local-vs-instant\", lambda: node(prefix + \"\"\"\n                                      ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 41, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 36, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 18, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "timestamp-validation-all-functions": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "timezone-errors-and-negative-zero": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reverse-comparison-order",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "b5169a3ea395da0bb7c6845cc358947605717f849fe0fab305eb065527e1e5fa",
+  "package_id": "task-2b98eef6304b46e9f36c",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 28705,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "Four real old false rejections are preserved: non-enumerable required exports, equivalent numeric comparator magnitude, a standard reverse-sign comparator, and an additional harmless formatted-object property. The source requires exact module export names but not enumerability. Numeric comparison is evaluated by ordering rather than reference-specific magnitude; numeric comparator zero remains distinct from the explicit no-negative-zero obligation on differenceInSeconds. All required format fields remain exact without inventing an exclusive output field set. New extra-export and reversed-order negatives retain those actual obligations.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite behavioral tests of the explicitly supplied clarified input; no historical initial-only replay, formal R5/R6 result or independent reviewer qualification claim.",
+    "privacy": "Complete selected task, reference, native test closure, check plan and metadata were read. Timestamps and public IANA zone names are functional examples, not participant identities; native source IDs, private host paths and source crosswalks are absent.",
+    "runtime": "A dependency-free Node.js module and standard-library Python checker in the pinned official Node 22.23.3/Python 3.11.2 image, including its actual IANA time-zone data. All eleven reference/equivalent/empty/negative controls passed fresh native and installed-wheel cold reproduction with zero author-workspace reads and real write/hidden-host-read denial probes.",
+    "source_resolution": "The complete initial request and five actual user clarifications specify exactly four CommonJS exports, valid four-digit ISO timestamps with explicit offset and millisecond fractions, strict case/whitespace validation, correct instant/local ordering, first-minus-second differences, local/zone/offset fields, IANA/DST behavior, TypeError versus RangeError, and no negative zero specifically for differenceInSeconds. Initial and followup messages were reverified against original native roles, identities, complete text, chronology and wire digests."
+  }
+}
