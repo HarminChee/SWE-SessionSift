@@ -1,0 +1,5 @@
+Workbook overview is a structural map of the workbook, intended to help the agent decide where to look before reading detailed cell ranges. On a successful Office.js read, it returns formatted text with the workbook name, worksheet names/order/visibility and used-range dimensions, header-like values, table names and sizes, and visible workbook-level named ranges.
+
+It is not a dump of all cell values/formulas, and the shown function does not write workbook data. For its header sample the implementation reads row 1 and removes empty values; it displays up to eight of those values. Despite the nearby 'first populated row' comment, it does not search for an arbitrary first nonempty row.
+
+The on-demand tool calls buildOverview directly and returns an error message if that read fails. The separately supplied earlier blueprint view shows a companion helper reusing buildOverview and caching its result until refresh/invalidation. That is a different entry path in that view, not proof of the companion's later live state.
