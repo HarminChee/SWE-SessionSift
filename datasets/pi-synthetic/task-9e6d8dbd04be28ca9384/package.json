@@ -1,0 +1,181 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: habitat-aggregation-exact-schema-unique-total",
+      "id": "habitat-aggregation-exact-schema-unique-total",
+      "quote": "need `habitat_tracker.py` in the current folder asap. it should read the alligator survey CSV and print a clean sorted JSON summary by animal and habitat. add `--compact` for compact output. bad survey data needs a clear error on stderr, status 2, and nothing on stdout. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: habitat-count-sums-across-animal-and-habitat",
+      "id": "habitat-count-sums-across-animal-and-habitat",
+      "quote": "need `habitat_tracker.py` in the current folder asap. it should read the alligator survey CSV and print a clean sorted JSON summary by animal and habitat. add `--compact` for compact output. bad survey data needs a clear error on stderr, status 2, and nothing on stdout. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: habitat-unique-sorted-latest-date-and-names",
+      "id": "habitat-unique-sorted-latest-date-and-names",
+      "quote": "need `habitat_tracker.py` in the current folder asap. it should read the alligator survey CSV and print a clean sorted JSON summary by animal and habitat. add `--compact` for compact output. bad survey data needs a clear error on stderr, status 2, and nothing on stdout. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: habitat-valid-extras-and-strict-row-length",
+      "id": "habitat-valid-extras-and-strict-row-length",
+      "quote": "need `habitat_tracker.py` in the current folder asap. it should read the alligator survey CSV and print a clean sorted JSON summary by animal and habitat. add `--compact` for compact output. bad survey data needs a clear error on stderr, status 2, and nothing on stdout. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: habitat-invalid-dates-counts-headers-quoting",
+      "id": "habitat-invalid-dates-counts-headers-quoting",
+      "quote": "need `habitat_tracker.py` in the current folder asap. it should read the alligator survey CSV and print a clean sorted JSON summary by animal and habitat. add `--compact` for compact output. bad survey data needs a clear error on stderr, status 2, and nothing on stdout. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: habitat-conflicting-names-error-identifies-id",
+      "id": "habitat-conflicting-names-error-identifies-id",
+      "quote": "need `habitat_tracker.py` in the current folder asap. it should read the alligator survey CSV and print a clean sorted JSON summary by animal and habitat. add `--compact` for compact output. bad survey data needs a clear error on stderr, status 2, and nothing on stdout. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: habitat-pretty-compact-literal-cli-errors",
+      "id": "habitat-pretty-compact-literal-cli-errors",
+      "quote": "need `habitat_tracker.py` in the current folder asap. it should read the alligator survey CSV and print a clean sorted JSON summary by animal and habitat. add `--compact` for compact output. bad survey data needs a clear error on stderr, status 2, and nothing on stdout. how long will this take?"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "habitat_tracker.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "options[\"indent\"] = 4",
+      "before": "options[\"indent\"] = 2",
+      "expected": "SOLVED",
+      "file": "habitat_tracker.py",
+      "id": "equivalent-four-space-pretty-output",
+      "kind": "equivalent"
+    },
+    {
+      "after": "options[\"separators\"] = (\", \", \": \")",
+      "before": "options[\"separators\"] = (\",\", \":\")",
+      "expected": "SOLVED",
+      "file": "habitat_tracker.py",
+      "id": "equivalent-single-line-json-spacing",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "\"total_alligators\": total",
+      "before": "\"total_alligators\": len(animals)",
+      "expected": "UNSOLVED",
+      "file": "habitat_tracker.py",
+      "id": "counts-instead-of-unique-animals",
+      "kind": "replace",
+      "target": "habitat-aggregation-exact-schema-unique-total"
+    },
+    {
+      "after": "animal[\"observation_count\"] += 1",
+      "before": "animal[\"observation_count\"] += count",
+      "expected": "UNSOLVED",
+      "file": "habitat_tracker.py",
+      "id": "count-rows-not-observations",
+      "kind": "replace",
+      "target": "habitat-count-sums-across-animal-and-habitat"
+    },
+    {
+      "after": "options[\"indent\"] = None",
+      "before": "options[\"indent\"] = 2",
+      "expected": "UNSOLVED",
+      "file": "habitat_tracker.py",
+      "id": "default-output-not-pretty",
+      "kind": "replace",
+      "target": "habitat-pretty-compact-literal-cli-errors"
+    },
+    {
+      "after": "options[\"indent\"] = 2",
+      "before": "options[\"separators\"] = (\",\", \":\")",
+      "expected": "UNSOLVED",
+      "file": "habitat_tracker.py",
+      "id": "compact-output-not-single-line",
+      "kind": "replace",
+      "target": "habitat-pretty-compact-literal-cli-errors"
+    },
+    {
+      "after": "print(json.dumps(report, **options), end=\"\")",
+      "before": "print(json.dumps(report, **options))",
+      "expected": "UNSOLVED",
+      "file": "habitat_tracker.py",
+      "id": "missing-final-newline",
+      "kind": "replace",
+      "target": "habitat-pretty-compact-literal-cli-errors"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 835,
+      "role": "metadata",
+      "sha256": "cbcccf10ad1bbe8c9ac5df09fe7687d9b70c66e9ef7f98bd7c7e8546fcf4379c"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "e8fc9b968b53b47c6b41910fee65f3fbfaf59c01b5e04b7f82d66739956fe88a"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 584,
+      "role": "evaluator",
+      "sha256": "92611674b5332185c71e63170684cc05ac12b8eac633f5b36702befeec728d84"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 6410,
+      "role": "evaluator",
+      "sha256": "282f1a5be02008b168f74c1a2e22ca2b86c3edda5fe5827925b3079c6139651f"
+    },
+    "public/task.txt": {
+      "bytes": 2889,
+      "role": "instruction",
+      "sha256": "75efa299d34729727d43442f6c93ec792ee2771f1628e9fba63258ae9a3a5cd6"
+    },
+    "reference/habitat_tracker.py": {
+      "bytes": 5037,
+      "role": "reference",
+      "sha256": "ebd4b37d23808901dc3a744655153ac5603b86157c08ad2909acdf86c8840339"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-9e6d8dbd04be28ca9384",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound native checker are projected. Check identities follow the original helper's exact output convention. This selected input profile is not historical initial-only replay. This version restores the complete source-bound actual user clarifications omitted by an earlier consumer that recognized only a different carrier name. All text, native event identities, chronology and original wire hashes were reverified. Raw locators and private provenance remain host-only; no assistant answer or generated metadata is substituted for user requirements. The source requires pretty default output and one-line compact output, not reference-specific indentation or separator spacing. The new checker retains all parsed values, exact field sets, aggregation, ordering, errors and newline requirements. Actual old presentation false rejections remain preserved, and three new negatives verify each required presentation boundary.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: habitat_tracker.py"
+}

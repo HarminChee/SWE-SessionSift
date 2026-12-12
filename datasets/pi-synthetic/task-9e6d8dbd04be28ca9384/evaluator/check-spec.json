@@ -1,0 +1,23 @@
+{
+  "check_ids": [
+    "habitat-aggregation-exact-schema-unique-total",
+    "habitat-count-sums-across-animal-and-habitat",
+    "habitat-unique-sorted-latest-date-and-names",
+    "habitat-valid-extras-and-strict-row-length",
+    "habitat-invalid-dates-counts-headers-quoting",
+    "habitat-conflicting-names-error-identifies-id",
+    "habitat-pretty-compact-literal-cli-errors"
+  ],
+  "checker": "habitat",
+  "dependencies": [],
+  "node_version": null,
+  "python_version": [
+    3,
+    12,
+    10
+  ],
+  "required_outputs": [
+    "habitat_tracker.py"
+  ],
+  "test_class": "habitat"
+}

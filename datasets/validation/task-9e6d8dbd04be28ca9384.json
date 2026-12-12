@@ -1,0 +1,638 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-four-space-pretty-output",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-single-line-json-spacing",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: habitat_tracker.py"
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: habitat_tracker.py"
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: habitat_tracker.py"
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: habitat_tracker.py"
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: habitat_tracker.py"
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: habitat_tracker.py"
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: habitat_tracker.py"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 21, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 66, in aggregation\n    equal(report[\"total_alligators\"], 2)\n  File \"/evaluator/native_tests.py\", line 27, in equal\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (9, 2)\n"
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 21, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 103, in lengths\n    equal(report[\"total_alligators\"], 2)\n  File \"/evaluator/native_tests.py\", line 27, in equal\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (9, 2)\n"
+        }
+      },
+      "id": "counts-instead-of-unique-animals",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 21, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 76, in sums\n    equal([row[\"observation_count\"] for row in report[\"by_alligator\"]], [7, 2])\n  File \"/evaluator/native_tests.py\", line 27, in equal\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ([2, 2], [7, 2])\n"
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 21, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 84, in sorted_report\n    equal(report[\"by_alligator\"], [\n  File \"/evaluator/native_tests.py\", line 27, in equal\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ([{'id': 'A1', 'name': 'Ana', 'observation_count': 2, 'habitats': ['Marsh', 'River'], 'last_seen': '2024-02-29'}, {'id': 'A2', 'name': 'Bo', 'observation_count': 2, 'habitats': ['River'], 'last_seen': '2024-01-04'}], [{'id': 'A1', 'name': 'Ana', 'observation_count': 7, 'habitats': ['Marsh', 'River'], 'last_seen': '2024-02-29'}, {'id': 'A2', 'name': 'Bo', 'observation_count': 2, 'habitats': ['River'], 'last_seen': '2024-01-04'}])\n"
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "count-rows-not-observations",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 21, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 136, in cli_format\n    assert len(lines) > 1 and any(line[:1].isspace() for line in lines[1:])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "default-output-not-pretty",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 21, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 140, in cli_format\n    equal(len(compact.stdout.decode().splitlines()), 1)\n  File \"/evaluator/native_tests.py\", line 27, in equal\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (42, 1)\n"
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "compact-output-not-single-line",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "habitat-aggregation-exact-schema-unique-total": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-conflicting-names-error-identifies-id": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-count-sums-across-animal-and-habitat": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-invalid-dates-counts-headers-quoting": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-pretty-compact-literal-cli-errors": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 21, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 134, in cli_format\n    assert text.endswith(\"\\n\")\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "habitat-unique-sorted-latest-date-and-names": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "habitat-valid-extras-and-strict-row-length": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "missing-final-newline",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "35de3fdaf33f3b3254c37c144d62f73f736d3dde0243831af8afc6e90875b7aa",
+  "package_id": "task-9e6d8dbd04be28ca9384",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 28690,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "Four-space pretty output and single-line output with ordinary separator spaces were actually rejected by the old checker although the user did not prescribe those whitespace choices. The new version retains exact parsed values, field sets, aggregation, ordering, newline, one-line compact output and all original error checks. New negatives separately reject non-pretty default output, multiline compact output and a missing final newline.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite behavioral evaluation of explicitly supplied clarified input, not historical initial-only replay, formal R5/R6 results or an independent reviewer approval.",
+    "privacy": "Complete selected task, reference implementation, native tests, check plan and metadata were read. Animal names, habitat labels, dates and survey fixtures are authored examples. Native source IDs, private mappings, full transcripts and personal paths are excluded from the public package.",
+    "runtime": "Only Python's standard library in the pinned official Python 3.12.10 image. All ten reference/equivalent/empty/negative controls passed fresh native execution and installed-wheel cold reproduction, with zero author-workspace reads and real non-root write/hidden-host-read denial probes.",
+    "source_input_repair": "The old consumer omitted the bound interaction carrier. Its original package and captures remain unchanged; the complete eight-message input was restored from actual user messages, not inferred from the reference or checker.",
+    "source_resolution": "The complete original request and seven actual user clarifications specify the CLI, required CSV headers, positive counts, exact summary field sets, unique animal counts, summed observation counts, unique/sorted habitats and IDs, latest dates, conflicting-name errors, strict row widths and quoting, no-data rejection, default pretty JSON with a final newline, compact one-line JSON and stdout/stderr/status behavior. Later row-width clarification overrides the earlier ambiguous missing-extra-value wording. Initial and subsequent user events were independently checked against complete native roles, identities, text, chronology and original wire bytes."
+  }
+}

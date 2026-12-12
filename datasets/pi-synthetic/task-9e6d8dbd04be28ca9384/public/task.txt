@@ -1,0 +1,22 @@
+need `habitat_tracker.py` in the current folder asap. it should read the alligator survey CSV and print a clean sorted JSON summary by animal and habitat. add `--compact` for compact output. bad survey data needs a clear error on stderr, status 2, and nothing on stdout. how long will this take?
+
+--- Additional supplied source clarification 1 ---
+no sample file needed. build it now, dont wait. use `python habitat_tracker.py INPUT_CSV [--compact]`. required headers: `id`, `name`, `habitat`, `observed_on`, `count`; extra columns ok. each row is 1 observation and `count` must be a positive integer. combine repeated records in the summary, dont just list rows. how long will this take?
+
+--- Additional supplied source clarification 2 ---
+output shape is wrong. top-level keys must be exactly `total_alligators`, `total_observations`, `by_alligator`, `by_habitat`. drop any mean, date-range, or invented totals. animal items: `id`, `name`, `observation_count`, `habitats`, `last_seen`; habitat items: `habitat`, `alligator_ids`, `observation_count`. sum counts, keep habitats/ids unique, sort animals by id and habitats alphabetically. header-only/no data rows must fail too. fix this asap and retest. how long?
+
+--- Additional supplied source clarification 3 ---
+yes, extra CSV columns are fine and can be ignored. but same `id` with 2 different non-empty names needs to be rejected, and error must show the id. dates must be valid `YYYY-MM-DD` only—no datetimes or fallback parsing. fix + retest asap, how long?
+
+--- Additional supplied source clarification 4 ---
+ok trimming names and missing `notes` is fine. the real issue is `observation_count`: Ana’s 2 rows with counts 1 and 1 need to total 2, and `total_observations` needs to add all count values too. check that across animals and habitats, plus bad CSV quoting and wrong row lengths. fix whatever fails asap. how long?
+
+--- Additional supplied source clarification 5 ---
+`total_alligators` is still wrong. it needs to be the number of unique ids, not counts added together. 2 different animals should stay 2 even if A1 has count 5. also, a row with no `notes` value is still valid, dont reject gaps in extra columns. fix the unique-id count and rerun the aggregation checks asap. how long?
+
+--- Additional supplied source clarification 6 ---
+that row is still broken because it doesnt match the header. ignore extra cols, but it needs exactly the same number of fields as the header, even if extra vals are blank or missing. fix it and run the full error suite before calling it done. how long?
+
+--- Additional supplied source clarification 7 ---
+great, aggregation and row handling look right now. final check asap: good runs need zero stderr and exit 0, bad runs exit 2 with nothing on stdout. default JSON must be pretty-printed with a trailing newline; `--compact` must be one line. run it and send it over. how long?
