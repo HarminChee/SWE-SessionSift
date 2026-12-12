@@ -1,0 +1,7 @@
+The first line says that an extension running inside the sandbox cannot use the particular API named api.agent there. It does not say that every extension API is unavailable, or that api.agent is unavailable in every runtime.
+
+For overlays and widgets, this bridge currently carries plain text. An extension can communicate words through it, but should not expect an arbitrary custom HTML/DOM interface to come through the same bridge.
+
+For example, sending the words for a status message is within the stated text-only limit; sending a custom form or button layout as arbitrary HTML/DOM through that bridge is not. This is a limit of the described bridge, not evidence that the whole application has no buttons, overlays, or other UI.
+
+These are explanations of the supplied notes, not a verification of the running implementation. The notes do not define api.agent's individual methods, give a release/version, or say when these limits will change. Determining which specific workflow needs that API would require its definition; no implementation change or live test is needed merely to explain the message.

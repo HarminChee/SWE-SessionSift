@@ -1,0 +1,7 @@
+Can you explain what this means in user terms?
+
+ api.agent is not available in
+ sandbox runtime.
+ - overlay/widget bridge is text-only
+ right now (textContent projection),
+ no arbitrary HTML/DOM bridge.
