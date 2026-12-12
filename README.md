@@ -3,8 +3,15 @@
 </p>
 
 <p align="center">
+  <a name="environment-engineering-for-coding-agents"></a>
   <strong>Turn real developer sessions into executable tasks for software agents.</strong><br>
-  <sub>Part 3 of Microsoft’s <a href="#environment-engineering-for-coding-agents"><strong>Environment Engineering for Coding Agents</strong></a> trilogy</sub>
+  <sub>Part 3 of Microsoft’s <strong>Environment Engineering for Coding Agents</strong> trilogy</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/microsoft/RepoLaunch/tree/main"><img width="32%" src="docs/assets/trilogy/repolaunch.svg" alt="Part 1 · RepoLaunch. Set up dependencies, build the project, and run its tests."></a>
+  <a href="https://github.com/microsoft/RepoLaunch/tree/change2task"><img width="32%" src="docs/assets/trilogy/change2task.svg" alt="Part 2 · Change2Task. Turn merged pull requests into executable tasks with patches."></a>
+  <a href="#siftbench"><img width="32%" src="docs/assets/trilogy/swe-sessionsift.svg" alt="Part 3 · SWE-SessionSift · You are here. Build tasks from real developer sessions and study agent behavior on SiftBench."></a>
 </p>
 
 <p align="center">
@@ -110,16 +117,6 @@ The study includes **5,526** cases from open source sessions and **1,187** from 
 The paired comparison holds the task and information fixed and varies when the agent receives it. Differences are in percentage points (pp).
 
 **Data availability.** We plan to release the open source portion of SiftBench separately. Microsoft internal sessions and cases remain private. [Study and release scope](docs/release-boundary.md)
-
-## <img src="docs/assets/icons/trilogy.svg" width="32" alt="">Environment Engineering for Coding Agents
-
-A coding agent needs a project it can run, a task a developer would ask for, and a way to check its work. Explore how the three projects in Microsoft’s trilogy fit together.
-
-`01` &nbsp;[**RepoLaunch ↗**](https://github.com/microsoft/RepoLaunch/tree/main) &nbsp;·&nbsp; **Build the environment**<br>Install dependencies, build the project in a container, and collect structured test results.
-
-`02` &nbsp;[**Change2Task ↗**](https://github.com/microsoft/RepoLaunch/tree/change2task) &nbsp;·&nbsp; **Synthesize tasks**<br>From a merged pull request, generate one patch to set up the task and another to restore the solution.
-
-`03` &nbsp;**SWE-SessionSift** &nbsp;·&nbsp; **Study agent behavior**<br>Turn developer sessions into tasks, from code changes to diagnoses, reviews, and plans. Our [SiftBench study](#siftbench) compares completion rates when agents get the same information up front or over several turns.
 
 ## <img src="docs/assets/icons/docs.svg" width="32" alt="">Documentation
 

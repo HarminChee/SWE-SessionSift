@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="178" viewBox="0 0 300 178" role="img" aria-labelledby="title desc">
+  <title id="title">Part 1 · RepoLaunch</title>
+  <desc id="desc">Install dependencies, build the project, and run its tests.</desc>
+  <style>
+    svg { --bg: #fafaf8; --edge: #d4d6d3; --ink: #235fa7; --mid: #a6d4fc; --soft: #e1f2ff }
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: 700 }
+    .part { font-size: 15px; letter-spacing: 1.2px; fill: var(--ink) }
+    .name, .copy { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+    .name { font-size: 25px; letter-spacing: -.7px; fill: #20221f }
+    .copy { font-size: 16.5px; font-weight: 400; fill: #41484e }
+    .compact { display: none }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #1a1d21; --edge: #3e454e; --ink: #89c6ff; --mid: #1a4977; --soft: #102f51 }
+      .name { fill: #faf7f1 }
+      .copy { fill: #d7dce2 }
+    }
+    @media (max-width: 209px) {
+      .wide { display: none }
+      .compact { display: inline }
+      .part { font-size: 29px }
+      .name { font-size: 33px }
+      .copy { font-size: 26px }
+      .symbol { transform: translate(25px, 14px) scale(1.32) }
+      .frame { stroke-width: 3px }
+    }
+  </style>
+  <rect class="frame" x="4" y="2.5" width="292" height="173" rx="14" fill="var(--bg)" stroke="var(--edge)" stroke-width="1.5"/>
+  <g class="symbol" transform="translate(24 17)" stroke="var(--ink)" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="var(--mid)" d="M2 13 24 2l22 11v24L24 48 2 37Z"/>
+    <path fill="var(--soft)" d="M2 13 24 2l22 11-22 11Z"/>
+    <path fill="var(--ink)" d="m24 24 22-11v24L24 48Z"/>
+    <path fill="none" d="M13 7.5 35 18.5M8 23l5 7-5 2m7 2 4 2"/>
+    <path stroke="var(--soft)" d="m30 28 10-5m-10 12 6-3"/>
+  </g>
+  <g class="wide">
+    <text class="part" x="84" y="47">PART 01</text>
+    <text class="name" x="24" y="99">RepoLaunch</text>
+    <text class="copy" x="24" y="130">Install dependencies, build the<tspan x="24" dy="23">project, and run its tests.</tspan></text>
+  </g>
+  <path class="wide" d="M259 50l16-16m-14 0h14v14" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="compact" text-anchor="middle">
+    <text class="part" x="188" y="58">PART 01</text>
+    <text class="name" x="150" y="113">RepoLaunch</text>
+    <text class="copy" x="150" y="151">Build &amp; test</text>
+  </g>
+</svg>
