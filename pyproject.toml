@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "swe-sessionsift"
+version = "0.3.0"
+description = "Source-bound software tasks, calibrated evaluation, and agent interfaces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "SWE-SessionSift contributors"}]
+keywords = ["agents", "evaluation", "mcp", "software-engineering", "benchmark"]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.3,<3"]
+dev = ["build>=1.2,<2", "ruff>=0.11,<1"]
+
+[project.scripts]
+swe-sessionsift = "swe_sessionsift.cli:main"
+swe-sessionsift-mcp = "swe_sessionsift.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/HarminChee/SWE-SessionSift"
+Issues = "https://github.com/HarminChee/SWE-SessionSift/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swe_sessionsift"]
+
+[tool.hatch.build.targets.wheel.force-include]
+".agents/skills/swe-sessionsift" = "swe_sessionsift/resources/skill"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src", "/tests", "/examples", "/docs", "/.agents", "/.github",
+  "/pyproject.toml", "/README.md", "/README.zh-CN.md", "/LICENSE", "/NOTICE",
+  "/AGENTS.md", "/.gitignore", "/.gitattributes", "/.editorconfig",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.format]
+line-ending = "lf"

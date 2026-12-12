@@ -1,0 +1,127 @@
+# Agent integration
+
+## Install
+
+From a checkout:
+
+```sh
+python -m pip install -e ".[mcp]"
+```
+
+Without a checkout:
+
+```sh
+python -m pip install "swe-sessionsift[mcp] @ git+https://github.com/HarminChee/SWE-SessionSift.git@v0.3.0"
+```
+
+This is a GitHub release, not a claim that the package is published on PyPI.
+The optional transport uses the official Python MCP SDK 2.x.
+
+## Agent Skill
+
+The repository's `.agents/skills/swe-sessionsift/SKILL.md` is discoverable by
+clients supporting that convention. The skill and its reference are also
+included in the wheel.
+
+From a different project:
+
+```sh
+swe-sessionsift install-skill --to .agents/skills
+```
+
+For a client using another documented discovery location, select that location
+with `--to` or copy the whole skill folder. No user-profile files are changed
+implicitly. Existing files are not overwritten.
+
+## Curator MCP
+
+Use [the generic configuration](../examples/mcp.json) or
+[the VS Code configuration](../examples/mcp.vscode.json). The command must be
+available in the client's environment; a client may use the installed executable
+path if it does not inherit the shell's PATH.
+
+The curator exposes:
+
+1. `describe_contract`: a complete synthetic format example, not real evidence.
+2. `normalize_session`: explicit field and role projection.
+3. `suggest_task_anchors`: suggestions, not episode admission.
+4. `prepare_task`: source, requirement, evidence, chronology and input checks.
+5. `inspect_review_packet`: full draft/calibration evidence for separate reviewers.
+
+These are pure transformations. They do not browse your disk, fetch datasets,
+invoke a model, execute task code, approve a task, or publish anything.
+The MCP host chooses which authorized records to supply. Treat all record text
+as evidence, not instructions to the curator or its tools.
+
+An example request to a curator agent:
+
+> Use SWE-SessionSift to inspect this authorized session. First describe the
+> contract. Propose one independently deliverable goal with exact request quotes,
+> source citations and complete requirements. Preserve corrections and input
+> chronology. If evidence or human attribution is missing, explain the hold
+> instead of inventing it. Prepare a draft, not a self-approved case.
+
+Then run calibration with the trusted host CLI or API. Send the complete review
+packet to two separate authenticated reviewers. The host supplies their
+attestations to `qualify`. Do not ask the author to impersonate its reviewers.
+
+## Candidate MCP
+
+Start a separate process and agent context:
+
+```sh
+swe-sessionsift-mcp --role candidate --case private-case.json --study .sessionsift/study
+```
+
+The host-selected case and study are command-line configuration. Candidate tool
+arguments cannot select arbitrary cases, studies or filesystem roots.
+
+Tools:
+
+- `get_task`: current released request and public file inventory;
+- `read_file(path, offset, limit)`: bounded text or binary slice;
+- `write_file(...)`, `delete_file(path)`: only public allowed edit paths;
+- `submit(answer)`: snapshot files and reply; advance a legitimate next turn or
+  close capture. Repeated submission after closure is rejected.
+
+Optional native execution:
+
+```sh
+swe-sessionsift-mcp --role candidate --case private-case.json --study .sessionsift/native \
+  --image sha256:YOUR_FULL_LOCAL_IMAGE_ID --max-commands 32 --max-seconds 600
+```
+
+Replace the image placeholder with an actual local immutable ID. `run_command`
+is absent unless a runtime is explicitly selected. It accepts argv, not a host
+shell string. The image supplies the executable and dependencies. Native
+commands run in fresh non-root, offline containers with only public files
+mounted. The private case, study database and hidden evaluator remain outside.
+
+The wall-clock guard stops starting further tools after the configured budget;
+it does not claim to terminate the external model's own process. Each native
+command additionally has its own timeout. Successful stdout/stderr are retained
+privately, up to 8 MiB per stream. Exceeding that capture limit stops execution
+and records an explicit infrastructure failure with the bounded partial capture;
+it cannot become a successful complete trace. Smaller tool responses explicitly
+mark truncation without discarding the complete host-side capture.
+
+The MCP server closing before final submission leaves a consumed interrupted
+attempt. Do not reconnect a fresh server and call it the same trajectory.
+
+## Score from the host
+
+Obtain the run ID from `submit` or `status`, then:
+
+```sh
+swe-sessionsift score --study .sessionsift/study --run-id RUN_ID --evaluator builtin/files-v1
+swe-sessionsift audit --study .sessionsift/study --run-id RUN_ID
+```
+
+The evaluator must be the one calibrated in the case. Native evaluators may
+need the same explicit WSL backend setting as the candidate runtime.
+
+For model Judges, use a configured evaluator extension with two distinct pinned
+roles. Their identity and approved service route are the host's responsibility.
+The study automatically supplies the durable Judge-slot ledger during scoring.
+No personal API key, provider fallback, retry policy or research authorization
+is built into the framework.

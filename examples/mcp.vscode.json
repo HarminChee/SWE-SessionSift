@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "sessionsift-curator": {
+      "type": "stdio",
+      "command": "swe-sessionsift-mcp",
+      "args": ["--role", "curator"]
+    }
+  }
+}

@@ -1,0 +1,158 @@
+# Python and extension interfaces
+
+All CLI and MCP entry points call the modules under `swe_sessionsift`. There is
+no second implementation in the skill.
+
+## End-to-end Python
+
+Run [the complete synthetic example](../examples/python_workflow.py):
+
+```sh
+python examples/python_workflow.py --output demo-output/python
+```
+
+Primary functions:
+
+```python
+from swe_sessionsift.sources import normalize
+from swe_sessionsift.recovery import prepare
+from swe_sessionsift.qualification import calibrate, review_packet, qualify, project
+from swe_sessionsift.execution import collect, score
+from swe_sessionsift.store import Store
+```
+
+See the example for actual records, not inferred placeholder requirements.
+Real reviews must come from separately authenticated roles.
+
+## Register trusted host extensions
+
+An explicitly installed Python distribution can register:
+
+```toml
+[project.entry-points."swe_sessionsift.adapters"]
+my-export = "my_extension:adapt_export"
+[project.entry-points."swe_sessionsift.harnesses"]
+my-agent = "my_extension:make_harness"
+[project.entry-points."swe_sessionsift.evaluators"]
+my-evaluator = "my_extension:make_evaluator"
+```
+
+Task input cannot import an arbitrary module. The host explicitly selects an
+installed entry point. Extensions execute as trusted host code and can access
+the host; do not install untrusted plugins or describe them as sandboxed.
+
+## Source adapter
+
+`adapt_export(source: dict) -> canonical_session` must return the result of
+`normalize`. Decode actual native text and roles; preserve request-time
+ordering and distinguish human requests from subagent dispatches. Do not
+promote generated summaries or historical solutions into user instructions.
+Unsupported data must produce an explicit hold, not an invented empty field.
+
+## Candidate harness
+
+The factory returns:
+
+```python
+from swe_sessionsift.plugins import Harness
+
+
+def respond(public_turn, files):
+    # Your authenticated agent adapter receives only public data here.
+    # Return the actual final text and full resulting portable file snapshot.
+    raise NotImplementedError("Connect your approved agent service")
+
+
+def make_harness():
+    return Harness("my-agent", "pinned-adapter-and-model-version", "agent", respond)
+```
+
+The callback receives the conversation prefix, current turn, public scope and
+file inventory, plus a separate public file map. Earlier replies are included
+in the prefix: do not send them twice to a stateful provider. The final reply
+is scored; every turn is retained.
+
+Return `{answer, files}`. Do not fabricate command outputs or successful tests.
+Use the candidate MCP/Docker backend for task-code execution rather than a host
+subprocess. Large repositories should use bounded MCP reads rather than place
+the whole file map into a model prompt. Preflight the complete input and output
+reserve against the selected model; this package cannot infer a provider window.
+
+Choose `kind="replay"` for historical reply replay and `kind="synthetic"` for
+scripted fixtures. The `agent` label is a host declaration, not independent
+proof that a model was called.
+
+## Custom evaluator
+
+Subclass `Evaluator`, declare a versioned `evaluator_id`, and implement
+`evaluate(context) -> {criteria, details}`. Every criterion needs a
+`decision` (`satisfied`, `violated`, `not_decidable`) and substantive `reason`.
+The framework derives the aggregate outcome.
+
+The context contains original requirements, typed claims, independent evidence,
+actual submission, host observations, frozen configuration and a stable
+`evaluation_id` / `input_id`. Do not replace what the candidate actually said
+with supplied GT. Treat source and answer content as untrusted evidence.
+
+The default binding hashes the framework and evaluator's source module.
+If an extension relies on other code, configuration or dependencies, override
+`binding()` to include their immutable identities. This binding is checked
+against calibration before formal grading. It is not a signature or a proof
+of a reproducible external service.
+
+Raise `InfrastructureError` for transport/runtime failure. Return
+`not_decidable` only for real evaluator-evidence insufficiency or unresolved
+interpretation, not an answer's missing required content.
+
+## Two model Judges
+
+```python
+from swe_sessionsift.evaluators import TwoJudges
+
+
+def make_evaluator():
+    return TwoJudges(
+        {"review-a": call_approved_a, "review-b": call_approved_b},
+        versions={"review-a": "exact-model-and-adapter-a", "review-b": "exact-model-and-adapter-b"},
+    )
+```
+
+Each adapter receives a JSON context and returns:
+
+```json
+{
+  "input_id": "HOST_BOUND_INPUT_ID",
+  "criteria": {
+    "C1": {
+      "decision": "satisfied",
+      "reason": "The actual answer covers the source requirement.",
+      "evidence": [{"source": "spec", "start": 1, "end": 1, "quote": "actual source text"}],
+      "submission": [{"source": "answer", "start": 1, "end": 1, "quote": "actual answer text"}]
+    }
+  }
+}
+```
+
+Bind `input_id` in the **host adapter**, not by making the model transcribe a
+hash. Submission citations can use `file:relative/path` for UTF-8 files.
+Positive content decisions need both source and actual-submission citations.
+Exact configured criterion IDs are required; duplicate JSON keys must be
+rejected before adapter return.
+
+For calibration, supply `--study .sessionsift/qualification` or assign a
+`Store` to `evaluator.store` in Python. Model-mode Judges refuse to execute
+without it. Each role is reserved before invocation and captured before
+validation. Matching captured records replay; failed/incomplete slots refuse
+another call. This captures the adapter's returned record, not automatically
+its underlying provider's raw HTTP exchange. Retain that raw transport in your
+authorized host adapter when your study requires it; never persist auth headers.
+
+Use `mode="synthetic"` only for explicit synthetic tests. That profile cannot
+qualify real source data.
+
+## Migration
+
+0.1 `exact-fields` cases and 0.2 qualification receipts are not automatically
+promoted to this case schema. Reconstruct a new, separately versioned case from
+the authorized original sources and retain the old records. Do not relabel an
+old approval, retry a consumed research role, or treat migration as run authority.

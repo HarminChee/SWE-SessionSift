@@ -1,0 +1,359 @@
+"""Recover only source-bound obligations; no historical answer becomes an oracle."""
+
+from __future__ import annotations
+
+from . import assets
+from .contracts import (
+    Record,
+    array,
+    byte_digest,
+    clone,
+    fields,
+    integer,
+    obj,
+    require,
+    seal,
+    text,
+    unseal,
+)
+from .privacy import check_public
+from .sources import normalize, session_body
+
+DRAFT_SCHEMA = "sessionsift/draft/v1"
+REVIEW_CHECKS = (
+    "human_goal_and_boundary",
+    "requirements_complete",
+    "chronology_and_interaction",
+    "independent_ground_truth",
+    "public_inputs_sufficient",
+    "privacy_and_rights",
+    "equivalent_solutions_allowed",
+    "calibration_and_runtime_match",
+)
+
+
+def citation(ref: Record, sources: Record) -> None:
+    fields(ref, ("source", "start", "end", "quote"))
+    source = text(ref["source"], "citation source")
+    require(source in sources, "Unknown evidence reference")
+    lines = sources[source]["text"].splitlines()
+    start, end = integer(ref["start"], "start line", 1), integer(ref["end"], "end line", 1)
+    require(start <= end <= len(lines), "Evidence line bounds are invalid")
+    require(
+        text(ref["quote"], "citation quote") in "\n".join(lines[start - 1 : end]),
+        "Citation quote is absent from its bound source slice",
+    )
+
+
+def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record:
+    source = session_body(session)
+    fields(
+        proposal,
+        (
+            "author",
+            "request_ids",
+            "boundary",
+            "interaction",
+            "requirements",
+            "claims",
+            "criteria",
+            "releases",
+            "delivery",
+            "evaluator",
+            "clearance",
+        ),
+    )
+    ids = array(proposal["request_ids"], "request IDs")
+    require(
+        all(isinstance(key, str) for key in ids) and len(set(ids)) == len(ids),
+        "Request IDs must be distinct strings",
+    )
+    selected = [event for event in source["messages"] if event["id"] in ids]
+    require([event["id"] for event in selected] == ids, "Requests must preserve source order")
+    require(
+        all(event["role"] == "user" and event["origin"] == "human" for event in selected),
+        "Only explicitly human-attested user requests may define tasks",
+    )
+    boundary = fields(
+        proposal["boundary"],
+        ("independent_delivery", "dependency_reduction", "independent_verdict", "rationale"),
+    )
+    require(
+        all(
+            boundary[key] is True
+            for key in ("independent_delivery", "dependency_reduction", "independent_verdict")
+        ),
+        "Unsupported episode boundary; retain a hold rather than manufacturing a task",
+    )
+    text(boundary["rationale"])
+    interaction = fields(proposal["interaction"], ("mode", "rationale", "advance_safe"))
+    require(interaction["mode"] in {"single_turn", "multi_turn"}, "Unknown interaction mode")
+    text(interaction["rationale"])
+    safe = obj(interaction["advance_safe"])
+    if interaction["mode"] == "single_turn":
+        require(
+            set(safe) == set(ids[1:]), "Every later upfront request needs an advance-safe reason"
+        )
+        for value in safe.values():
+            text(value)
+    else:
+        require(len(ids) >= 2 and not safe, "Multi-turn needs staged requests, not upfront answers")
+    clearance = fields(
+        proposal["clearance"],
+        ("rights_basis", "public_inputs_reviewed", "private_evidence_reviewed"),
+    )
+    text(clearance["rights_basis"])
+    require(
+        clearance["public_inputs_reviewed"] is True
+        and clearance["private_evidence_reviewed"] is True,
+        "Explicit host data clearance required",
+    )
+
+    sources = {}
+    for item in array(evidence, "evidence", empty=True):
+        fields(item, ("id", "kind", "text", "provenance"))
+        key = text(item["id"], "evidence ID")
+        require(
+            key not in sources and not key.startswith("event:"), "Duplicate or reserved evidence ID"
+        )
+        require(
+            item["kind"] in {"document", "repository", "observation"},
+            "Historical assistant answers and patches are not independent evidence",
+        )
+        value = text(item["text"], "evidence text")
+        sources[key] = {
+            "kind": item["kind"],
+            "text": value,
+            "sha256": byte_digest(value.encode("utf-8")),
+            "provenance": text(item["provenance"]),
+        }
+    for event in selected:
+        sources["event:" + event["id"]] = {
+            "kind": "request",
+            "text": event["text"],
+            "sha256": byte_digest(event["text"].encode("utf-8")),
+            "provenance": "Selected original request; normative authority, not execution proof",
+        }
+
+    requirements = array(proposal["requirements"], "requirements")
+    requirement_ids = set()
+    by_id = {event["id"]: event for event in selected}
+    for row in requirements:
+        fields(row, ("id", "request_id", "quote", "text"))
+        key = text(row["id"])
+        require(
+            key not in requirement_ids and row["request_id"] in by_id,
+            "Duplicate requirement or unsourced request",
+        )
+        require(
+            text(row["quote"]) in by_id[row["request_id"]]["text"],
+            "Requirement quote is not in its original request",
+        )
+        text(row["text"])
+        requirement_ids.add(key)
+    require(
+        {row["request_id"] for row in requirements} == set(ids),
+        "Every selected request must have a covered requirement",
+    )
+    claims = array(proposal["claims"], "claims")
+    claim_ids = set()
+    for row in claims:
+        fields(row, ("id", "kind", "text", "citations"))
+        key = text(row["id"])
+        require(
+            key not in claim_ids and row["kind"] in {"fact", "target", "uncertain"},
+            "Duplicate claim or unknown claim kind",
+        )
+        text(row["text"])
+        for ref in array(row["citations"], "claim citations"):
+            citation(ref, sources)
+            require(
+                row["kind"] != "fact" or sources[ref["source"]]["kind"] != "request",
+                "A requested behavior is not evidence of an existing factual state",
+            )
+        claim_ids.add(key)
+    criteria = array(proposal["criteria"], "criteria")
+    criterion_ids = set()
+    covered = set()
+    for row in criteria:
+        fields(
+            row, ("id", "requirement_ids", "claim_ids", "pass_rule", "fail_rule", "unknown_rule")
+        )
+        key = text(row["id"])
+        reqs = array(row["requirement_ids"])
+        refs = array(row["claim_ids"])
+        require(
+            key not in criterion_ids
+            and len(set(reqs)) == len(reqs)
+            and set(reqs) <= requirement_ids,
+            "Invalid criterion requirement coverage",
+        )
+        require(
+            len(set(refs)) == len(refs) and set(refs) <= claim_ids,
+            "Criterion lacks independent claim coverage",
+        )
+        for field in ("pass_rule", "fail_rule", "unknown_rule"):
+            text(row[field])
+        criterion_ids.add(key)
+        covered.update(reqs)
+    require(covered == requirement_ids, "Uncovered mandatory requirement")
+    delivery = fields(proposal["delivery"], ("kind", "allowed_paths"))
+    require(delivery["kind"] in {"answer", "files"}, "Unknown delivery mode")
+    allowed = array(delivery["allowed_paths"], empty=True)
+    require(
+        all(
+            isinstance(pattern, str)
+            and bool(pattern)
+            and "\\" not in pattern
+            and not pattern.startswith("/")
+            and ".." not in pattern.split("/")
+            and ":" not in pattern
+            for pattern in allowed
+        ),
+        "Unsafe allowed-path pattern",
+    )
+    require(
+        (delivery["kind"] == "answer" and not allowed)
+        or (delivery["kind"] == "files" and bool(allowed)),
+        "File delivery requires an explicit scope",
+    )
+    releases = array(proposal["releases"], "input releases")
+    require(
+        [row.get("request_id") for row in releases] == ids,
+        "Input releases must match the complete request timeline",
+    )
+    files = {}
+    for row in releases:
+        fields(row, ("request_id", "files"))
+        assets.validate(row["files"])
+        require(
+            not set(row["files"]) & set(files), "Later releases must not overwrite an earlier file"
+        )
+        files.update(row["files"])
+    assets.validate(files)
+    check_public([event["text"] for event in selected], files)
+    evaluator = fields(proposal["evaluator"], ("id", "config"))
+    text(evaluator["id"])
+    obj(evaluator["config"])
+    body = {
+        "source_id": session["id"],
+        "source_kind": source["kind"],
+        "source_provenance": source["provenance"],
+        "author": text(proposal["author"]),
+        "requests": selected,
+        "boundary": boundary,
+        "interaction": interaction,
+        "requirements": requirements,
+        "claims": claims,
+        "criteria": criteria,
+        "sources": sources,
+        "releases": releases,
+        "delivery": delivery,
+        "evaluator": evaluator,
+        "clearance": clearance,
+    }
+    return seal(DRAFT_SCHEMA, body)
+
+
+def checked_draft(draft: Record) -> Record:
+    body = unseal(draft, DRAFT_SCHEMA)
+    fields(
+        body,
+        (
+            "source_id",
+            "source_kind",
+            "source_provenance",
+            "author",
+            "requests",
+            "boundary",
+            "interaction",
+            "requirements",
+            "claims",
+            "criteria",
+            "sources",
+            "releases",
+            "delivery",
+            "evaluator",
+            "clearance",
+        ),
+    )
+    require(
+        isinstance(body["source_id"], str)
+        and len(body["source_id"]) == 64
+        and all(c in "0123456789abcdef" for c in body["source_id"]),
+        "Invalid source commitment",
+    )
+    for value in body["sources"].values():
+        require(
+            value["sha256"] == byte_digest(value["text"].encode("utf-8")), "Evidence bytes changed"
+        )
+    source = normalize(
+        {
+            "id": body["source_id"],
+            "kind": body["source_kind"],
+            "provenance": body["source_provenance"],
+            "messages": body["requests"],
+        }
+    )
+    proposal = {
+        key: body[key]
+        for key in (
+            "author",
+            "boundary",
+            "interaction",
+            "requirements",
+            "claims",
+            "criteria",
+            "releases",
+            "delivery",
+            "evaluator",
+            "clearance",
+        )
+    }
+    proposal["request_ids"] = [row["id"] for row in body["requests"]]
+    evidence = [
+        {"id": key, **{name: row[name] for name in ("kind", "text", "provenance")}}
+        for key, row in body["sources"].items()
+        if not key.startswith("event:")
+    ]
+    replayed = prepare(source, proposal, evidence)["body"]
+    replayed["source_id"] = body["source_id"]
+    require(replayed == body, "Draft structure, sources or request projection is inconsistent")
+    return body
+
+
+def initial_files(body: Record, turn: int | None = None) -> Record:
+    releases = body["releases"]
+    if turn is not None and body["interaction"]["mode"] == "multi_turn":
+        releases = releases[:turn]
+    result = {}
+    for release in releases:
+        result.update(clone(release["files"]))
+    return result
+
+
+def turn_count(body: Record) -> int:
+    return len(body["requests"]) if body["interaction"]["mode"] == "multi_turn" else 1
+
+
+def public_turn(body: Record, case_id: str, turn: int, replies: list[str]) -> Record:
+    integer(turn, "turn", 1)
+    require(turn <= turn_count(body) and len(replies) == turn - 1, "Invalid turn history")
+    requests = (
+        body["requests"]
+        if body["interaction"]["mode"] == "single_turn"
+        else body["requests"][:turn]
+    )
+    messages = []
+    for index, request in enumerate(requests):
+        messages.append({"role": "user", "text": request["text"]})
+        if body["interaction"]["mode"] == "multi_turn" and index < len(replies):
+            messages.append({"role": "assistant", "text": replies[index]})
+    return {
+        "case_id": case_id,
+        "turn": turn,
+        "total_turns": turn_count(body),
+        "messages": messages,
+        "delivery": clone(body["delivery"]),
+        "files": assets.inventory(initial_files(body, turn)),
+    }

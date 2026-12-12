@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sessionsift-curator": {
+      "command": "swe-sessionsift-mcp",
+      "args": ["--role", "curator"]
+    }
+  }
+}

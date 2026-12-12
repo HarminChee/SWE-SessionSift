@@ -1,0 +1,13 @@
+This is the public SWE-SessionSift framework, with its own versioned contracts.
+Small canonical-JSON and adapter primitives are adapted from the MIT-licensed
+SWE-SessionSift SDK. The MIT copyright notice is preserved.
+
+The remaining public workflow is a standalone implementation. It does not
+redistribute restricted research-engine snapshots, private datasets, reference
+solutions, model exchanges, experiment ledgers, credentials, or prior Git
+history. It does not replace historical protocols or certify historical results.
+
+All bundled conversations, code tasks, review records and candidate replies
+are synthetic examples. No example is evidence of a real model evaluation.
+Input ownership, consent, role authentication, semantic independence and
+publication clearance remain responsibilities of the deploying host.
