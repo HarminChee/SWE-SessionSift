@@ -4,6 +4,8 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from case_inputs import fixtures, scripted_reply, synthetic_reviews
+
 from swe_sessionsift import assets
 from swe_sessionsift.contracts import (
     AlreadyClaimedError,
@@ -13,7 +15,6 @@ from swe_sessionsift.contracts import (
     loads,
     seal,
 )
-from swe_sessionsift.demo import fixtures, scripted_reply, synthetic_reviews
 from swe_sessionsift.evaluators import (
     InfrastructureError,
     JsonFields,
@@ -86,6 +87,15 @@ class SourceTests(unittest.TestCase):
         *_, draft, certificate, case = example()
         self.assertEqual(certificate["body"]["status"], "passed")
         self.assertEqual(checked_case(case)["draft"], draft)
+
+    def test_every_claim_needs_a_check_even_with_full_requirement_coverage(self):
+        source, proposal, evidence, *_ = fixtures()
+        extra = dict(proposal["claims"][0], id="unbound")
+        proposal["claims"].append(extra)
+        with self.assertRaisesRegex(ContractError, "Uncovered acceptance claim"):
+            prepare(normalize(source), proposal, evidence)
+        proposal["criteria"][0]["claim_ids"].append(extra["id"])
+        checked_draft(prepare(normalize(source), proposal, evidence))
 
     def test_requests_are_not_factual_baseline_evidence(self):
         source, proposal, evidence, *_ = fixtures()

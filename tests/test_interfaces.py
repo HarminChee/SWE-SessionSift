@@ -7,7 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from swe_sessionsift import __version__, demo
+import case_inputs
+
+from swe_sessionsift import __version__
 from swe_sessionsift.assets import blob
 from swe_sessionsift.cli import install_skill
 from swe_sessionsift.contracts import ContractError, canonical
@@ -20,10 +22,10 @@ from swe_sessionsift.store import Store
 
 
 def case_fixture(profile="files"):
-    source, proposal, evidence, controls, evaluator = demo.fixtures(profile)
+    source, proposal, evidence, controls, evaluator = case_inputs.fixtures(profile)
     draft = prepare(normalize(source), proposal, evidence)
     certificate = calibrate(draft, controls, evaluator)
-    return qualify(draft, certificate, demo.synthetic_reviews(draft, certificate))
+    return qualify(draft, certificate, case_inputs.synthetic_reviews(draft, certificate))
 
 
 def command(*arguments, data=None):
@@ -48,22 +50,60 @@ class CLITests(unittest.TestCase):
         self.assertFalse(result.stdout)
         self.assertIn(b"source", result.stderr)
 
-    def test_actual_demo_command_and_fresh_output_guard(self):
+    def test_contract_contains_field_guidance_without_case_data(self):
+        contract = json.loads(command("contract").stdout)
+        _, proposal, *_ = case_inputs.fixtures()
+        self.assertEqual(set(contract["proposal"]), set(proposal))
+        self.assertEqual(contract["source"]["kind"], "user_provided")
+        self.assertNotIn("session", contract)
+        self.assertNotIn("reviews", contract)
+
+    def test_normalize_to_anchors_and_fresh_output_guard(self):
+        source, *_ = case_inputs.fixtures("multi-turn")
         with tempfile.TemporaryDirectory() as temporary:
-            output = str(Path(temporary) / "study")
-            first = command("demo", "--profile", "multi-turn", "--output", output)
-            self.assertEqual(first.returncode, 0, first.stderr.decode())
-            value = json.loads(first.stdout)
+            path = Path(temporary) / "session.json"
+            first = command("normalize", "--output", path, data={"source": source})
+            self.assertEqual(first.returncode, 0, first.stderr)
+            session = json.loads(path.read_bytes())
+            direct = command("anchors", "--input", path)
+            wrapped = command("anchors", data={"session": session})
+            self.assertEqual(direct.returncode, 0, direct.stderr)
+            self.assertEqual(direct.stdout, wrapped.stdout)
+            self.assertEqual(len(json.loads(direct.stdout)), 2)
+            second = command("normalize", "--output", path, data={"source": source})
+            self.assertEqual(second.returncode, 2)
+            self.assertEqual(json.loads(path.read_bytes()), session)
+
+    def test_cli_run_and_audit_a_captured_replay(self):
+        case = case_fixture()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            frozen = root / "case.json"
+            frozen.write_bytes(canonical(case))
+            replies = root / "responses.json"
+            _, _, _, controls, _ = case_inputs.fixtures("files")
+            reply = controls["positive"]["submission"]
+            replies.write_bytes(canonical({"responses": [reply]}))
+            study = root / "study"
+            result = command(
+                "run",
+                "--case",
+                frozen,
+                "--study",
+                study,
+                "--replay",
+                replies,
+                "--evaluator",
+                "builtin/files-v1",
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            value = json.loads(result.stdout)
             self.assertEqual(value["outcome"], "SOLVED")
-            self.assertEqual(value["model_calls"], 0)
-            second = command("demo", "--profile", "multi-turn", "--output", output)
-            self.assertNotEqual(second.returncode, 0)
-            self.assertFalse(second.stdout)
-            audited = command("audit", "--study", output, "--run-id", value["run_id"])
+            audited = command("audit", "--study", study, "--run-id", value["run_id"])
             self.assertEqual(audited.returncode, 0, audited.stderr)
 
     def test_calibration_failure_returns_nonzero_with_retained_record(self):
-        source, proposal, evidence, controls, _ = demo.fixtures()
+        source, proposal, evidence, controls, _ = case_inputs.fixtures()
         controls["wrong"]["submission"]["answer"] = '{"flag":"--quiet","exit_code":0} '
         draft = prepare(normalize(source), proposal, evidence)
         result = command(
@@ -81,9 +121,18 @@ class CLITests(unittest.TestCase):
         self.assertNotIn(b"fictional-person", result.stdout)
         self.assertFalse(json.loads(result.stdout)["privacy_clearance_claimed"])
 
+    @unittest.skipIf(os.name == "nt", "Symlinks may require Windows privileges")
+    def test_skill_does_not_follow_linked_destination(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "link").symlink_to(root, target_is_directory=True)
+            with self.assertRaisesRegex(ContractError, "traverses a link"):
+                install_skill(root / "link" / "skills")
+            self.assertFalse((root / "skills").exists())
+
     def test_skill_install_is_complete_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as temporary:
-            output = Path(temporary) / "skills"
+            output = Path(temporary).resolve() / "skills"
             value = install_skill(output)
             self.assertEqual(value["status"], "installed")
             skill = output / "swe-sessionsift" / "SKILL.md"
@@ -117,7 +166,12 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                         "inspect_review_packet",
                     },
                 )
-                source, *_ = demo.fixtures()
+                description = await session.call_tool("describe_contract", {})
+                self.assertFalse(description.is_error)
+                self.assertEqual(
+                    json.loads(description.content[0].text), json.loads(command("contract").stdout)
+                )
+                source, *_ = case_inputs.fixtures()
                 response = await session.call_tool("normalize_session", {"source": source})
                 self.assertFalse(response.is_error)
                 content = json.loads(response.content[0].text)

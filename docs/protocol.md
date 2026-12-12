@@ -1,7 +1,6 @@
 # Public protocol v1
 
-This describes release 0.3.1, not a retrospective change
-to any research study. All inputs are UTF-8 JSON. Duplicate keys, non-finite
+See the [host walkthrough](quickstart.md) for a complete sequence. All inputs are UTF-8 JSON. Duplicate keys, non-finite
 numbers, unknown required enums and inconsistent bindings fail explicitly.
 
 ## Records and authority
@@ -26,7 +25,7 @@ text may configure host imports, credentials, mounts or graders.
 Input envelope: `{"source": SOURCE}`. A source has:
 
 - `id`: source-native session identity;
-- `kind`: `synthetic` or `user_provided`;
+- `kind`: `user_provided` for session exports;
 - `provenance`: host-supplied origin/rights description;
 - `messages`: ordered `{id, role, text, origin}` records.
 
@@ -40,13 +39,14 @@ Use an explicit `layout` for native nested JSON. It contains paths for
 An absent origin map produces `unknown`, not a guessed human identity.
 Only the declared fields are projected; post-hoc summaries are not copied.
 
-`anchors` lists source user events. It does not declare episodes or qualify
-anything. Multiple user messages do not automatically make a multi-turn task.
+Pass the output of `normalize` directly to `anchors` or wrap it in
+`{"session": SESSION}`. The command lists user events and their human
+attribution. The curator selects a goal and justifies the release schedule.
 
 ## 2. Recover a draft
 
 Input envelope: `{"session": SESSION, "proposal": PROPOSAL, "evidence": [...]}`.
-Get a complete executable template with `swe-sessionsift example`.
+Inspect field names and allowed values with `swe-sessionsift contract`.
 
 | Proposal field | Contract |
 | --- | --- |
@@ -71,7 +71,7 @@ independent source kind.
 Citations have `{source, start, end, quote}`. Bounds are inclusive, one-based
 logical lines. The quote must occur inside that exact slice; the complete
 source byte hash is separately bound. Every selected request must have a
-requirement and every requirement must have criterion coverage.
+requirement. Every requirement and every acceptance claim must appear in at least one criterion.
 
 For `single_turn`, all selected requests are released together, with explicit
 advance-safe reasons for later requests. For `multi_turn`, each next request
@@ -102,7 +102,7 @@ Input envelope: `{"draft": DRAFT, "controls": CONTROLS}`.
 Select the installed evaluator explicitly with `--evaluator`.
 For model Judges, also provide a durable `--study`.
 
-Exactly six controls are required:
+All profiles require the following six controls. The Python behavior profile adds three more.
 
 | Name | Expected outcome | Additional binding |
 | --- | --- | --- |
@@ -137,8 +137,11 @@ calibration, not just opaque answer hashes.
 
 Two reviews must each contain `reviewer`, `kind`, `input_id`, `decision`,
 `checks`, `requirements`, `reason`. Reviewer identities differ from the author
-and one another. `kind` is `host_attestation` or, for synthetic sources only,
-`synthetic`. Both decisions must approve all required checks and requirements.
+and one another. For user-provided sessions, set `kind` to `host_attestation`.
+Each reviewer binds the packet's `input_id`, marks each name in `required_checks`
+and each requirement ID in the respective `checks` and `requirements` maps, and
+records a reason. Qualification requires two `approve` decisions with every
+entry set to true.
 
 The host must authenticate and separate actors. Names, hashes and an `approve`
 string do not prove independent human or model review. The curator MCP cannot
@@ -174,11 +177,7 @@ Each Docker command starts a fresh, offline container. Files persist via the
 captured snapshot; background processes and temporary container state do not.
 Install dependencies in the pinned image. Do not assume package installation,
 deployment or arbitrary live side effects are available.
-When a host-side synthetic fixture needs writable POSIX modes, they apply only
-to its newly materialized public copy inside a private temporary parent.
-Original repositories and hidden evaluator inputs are never chmod-ed to make
-an unprivileged candidate work.
-Native Candidate execution now stages an owned `/workspace/source` directory on
+Native candidate execution stages an owned `/workspace/source` directory on
 a disposable Docker volume. A checked input archive preserves primary bytes and
 executable modes; the output archive is decoded without extracting arbitrary
 members onto the host. Symlinks/hardlinks/sparse/special entries are rejected.
@@ -239,4 +238,4 @@ the new sidecar table never backfills an approval or refunds an allowance.
 A legitimate UNSOLVED evaluation is a completed evaluation, not a CLI failure.
 Reserved, exposed, captured, interrupted, protocol-error and infrastructure-error
 run states are separate. Never infer model calls from a reservation count or
-count synthetic/replay runs as a real benchmark cohort.
+count a replay as a new model run.

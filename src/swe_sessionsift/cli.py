@@ -9,14 +9,14 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
-from . import __version__, demo, plugins
+from . import __version__, plugins
 from .contracts import ContractError, InfrastructureError, Record, loads, obj, require
 from .execution import collect, preflight_evaluation, score
 from .privacy import scan
 from .qualification import calibrate, project, qualify, review_packet
-from .recovery import prepare
+from .recovery import construction_contract, prepare
 from .runtime import Docker
-from .sources import adapt, anchors, normalize, snapshot_git
+from .sources import SESSION_SCHEMA, adapt, anchors, normalize, snapshot_git
 from .store import Store
 
 
@@ -75,17 +75,17 @@ def parser() -> argparse.ArgumentParser:
     )
     root.add_argument("--version", action="version", version=__version__)
     commands = root.add_subparsers(dest="command", required=True)
-    for name in (
-        "normalize",
-        "anchors",
-        "prepare",
-        "calibrate",
-        "review-packet",
-        "qualify",
-        "project",
-        "privacy-scan",
-    ):
-        command = commands.add_parser(name)
+    for name, help_text in {
+        "normalize": "Validate a session and preserve event order",
+        "anchors": "List user requests in a normalized session",
+        "prepare": "Bind requirements and evidence to acceptance criteria",
+        "calibrate": "Check an evaluator against its controls",
+        "review-packet": "Assemble the evidence for independent review",
+        "qualify": "Verify calibration and reviews, then freeze a case",
+        "project": "Inspect the public inputs for one turn as a trusted host",
+        "privacy-scan": "Check input for potentially sensitive values",
+    }.items():
+        command = commands.add_parser(name, help=help_text)
         command.add_argument("--input", type=Path, help="UTF-8 JSON file; default: stdin")
         command.add_argument("--output", type=Path, help="New JSON file; never overwritten")
         if name == "normalize":
@@ -96,8 +96,11 @@ def parser() -> argparse.ArgumentParser:
             command.add_argument(
                 "--study", type=Path, help="Required durable ledger for model Judges"
             )
-    for name in ("collect", "run"):
-        command = commands.add_parser(name)
+    for name, help_text in {
+        "collect": "Capture a candidate attempt",
+        "run": "Capture and score an attempt",
+    }.items():
+        command = commands.add_parser(name, help=help_text)
         command.add_argument("--case", required=True, type=Path)
         command.add_argument("--study", required=True, type=Path)
         choice = command.add_mutually_exclusive_group(required=True)
@@ -108,8 +111,12 @@ def parser() -> argparse.ArgumentParser:
         if name == "run":
             command.add_argument("--evaluator", required=True)
             command.add_argument("--wsl-distro")
-    for name in ("score", "audit", "status"):
-        command = commands.add_parser(name)
+    for name, help_text in {
+        "score": "Grade a captured run using its calibrated evaluator",
+        "audit": "Verify a stored capture and score",
+        "status": "Inspect the study ledger",
+    }.items():
+        command = commands.add_parser(name, help=help_text)
         command.add_argument("--study", required=True, type=Path)
         if name != "status":
             command.add_argument("--run-id", required=True)
@@ -122,32 +129,19 @@ def parser() -> argparse.ArgumentParser:
         if name == "score":
             command.add_argument("--evaluator", required=True)
             command.add_argument("--wsl-distro")
-    command = commands.add_parser(
-        "demo", help="Entire offline workflow with explicitly synthetic inputs"
-    )
-    command.add_argument("--output", required=True, type=Path)
-    command.add_argument(
-        "--profile", choices=("answer", "files", "multi-turn", "native"), default="answer"
-    )
-    command.add_argument(
-        "--image", help="Existing digest-pinned Python Docker image for native profile"
-    )
-    command.add_argument("--wsl-distro")
-    command = commands.add_parser("example", help="Print complete synthetic construction input")
-    command.add_argument("--profile", choices=("answer", "files", "multi-turn"), default="answer")
-    command.add_argument("--output", type=Path)
+    commands.add_parser("contract", help="Show session, evidence and task proposal fields")
     command = commands.add_parser(
         "snapshot", help="Read exact local Git objects; no fetch or product code"
     )
     command.add_argument("--git-dir", required=True, type=Path)
     command.add_argument("--revision", required=True)
     command.add_argument("--output", type=Path)
-    command = commands.add_parser("install-skill")
+    command = commands.add_parser("install-skill", help="Copy the Agent Skill into another project")
     command.add_argument("--to", type=Path, default=Path(".agents") / "skills")
-    command = commands.add_parser("doctor")
+    command = commands.add_parser("doctor", help="Check the installation and optional Docker image")
     command.add_argument("--image")
     command.add_argument("--wsl-distro")
-    commands.add_parser("plugins")
+    commands.add_parser("plugins", help="List installed host extensions")
     return root
 
 
@@ -184,20 +178,8 @@ def main(argv: list[str] | None = None) -> int:
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.command == "demo":
-            result = demo.run(
-                args.output, args.profile, image=args.image, wsl_distro=args.wsl_distro
-            )
-        elif args.command == "example":
-            source, proposal, evidence, controls, _ = demo.fixtures(args.profile)
-            result = {
-                "source": source,
-                "session": normalize(source),
-                "proposal": proposal,
-                "evidence": evidence,
-                "controls": controls,
-                "synthetic": True,
-            }
+        if args.command == "contract":
+            result = construction_contract()
         elif args.command == "install-skill":
             result = install_skill(args.to)
         elif args.command == "snapshot":
@@ -249,7 +231,12 @@ def main(argv: list[str] | None = None) -> int:
 
                 session_body(result)
             elif args.command == "anchors":
-                result = anchors(obj(data, ("session",))["session"])
+                session = (
+                    data
+                    if data.get("schema") == SESSION_SCHEMA
+                    else obj(data, ("session",))["session"]
+                )
+                result = anchors(session)
             elif args.command == "prepare":
                 obj(data, ("session", "proposal", "evidence"))
                 result = prepare(data["session"], data["proposal"], data["evidence"])
@@ -277,7 +264,7 @@ def main(argv: list[str] | None = None) -> int:
                 }
             else:
                 raise ContractError("Unknown command")
-        emit(result, getattr(args, "output", None) if args.command != "demo" else None)
+        emit(result, getattr(args, "output", None))
         if args.command == "calibrate" and result["body"]["status"] != "passed":
             return 3
         if args.command == "privacy-scan" and result["status"] == "hold":

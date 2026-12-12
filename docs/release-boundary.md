@@ -1,66 +1,37 @@
-# Release and data boundary
+# SWE-SessionSift and SiftBench
 
-## One canonical public project
+**SWE-SessionSift** is the framework. **SiftBench** is the set of cases built for the study. The [pipeline figure](assets/pipeline.png) shows how the study connects requests, evidence and evaluation.
 
-This repository is the public SWE-SessionSift framework. The former 0.1 SDK and
-0.2 portable validation package are historical designs, not two parallel
-current releases. The public core implements normalization, recovery,
-qualification, candidate delivery, capture, native/semantic evaluation and
-agent interfaces under one new contract.
-Release 0.3.1 addresses review feedback; it does not rewrite the
-published 0.3.0 tag, artifacts, previous captures or approvals.
+## Study population
 
-Small primitives from the MIT SDK are reused with their license preserved.
-Restricted research snapshots and their deployment-specific consumers are
-not copied, relabelled, made public by removing a notice, or silently enabled.
-This is an independently implemented public workflow, not an assertion that
-every historical source adapter, private checker or study-specific backend
-was ported.
+| Source | Developer sessions | Admitted cases | Execution-ready cases |
+| --- | ---: | ---: | ---: |
+| Open source | 10,476 | 5,728 | 5,526 |
+| Microsoft product repositories | 2,184 | 1,224 | 1,187 |
+| **Total** | **12,660** | **6,952** | **6,713** |
 
-## Included
+The open source sessions come from DataClaw, Pi-staging and SWE-chat. The product sessions come from 23 Microsoft repositories. The paper reports results on 1,560 sampled cases and a separate comparison of 480 task families with single-turn and multi-turn versions.
 
-- Reusable Python source, CLI and two separate MCP capability surfaces.
-- An Agent Skill using that same implementation.
-- Synthetic source/task/control/reviewer fixtures and complete local tests.
-- Explicit supported profiles and extension contracts.
-- Build metadata, an inactive CI template and onboarding documentation.
+We plan to publish the open source cases separately. The framework package contains the implementation and the Agent Skill. Microsoft internal sessions, product cases, evaluator evidence, credentials and run logs remain private. The [MIT license](../LICENSE) applies to the framework. Third-party inputs retain their own terms.
 
-## Excluded
+## How the implementation maps to the paper
 
-- Real transcripts, native session identifiers and personal source metadata.
-- Private tasks, GT, reference solutions, checker fixtures or historical patches.
-- Model responses, provider captures, experiment databases or authorization files.
-- Credentials, local host paths, provider accounts and company service profiles.
-- Existing repository history or archived research results.
+| Paper stage | Public implementation | Host responsibilities |
+| --- | --- | --- |
+| A · Recover intent | [Normalize events](../src/swe_sessionsift/sources.py) and [check requests](../src/swe_sessionsift/recovery.py) against source order and exact quotes. | Select a goal, record requirements and decide when information can be released. |
+| B · Build a case | Link claims to evidence, [calibrate](../src/swe_sessionsift/qualification.py) the evaluator and freeze the reviewed case. | Supply authorized files, the evaluator configuration, controls and two independent reviews. |
+| C · Evaluate | [Capture each turn](../src/swe_sessionsift/execution.py), [check the submission](../src/swe_sessionsift/evaluators.py) and [audit the score](../src/swe_sessionsift/store.py). | Isolate the candidate, provide the agent and configure any model or native execution backend. |
 
-The empty target repository is initialized with new source-only history.
-Removing a local path does not by itself grant rights to publish derived code
-or data. The repository license covers this release, not third-party inputs.
+### Interaction
 
-## Supported scope
+The paper describes policies that can respond to particular observations, requests or approvals. The built-in multi-turn policy covers the sequential case. Each submission releases the next approved request and its files. Tasks with conditional branches require a policy integration that preserves the original triggers. Keep a conditional approval private until its trigger occurs.
 
-The framework supports answer tasks and regular-file snapshots, including binary
-assets and executable bits; explicit single-turn or sequential request release;
-deterministic, native and adapter-backed semantic evaluation.
+### Acceptance
 
-It does not automatically discover all independent goals in an arbitrary export,
-recover a missing dirty working tree, authenticate a human's intent, prove that
-evidence is complete, reproduce all historical environments, or create valid
-ground truth without expert/source review.
+A criterion links the original requirements, cited claims and the rules for a verdict. Modification tasks can use behavioral checks or regression tests. Analytical tasks can use exact checks for structured results or [two judges](extensions.md#two-model-judges) for evidence-based claims. The study uses GPT-5.4 for coverage and Gemini-3.8 Flash for contradiction. The public API accepts host-configured adapters. It does not select a provider or discover credentials.
 
-Default Git snapshots reject symlinks and submodules rather than omit them.
-Default containers cannot perform network deployment or persist background
-services between commands. Custom host integrations need their own controls and
-privacy/isolation evidence; do not weaken the built-in checks to force a task in.
+The public implementation supports regular files, binary assets and executable modes. [Git snapshots](protocol.md#2-recover-a-draft) require a local commit. Prepare dependencies in a pinned image for offline [native execution](agents.md#candidate-mcp).
 
-## Publication practice
+## Reproducible runs
 
-Keep study output outside version control. The default ignore rules are a
-convenience, not a privacy certification. Inspect the full tracked file set and
-Git history before publishing. Scan decoded JSON strings and packaged contents,
-not only filenames. Never upload a whole research workspace because its code
-subdirectory appears clean.
-
-Synthetic demonstrations and local validation do not certify a real dataset,
-authorize model spending, reopen paused studies, or turn an infrastructure hold
-into a binary coding result.
+Record the Git commit, evaluator binding, model and adapter versions, and image digest with each study. Keep the same implementation between calibration and scoring. A new implementation requires a separate calibration. To audit earlier runs, retain their original environment and receipts.

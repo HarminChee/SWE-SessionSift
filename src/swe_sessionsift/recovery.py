@@ -17,7 +17,7 @@ from .contracts import (
     unseal,
 )
 from .privacy import check_public
-from .sources import normalize, session_body
+from .sources import ORIGINS, ROLES, normalize, session_body
 
 DRAFT_SCHEMA = "sessionsift/draft/v1"
 REVIEW_CHECKS = (
@@ -30,6 +30,96 @@ REVIEW_CHECKS = (
     "equivalent_solutions_allowed",
     "calibration_and_runtime_match",
 )
+
+
+# Field descriptions are shared by the CLI, the curator and the strict draft validator.
+PROPOSAL_FIELDS = {
+    "author": "Curator identity",
+    "request_ids": ["Human user event ID, in source order"],
+    "boundary": {
+        "independent_delivery": "Boolean",
+        "dependency_reduction": "Boolean",
+        "independent_verdict": "Boolean",
+        "rationale": "Why this goal can be evaluated on its own",
+    },
+    "interaction": {
+        "mode": ["single_turn", "multi_turn"],
+        "rationale": "Reason for the release schedule",
+        "advance_safe": "Map later request IDs to reasons for early release, empty for multi_turn",
+    },
+    "requirements": [
+        {"id": "ID", "request_id": "Event ID", "quote": "Exact excerpt", "text": "Requirement"}
+    ],
+    "claims": [
+        {
+            "id": "ID",
+            "kind": ["fact", "target", "uncertain"],
+            "text": "Acceptance claim",
+            "citations": [
+                {
+                    "source": "Evidence ID",
+                    "start": "First line (1-based)",
+                    "end": "Last line (inclusive)",
+                    "quote": "Exact excerpt",
+                }
+            ],
+        }
+    ],
+    "criteria": [
+        {
+            "id": "ID",
+            "requirement_ids": ["Requirement ID"],
+            "claim_ids": ["Claim ID"],
+            "pass_rule": "What establishes success",
+            "fail_rule": "What establishes failure",
+            "unknown_rule": "When the evidence cannot determine a verdict",
+        }
+    ],
+    "releases": [
+        {"request_id": "Event ID", "files": "Object mapping relative paths to file records"}
+    ],
+    "delivery": {
+        "kind": ["answer", "files"],
+        "allowed_paths": ["Edit pattern (empty list for answer)"],
+    },
+    "evaluator": {"id": "Evaluator ID", "config": "Evaluator configuration object"},
+    "clearance": {
+        "rights_basis": "Authorization for use",
+        "public_inputs_reviewed": "Boolean",
+        "private_evidence_reviewed": "Boolean",
+    },
+}
+
+
+def construction_contract() -> Record:
+    """Describe field names and choices without disclosing a session or case."""
+    return {
+        "schema": DRAFT_SCHEMA,
+        "source": {
+            "id": "Session ID",
+            "kind": "user_provided",
+            "provenance": "Origin and authorization",
+            "messages": [
+                {
+                    "id": "Event ID",
+                    "role": sorted(ROLES),
+                    "origin": sorted(ORIGINS),
+                    "text": "Original text",
+                }
+            ],
+        },
+        "prepare": ["session", "proposal", "evidence"],
+        "proposal": clone(PROPOSAL_FIELDS),
+        "evidence": [
+            {
+                "id": "ID",
+                "kind": ["document", "repository", "observation"],
+                "text": "Source text",
+                "provenance": "Origin",
+            }
+        ],
+        "next_stages": ["calibrate", "review-packet", "qualify"],
+    }
 
 
 def citation(ref: Record, sources: Record) -> None:
@@ -47,22 +137,7 @@ def citation(ref: Record, sources: Record) -> None:
 
 def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record:
     source = session_body(session)
-    fields(
-        proposal,
-        (
-            "author",
-            "request_ids",
-            "boundary",
-            "interaction",
-            "requirements",
-            "claims",
-            "criteria",
-            "releases",
-            "delivery",
-            "evaluator",
-            "clearance",
-        ),
-    )
+    fields(proposal, tuple(PROPOSAL_FIELDS))
     ids = array(proposal["request_ids"], "request IDs")
     require(
         all(isinstance(key, str) for key in ids) and len(set(ids)) == len(ids),
@@ -175,6 +250,7 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
     criteria = array(proposal["criteria"], "criteria")
     criterion_ids = set()
     covered = set()
+    covered_claims = set()
     for row in criteria:
         fields(
             row, ("id", "requirement_ids", "claim_ids", "pass_rule", "fail_rule", "unknown_rule")
@@ -196,7 +272,9 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
             text(row[field])
         criterion_ids.add(key)
         covered.update(reqs)
+        covered_claims.update(refs)
     require(covered == requirement_ids, "Uncovered mandatory requirement")
+    require(covered_claims == claim_ids, "Uncovered acceptance claim")
     delivery = fields(proposal["delivery"], ("kind", "allowed_paths"))
     require(delivery["kind"] in {"answer", "files"}, "Unknown delivery mode")
     allowed = array(delivery["allowed_paths"], empty=True)

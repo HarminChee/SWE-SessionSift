@@ -7,11 +7,11 @@ import fnmatch
 import time
 from pathlib import Path
 
-from . import assets, demo
+from . import assets
 from .contracts import ContractError, InfrastructureError, Record, loads, require
 from .execution import CandidateRun
 from .qualification import review_packet
-from .recovery import prepare
+from .recovery import construction_contract, prepare
 from .runtime import Docker
 from .sources import adapt, anchors, normalize
 from .store import Store
@@ -34,17 +34,8 @@ def curator_server():
 
     @server.tool()
     def describe_contract() -> dict:
-        """Get a complete synthetic wire-format example before authoring; it is not real task evidence."""
-        source, proposal, evidence, _, _ = demo.fixtures()
-        return {
-            "schema": "sessionsift/draft/v1",
-            "source": source,
-            "proposal": proposal,
-            "evidence": evidence,
-            "synthetic": True,
-            "next_stages": ["calibrate", "review-packet", "qualify"],
-            "rule": "Do not copy this example's facts, reviews or controls into a real task.",
-        }
+        """Inspect the fields and choices used to normalize a session and prepare a task."""
+        return construction_contract()
 
     @server.tool()
     def normalize_session(source: dict, layout: dict | None = None) -> dict:

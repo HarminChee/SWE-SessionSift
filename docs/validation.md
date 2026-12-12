@@ -2,6 +2,8 @@
 
 ## Default suite
 
+Run these commands from a Git checkout. The test suite stays outside the installable package.
+
 ```sh
 python -m pip install -e ".[dev,mcp]"
 python -m unittest discover -s tests -v
@@ -13,7 +15,7 @@ The suite checks exact source roles, chronology, coverage, citations, privacy
 holds, calibration semantics, saved-opinion validation, reviewer bindings,
 single-attempt concurrency, artifact/turn integrity, explicit failure states,
 Git byte acquisition, packaged skill installation, CLI exit codes and real MCP
-stdio exchanges. All source and replies are synthetic.
+stdio exchanges.
 
 The default Docker transport tests are mocks: they verify command construction,
 effective-profile validation and absence of host fallback. They do **not**
@@ -49,12 +51,10 @@ The additional tests:
 - invoke native execution through the real candidate MCP tool and verify the
   captured file result.
 
-These are synthetic framework checks, not formal dataset evaluations.
-
 ## Release checks
 
 Build both sdist and wheel. Install the wheel into a new environment, outside the
-source checkout, and run CLI demos, skill installation and the MCP client tests.
+source checkout, and run `doctor`, `contract`, skill installation and the MCP client tests.
 Inspect archive membership for accidental study data, credentials, host paths
 or tests depending on a private workspace. Confirm `NOTICE` and the skill
 reference are packaged.

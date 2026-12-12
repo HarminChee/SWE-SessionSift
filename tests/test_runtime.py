@@ -7,10 +7,16 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from swe_sessionsift import assets, demo
+import case_inputs
+
+from swe_sessionsift import assets
 from swe_sessionsift.contracts import ContractError, InfrastructureError
+from swe_sessionsift.execution import collect, score
+from swe_sessionsift.qualification import calibrate, qualify
+from swe_sessionsift.recovery import prepare
 from swe_sessionsift.runtime import Docker
-from swe_sessionsift.sources import snapshot_git
+from swe_sessionsift.sources import normalize, snapshot_git
+from swe_sessionsift.store import Store
 
 
 class RuntimeTests(unittest.TestCase):
@@ -203,13 +209,21 @@ class NativeIntegrationTests(unittest.TestCase):
 
     def test_actual_native_calibration_capture_and_score(self):
         with tempfile.TemporaryDirectory() as temporary:
-            result = demo.run(
-                Path(temporary) / "study",
+            source, proposal, evidence, controls, evaluator = case_inputs.fixtures(
                 "native",
                 image=os.environ["SESSIONSIFT_TEST_IMAGE"],
                 wsl_distro=os.environ.get("SESSIONSIFT_TEST_WSL"),
             )
+            draft = prepare(normalize(source), proposal, evidence)
+            certificate = calibrate(draft, controls, evaluator)
+            self.assertEqual(certificate["body"]["status"], "passed")
+            case = qualify(draft, certificate, case_inputs.synthetic_reviews(draft, certificate))
+            store = Store(Path(temporary) / "study")
+            captured = collect(
+                case,
+                store,
+                lambda packet, files: case_inputs.scripted_reply(packet, files, "native"),
+                harness={"id": "native-test", "kind": "synthetic", "version": "1"},
+            )
+            result = score(store, captured["run_id"], evaluator)
             self.assertEqual(result["outcome"], "SOLVED")
-            self.assertEqual(result["calibration"], "passed")
-            self.assertTrue(result["native_execution"])
-            self.assertEqual(result["model_calls"], 0)

@@ -2,13 +2,13 @@
 
 ## Interfaces
 
-The CLI accepts one JSON object per stage via stdin or `--input`. Use `--output`
+Read `swe-sessionsift contract` for field descriptions. Construction stages take JSON via stdin or `--input`. Use `--output`
 for a new immutable JSON file. Never parse a nonzero command as a passed gate.
 
 | Command | Required JSON fields |
 | --- | --- |
 | `normalize` | `source`; optional explicit `layout` |
-| `anchors` | `session` |
+| `anchors` | Direct output of `normalize` or an object with `session` |
 | `prepare` | `session`, `proposal`, `evidence` |
 | `calibrate --evaluator ID` | `draft`, `controls` |
 | `review-packet` | `draft`, `calibration` |
@@ -31,7 +31,7 @@ Sources have a unique ID, kind, complete text and provenance. Citations name a
 source, inclusive one-based `start`/`end` lines, and a literal `quote` inside
 those lines. Factual claims cannot use the request as proof of existing state.
 Every requirement binds an original selected user quote and every criterion
-covers requirements and independently supported claims.
+covers requirements and independently supported claims. Every requirement and every claim must appear in at least one criterion.
 
 File snapshots use relative paths and `{encoding, content, executable}` objects.
 Encoding is `utf-8` or canonical `base64`. Symlinks, submodules, reparse points,

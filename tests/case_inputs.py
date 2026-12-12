@@ -1,26 +1,22 @@
-"""Synthetic fixtures and a scripted candidate, never a claim about model capability."""
+"""In-memory unit test inputs. Never imported by the package."""
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
-from .assets import blob
-from .contracts import ContractError, Record, clone
-from .evaluators import Evaluator, FileAssertions, JsonFields
-from .execution import collect, score
-from .native_behavior import PythonBehavior
-from .qualification import calibrate, control_outcomes, qualify, review_packet
-from .recovery import REVIEW_CHECKS, prepare
-from .sources import normalize
-from .store import Store
+from swe_sessionsift.assets import blob
+from swe_sessionsift.contracts import Record, clone
+from swe_sessionsift.evaluators import Evaluator, FileAssertions, JsonFields
+from swe_sessionsift.native_behavior import PythonBehavior
+from swe_sessionsift.qualification import review_packet
+from swe_sessionsift.recovery import REVIEW_CHECKS
 
 
 def fixtures(
     profile: str = "answer", *, image: str | None = None, wsl_distro: str | None = None
 ) -> tuple[Record, Record, list[Record], Record, Evaluator]:
     if profile not in {"answer", "files", "multi-turn", "native"}:
-        raise ValueError("Unknown demo profile")
+        raise ValueError("Unknown test profile")
     if profile == "answer":
         requests = [
             "Read interface.txt. Return JSON fields flag and exit_code: the quiet flag and success exit code."
@@ -45,7 +41,7 @@ def fixtures(
                 "id": "spec",
                 "kind": "document",
                 "text": original["interface.txt"]["content"],
-                "provenance": "Synthetic interface specification written for this example",
+                "provenance": "Unit test specification",
             }
         ]
         requirements = [
@@ -142,7 +138,7 @@ def fixtures(
         if profile == "native":
             if image is None:
                 raise ValueError(
-                    "Native demo requires --image with an already-present immutable Docker image"
+                    "Native test requires an image ID with an already-present immutable Docker image"
                 )
             positive["files"]["hello.py"] = blob("def greet(name):\n    return f'Hello, {name}!'\n")
             equivalent["files"]["hello.py"] = blob(
@@ -208,7 +204,7 @@ def fixtures(
     source = {
         "id": "synthetic-" + profile,
         "kind": "synthetic",
-        "provenance": "Created for the public framework demo; no real conversation or model output",
+        "provenance": "Unit test input",
         "messages": [
             {"id": "u" + str(i), "role": "user", "origin": "human", "text": value}
             for i, value in enumerate(requests, 1)
@@ -233,7 +229,7 @@ def fixtures(
         },
         "interaction": {
             "mode": "multi_turn" if profile == "multi-turn" else "single_turn",
-            "rationale": "Explicit staged demo"
+            "rationale": "Release one request per submission"
             if profile == "multi-turn"
             else "One complete request",
             "advance_safe": {},
@@ -255,7 +251,7 @@ def fixtures(
         "delivery": delivery,
         "evaluator": {"id": evaluator.evaluator_id, "config": config},
         "clearance": {
-            "rights_basis": "New synthetic example under the repository license",
+            "rights_basis": "Local unit test",
             "public_inputs_reviewed": True,
             "private_evidence_reviewed": True,
         },
@@ -321,63 +317,3 @@ def scripted_reply(packet: Record, files: Record, profile: str) -> Record:
     else:
         result["files"]["answer.txt"] = blob(files["answer.txt"]["content"] + "beta\n")
     return result
-
-
-def run(
-    output: Path,
-    profile: str = "answer",
-    *,
-    image: str | None = None,
-    wsl_distro: str | None = None,
-) -> Record:
-    source, proposal, evidence, controls, evaluator = fixtures(
-        profile, image=image, wsl_distro=wsl_distro
-    )
-    session = normalize(source)
-    draft = prepare(session, proposal, evidence)
-    store = Store(output)
-    for name, value in (
-        ("session", session),
-        ("proposal", proposal),
-        ("evidence", {"items": evidence}),
-        ("controls", controls),
-        ("draft", draft),
-    ):
-        store.write(name + ".json", value)
-    certificate = calibrate(draft, controls, evaluator)
-    store.write("calibration.json", certificate)
-    if certificate["body"]["status"] != "passed":
-        failed = [
-            name
-            for name in control_outcomes(draft)
-            if certificate["body"]["records"][name]["grade"] is not None
-        ][-1]
-        observed = certificate["body"]["records"][failed]["grade"]["body"]
-        raise ContractError(
-            f"Demo calibration {certificate['body']['status']} at {failed}: "
-            f"{observed['outcome']}. Inspect the retained calibration.json."
-        )
-    reviews = synthetic_reviews(draft, certificate)
-    store.write("reviews.json", {"reviews": reviews})
-    case = qualify(draft, certificate, reviews)
-    store.write("case.json", case)
-    captured = collect(
-        case,
-        store,
-        lambda packet, files: scripted_reply(packet, files, profile),
-        harness={"id": "scripted-demo", "kind": "synthetic", "version": "1"},
-    )
-    result = score(store, captured["run_id"], evaluator)
-    return {
-        "status": "complete",
-        "profile": profile,
-        "run_id": captured["run_id"],
-        "case_id": case["id"],
-        "outcome": result["outcome"],
-        "calibration": certificate["body"]["status"],
-        "assurance": "synthetic",
-        "model_calls": 0,
-        "native_execution": profile == "native",
-        "study": str(output),
-        "formal_research_evaluation": False,
-    }

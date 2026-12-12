@@ -7,7 +7,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from swe_sessionsift import assets, cli, demo, plugins
+import case_inputs
+
+from swe_sessionsift import assets, cli, plugins
 from swe_sessionsift.contracts import (
     ContractError,
     InfrastructureError,
@@ -25,10 +27,10 @@ from swe_sessionsift.store import Store
 
 
 def case_fixture(profile="answer"):
-    source, proposal, evidence, controls, evaluator = demo.fixtures(profile)
+    source, proposal, evidence, controls, evaluator = case_inputs.fixtures(profile)
     draft = prepare(normalize(source), proposal, evidence)
     certificate = calibrate(draft, controls, evaluator)
-    return qualify(draft, certificate, demo.synthetic_reviews(draft, certificate)), evaluator
+    return qualify(draft, certificate, case_inputs.synthetic_reviews(draft, certificate)), evaluator
 
 
 class FrozenInputRegressions(unittest.TestCase):
@@ -42,7 +44,7 @@ class FrozenInputRegressions(unittest.TestCase):
                 "Unreviewed replacement after qualification."
             )
             first = run.task()
-            run.submit(demo.scripted_reply(first, run.files, "multi-turn"))
+            run.submit(case_inputs.scripted_reply(first, run.files, "multi-turn"))
             self.assertEqual(run.files["step-two.txt"], expected["step-two.txt"])
 
     def test_unexposed_run_does_not_claim_or_write_failure(self):
@@ -227,7 +229,7 @@ class ScoreAuditRegressions(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temporary:
             store = Store(Path(temporary) / "study")
-            source, proposal, evidence, controls, _ = demo.fixtures()
+            source, proposal, evidence, controls, _ = case_inputs.fixtures()
             evaluator = TwoJudges(
                 {"a": judge, "b": judge}, versions={"a": "fixture-a", "b": "fixture-b"}
             )
@@ -235,11 +237,11 @@ class ScoreAuditRegressions(unittest.TestCase):
             proposal["evaluator"]["id"] = evaluator.evaluator_id
             draft = prepare(normalize(source), proposal, evidence)
             calibrated = calibrate(draft, controls, evaluator)
-            case = qualify(draft, calibrated, demo.synthetic_reviews(draft, calibrated))
+            case = qualify(draft, calibrated, case_inputs.synthetic_reviews(draft, calibrated))
             captured = collect(
                 case,
                 store,
-                lambda public, files: demo.scripted_reply(public, files, "answer"),
+                lambda public, files: case_inputs.scripted_reply(public, files, "answer"),
                 harness={"id": "synthetic", "kind": "synthetic"},
             )
             score(store, captured["run_id"], evaluator)
@@ -260,7 +262,7 @@ class PortablePathRegressions(unittest.TestCase):
                 assets.validate({name: assets.blob("data")})
 
     def test_delivery_globs_remain_valid(self):
-        source, proposal, evidence, _, _ = demo.fixtures("files")
+        source, proposal, evidence, _, _ = case_inputs.fixtures("files")
         proposal["delivery"]["allowed_paths"] = ["**/*.txt", "status.?xt"]
         self.assertEqual(
             prepare(normalize(source), proposal, evidence)["body"]["delivery"]["allowed_paths"],
@@ -329,7 +331,7 @@ class MCPActivationIntegration(unittest.IsolatedAsyncioTestCase):
 @unittest.skipUnless(os.environ.get("SESSIONSIFT_TEST_IMAGE"), "Actual Docker tests are opt-in")
 class NativeOracleRegressions(unittest.TestCase):
     def test_early_exit_is_not_a_successful_implementation(self):
-        source, proposal, evidence, controls, evaluator = demo.fixtures(
+        source, proposal, evidence, controls, evaluator = case_inputs.fixtures(
             "native",
             image=os.environ["SESSIONSIFT_TEST_IMAGE"],
             wsl_distro=os.environ.get("SESSIONSIFT_TEST_WSL"),

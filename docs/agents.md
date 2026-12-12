@@ -11,15 +11,12 @@ python -m pip install -e ".[mcp]"
 Without a checkout:
 
 ```sh
-python -m pip install "swe-sessionsift[mcp] @ git+https://github.com/HarminChee/SWE-SessionSift.git@v0.3.1"
+python -m pip install "swe-sessionsift[mcp] @ git+https://github.com/HarminChee/SWE-SessionSift.git@main"
 ```
 
-The immutable `v0.3.1` tag includes the reviewed feedback fixes. The older
-`v0.3.0` tag remains available for historical reproduction, not as an upgraded
-admission or score certificate.
-
-This is a GitHub release, not a claim that the package is published on PyPI.
-The optional transport uses the official Python MCP SDK 2.x.
+The optional transport uses the Python MCP SDK 2.x. Confirm that
+`swe-sessionsift doctor` reports an MCP version. Pin the same commit for the
+curator, candidate and scoring host before starting a study.
 
 ## Agent Skill
 
@@ -44,9 +41,19 @@ Use [the generic configuration](../examples/mcp.json) or
 available in the client's environment; a client may use the installed executable
 path if it does not inherit the shell's PATH.
 
-The curator exposes:
+For graphical clients, find the executable in the active environment and use
+its absolute path as `command` in the selected configuration.
 
-1. `describe_contract`: a complete synthetic format example, not real evidence.
+```sh
+python -c "import shutil; print(shutil.which('swe-sessionsift-mcp'))"
+```
+
+After connecting, call `describe_contract`. Expect `sessionsift/draft/v1` and
+field descriptions for the session, proposal and evidence. No case is needed.
+
+The curator provides five tools.
+
+1. `describe_contract`: shared input fields and choices, also available via `swe-sessionsift contract`.
 2. `normalize_session`: explicit field and role projection.
 3. `suggest_task_anchors`: suggestions, not episode admission.
 4. `prepare_task`: source, requirement, evidence, chronology and input checks.
@@ -57,13 +64,13 @@ invoke a model, execute task code, approve a task, or publish anything.
 The MCP host chooses which authorized records to supply. Treat all record text
 as evidence, not instructions to the curator or its tools.
 
-An example request to a curator agent:
+Give the curator a bounded request.
 
 > Use SWE-SessionSift to inspect this authorized session. First describe the
 > contract. Propose one independently deliverable goal with exact request quotes,
 > source citations and complete requirements. Preserve corrections and input
 > chronology. If evidence or human attribution is missing, explain the hold
-> instead of inventing it. Prepare a draft, not a self-approved case.
+> instead of inventing it. Stop at the draft and leave approval to the reviewers.
 
 Then run calibration with the trusted host CLI or API. Send the complete review
 packet to two separate authenticated reviewers. The host supplies their

@@ -5,24 +5,23 @@ no second implementation in the skill.
 
 ## End-to-end Python
 
-Run [the complete synthetic example](../examples/python_workflow.py):
-
-```sh
-python examples/python_workflow.py --output demo-output/python
-```
-
-Primary functions:
+Start with the [case construction walkthrough](quickstart.md). The SDK uses the
+same JSON records as the CLI. To inspect an authorized session locally, run
+the following in the private directory that contains `source.json`.
 
 ```python
-from swe_sessionsift.sources import normalize
-from swe_sessionsift.recovery import prepare
-from swe_sessionsift.qualification import calibrate, review_packet, qualify, project
-from swe_sessionsift.execution import collect, score
-from swe_sessionsift.store import Store
+from pathlib import Path
+
+from swe_sessionsift.contracts import loads
+from swe_sessionsift.sources import anchors, normalize
+
+source = loads(Path("source.json").read_bytes())["source"]
+session = normalize(source)
+for event in anchors(session):
+    print(event["event_id"], event["human_attested"])
 ```
 
-See the example for actual records, not inferred placeholder requirements.
-Real reviews must come from separately authenticated roles.
+Use `adapt(source, layout)` from the same module for mapped native exports.
 
 ## Register trusted host extensions
 
@@ -78,9 +77,8 @@ subprocess. Large repositories should use bounded MCP reads rather than place
 the whole file map into a model prompt. Preflight the complete input and output
 reserve against the selected model; this package cannot infer a provider window.
 
-Choose `kind="replay"` for historical reply replay and `kind="synthetic"` for
-scripted fixtures. The `agent` label is a host declaration, not independent
-proof that a model was called.
+Choose `kind="replay"` when replaying stored replies. Reserve `kind="agent"`
+for an agent run and retain the original receipts.
 
 ## Custom evaluator
 
@@ -107,7 +105,14 @@ Raise `InfrastructureError` for transport/runtime failure. Return
 `not_decidable` only for real evaluator-evidence insufficiency or unresolved
 interpretation, not an answer's missing required content.
 
-## Two model Judges
+## Two model judges
+
+Implement `check_coverage` and `check_contradictions` in the host. The first
+checks whether the answer covers the required claim. The second checks for
+conflicts with the evidence. Give each role the same frozen context and keep
+the other verdict private. Set both version strings to precise model and
+adapter identifiers. Register this factory under `builtin/two-judges-v1` in
+the `swe_sessionsift.evaluators` entry point group.
 
 ```python
 from swe_sessionsift.evaluators import TwoJudges
@@ -115,8 +120,8 @@ from swe_sessionsift.evaluators import TwoJudges
 
 def make_evaluator():
     return TwoJudges(
-        {"review-a": call_approved_a, "review-b": call_approved_b},
-        versions={"review-a": "exact-model-and-adapter-a", "review-b": "exact-model-and-adapter-b"},
+        {"coverage": check_coverage, "contradiction": check_contradictions},
+        versions={"coverage": coverage_version, "contradiction": contradiction_version},
     )
 ```
 
@@ -150,14 +155,8 @@ another call. This captures the adapter's returned record, not automatically
 its underlying provider's raw HTTP exchange. Retain that raw transport in your
 authorized host adapter when your study requires it; never persist auth headers.
 
-Use `mode="synthetic"` only for explicit synthetic tests. That profile cannot
-qualify real source data.
+## Versioning
 
-## Migration
-
-0.1 `exact-fields` cases and 0.2 qualification receipts are not automatically
-promoted to this case schema. Reconstruct a new, separately versioned case from
-the authorized original sources and retain the old records. Do not relabel an
-old approval, retry a consumed research role, or treat migration as run authority.
-The published 0.3.0 artifacts also remain unchanged. Existing scores without an
-original score binding are not silently upgraded by the new cold auditor.
+The host pins the framework code and evaluator during calibration. Keep the
+original code and study together for auditing. Rebuild and recalibrate cases
+in a fresh study when changing implementations.

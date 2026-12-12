@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "swe-sessionsift"
-version = "0.3.1"
-description = "Source-bound software tasks, calibrated evaluation, and agent interfaces"
+version = "0.4.0.dev0"
+description = "Turn developer sessions into executable tasks for evaluating software agents."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -33,8 +33,8 @@ packages = ["src/swe_sessionsift"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-  "/src", "/tests", "/examples", "/docs", "/.agents", "/.github",
-  "/pyproject.toml", "/README.md", "/README.zh-CN.md", "/LICENSE", "/NOTICE",
+  "/src", "/examples", "/docs", "/.agents", "/.github",
+  "/pyproject.toml", "/README.md", "/LICENSE", "/NOTICE",
   "/AGENTS.md", "/.gitignore", "/.gitattributes", "/.editorconfig",
 ]
 
