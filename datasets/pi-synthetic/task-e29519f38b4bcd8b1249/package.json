@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: battery-cli-fields-and-rounding",
+      "id": "battery-cli-fields-and-rounding",
+      "quote": "Hi! Thanks so much for helping. When you have time, could you please make a small Python command-line tool called `battery_report.py`? I\u2019d like it to read the battery cycle measurements from a CSV file, and I\u2019ll run it with `python battery_report.py readings.csv`. The file should have columns named `cycle` and `capacity_mah`, but they can appear in either order, and any other columns are okay to leave there. When everything works, please have it print only one JSON object to standard output containing the baseline and latest cycle and capacity, the capacity retention, the average fade per 100 cycles, the estimated cycle at which the capacity reaches 80%, and a status of `healthy`, `monitor`, or `replace_soon`. No rush at all; thank you!"
+    },
+    {
+      "description": "Source-specific native behavioral group: battery-all-measurement-fit-and-forecast",
+      "id": "battery-all-measurement-fit-and-forecast",
+      "quote": "Hi! Thanks so much for helping. When you have time, could you please make a small Python command-line tool called `battery_report.py`? I\u2019d like it to read the battery cycle measurements from a CSV file, and I\u2019ll run it with `python battery_report.py readings.csv`. The file should have columns named `cycle` and `capacity_mah`, but they can appear in either order, and any other columns are okay to leave there. When everything works, please have it print only one JSON object to standard output containing the baseline and latest cycle and capacity, the capacity retention, the average fade per 100 cycles, the estimated cycle at which the capacity reaches 80%, and a status of `healthy`, `monitor`, or `replace_soon`. No rush at all; thank you!"
+    },
+    {
+      "description": "Source-specific native behavioral group: battery-status-boundaries-single-and-rising",
+      "id": "battery-status-boundaries-single-and-rising",
+      "quote": "Hi! Thanks so much for helping. When you have time, could you please make a small Python command-line tool called `battery_report.py`? I\u2019d like it to read the battery cycle measurements from a CSV file, and I\u2019ll run it with `python battery_report.py readings.csv`. The file should have columns named `cycle` and `capacity_mah`, but they can appear in either order, and any other columns are okay to leave there. When everything works, please have it print only one JSON object to standard output containing the baseline and latest cycle and capacity, the capacity retention, the average fade per 100 cycles, the estimated cycle at which the capacity reaches 80%, and a status of `healthy`, `monitor`, or `replace_soon`. No rush at all; thank you!"
+    },
+    {
+      "description": "Source-specific native behavioral group: battery-line-specific-validation",
+      "id": "battery-line-specific-validation",
+      "quote": "Hi! Thanks so much for helping. When you have time, could you please make a small Python command-line tool called `battery_report.py`? I\u2019d like it to read the battery cycle measurements from a CSV file, and I\u2019ll run it with `python battery_report.py readings.csv`. The file should have columns named `cycle` and `capacity_mah`, but they can appear in either order, and any other columns are okay to leave there. When everything works, please have it print only one JSON object to standard output containing the baseline and latest cycle and capacity, the capacity retention, the average fade per 100 cycles, the estimated cycle at which the capacity reaches 80%, and a status of `healthy`, `monitor`, or `replace_soon`. No rush at all; thank you!"
+    },
+    {
+      "description": "Source-specific native behavioral group: battery-blank-header-and-malformed-csv",
+      "id": "battery-blank-header-and-malformed-csv",
+      "quote": "Hi! Thanks so much for helping. When you have time, could you please make a small Python command-line tool called `battery_report.py`? I\u2019d like it to read the battery cycle measurements from a CSV file, and I\u2019ll run it with `python battery_report.py readings.csv`. The file should have columns named `cycle` and `capacity_mah`, but they can appear in either order, and any other columns are okay to leave there. When everything works, please have it print only one JSON object to standard output containing the baseline and latest cycle and capacity, the capacity retention, the average fade per 100 cycles, the estimated cycle at which the capacity reaches 80%, and a status of `healthy`, `monitor`, or `replace_soon`. No rush at all; thank you!"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "battery_report.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "print(json.dumps(summarize(measurements), indent=2))",
+      "before": "print(json.dumps(summarize(measurements)))",
+      "expected": "SOLVED",
+      "file": "battery_report.py",
+      "id": "equivalent-pretty-json-object",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "return 0.0",
+      "before": "return -slope * 100.0 / baseline_capacity * 100.0",
+      "expected": "UNSOLVED",
+      "file": "battery_report.py",
+      "id": "zero-fade",
+      "kind": "replace",
+      "target": "battery-all-measurement-fit-and-forecast"
+    },
+    {
+      "after": "retention < REPLACE_SOON_RETENTION",
+      "before": "retention <= REPLACE_SOON_RETENTION",
+      "expected": "UNSOLVED",
+      "file": "battery_report.py",
+      "id": "wrong-eighty-boundary",
+      "kind": "replace",
+      "target": "battery-status-boundaries-single-and-rising"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 478,
+      "role": "evaluator",
+      "sha256": "dae50f3a672eb585ec56d928ae8379f0d8c695d16442ce6edd2df1e4d087303b"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 6246,
+      "role": "evaluator",
+      "sha256": "3f159374c4f84fb7ce0e17a584113c759a7faca57973e904d24ae9a490b04251"
+    },
+    "public/task.txt": {
+      "bytes": 5089,
+      "role": "instruction",
+      "sha256": "7245e1aa1375e1706cd41a10b92e07ee0ed714d0bb4d7a1717e78f7f9fde4f8f"
+    },
+    "reference/battery_report.py": {
+      "bytes": 11334,
+      "role": "reference",
+      "sha256": "e0c1da8fc9e60a0ee4ea6ad46e221574ea7de630a734f286c0c7097889568c43"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-e29519f38b4bcd8b1249",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. The source requires one JSON object, not one physical output line. Only that unsupported line-count assertion is removed; complete JSON parsing, values, errors and all original task checks remain. A real pretty-output equivalent is added.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: battery_report.py"
+}

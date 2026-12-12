@@ -1,0 +1,352 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "battery-all-measurement-fit-and-forecast": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-blank-header-and-malformed-csv": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-cli-fields-and-rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-line-specific-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-status-boundaries-single-and-rising": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "battery-all-measurement-fit-and-forecast": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-blank-header-and-malformed-csv": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-cli-fields-and-rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-line-specific-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-status-boundaries-single-and-rising": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "battery-all-measurement-fit-and-forecast": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-blank-header-and-malformed-csv": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-cli-fields-and-rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-line-specific-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-status-boundaries-single-and-rising": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-pretty-json-object",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "battery-all-measurement-fit-and-forecast": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: battery_report.py"
+        },
+        "battery-blank-header-and-malformed-csv": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: battery_report.py"
+        },
+        "battery-cli-fields-and-rounding": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: battery_report.py"
+        },
+        "battery-line-specific-validation": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: battery_report.py"
+        },
+        "battery-status-boundaries-single-and-rising": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: battery_report.py"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "battery-all-measurement-fit-and-forecast": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 38, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 107, in fit\n    eq(got[\"average_fade_pct_per_100_cycles\"], round(float(-slope * 10), 2))\n  File \"/evaluator/native_tests.py\", line 28, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (0.0, 9.89)\n"
+        },
+        "battery-blank-header-and-malformed-csv": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-cli-fields-and-rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-line-specific-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-status-boundaries-single-and-rising": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "zero-fade",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "battery-all-measurement-fit-and-forecast": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-blank-header-and-malformed-csv": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-cli-fields-and-rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-line-specific-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "battery-status-boundaries-single-and-rising": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 38, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 115, in boundaries\n    eq(run([(0, 1000), (100, final)])[\"status\"], status)\n  File \"/evaluator/native_tests.py\", line 28, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('monitor', 'replace_soon')\n"
+        }
+      },
+      "id": "wrong-eighty-boundary",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "4411d97e6c874e75cb84c2c18ce9970f8421b543c56097937a9ac7ae99e34c1e",
+  "package_id": "task-e29519f38b4bcd8b1249",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 36373,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "evaluator_correction": "One JSON object is required, not one physical output line. The original failed pretty-output equivalent is retained privately; only the unsupported line-count assertion was removed, and that actual equivalent is now a required positive control. All original content/error checks and negative expectations remain.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite native behavioral checks; no historical R5/R6 or independent reviewer qualification claimed.",
+    "runtime": "The exact official Python 3.12.10 profile with standard-library-only evaluator dependencies.",
+    "source_resolution": "The complete request and five actual user clarifications define CSV measurement validation, exact result keys, numeric precision, inclusive status thresholds, least-squares fitting over all rows, unanchored 80-percent projection, nondecreasing/single-measurement behavior, and blank-prefix/error handling. The entire reference and selected tests were read; an independent rational fit supplies the regression oracle."
+  }
+}

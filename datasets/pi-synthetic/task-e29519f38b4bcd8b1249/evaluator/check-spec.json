@@ -1,0 +1,22 @@
+{
+  "check_ids": [
+    "battery-cli-fields-and-rounding",
+    "battery-all-measurement-fit-and-forecast",
+    "battery-status-boundaries-single-and-rising",
+    "battery-line-specific-validation",
+    "battery-blank-header-and-malformed-csv"
+  ],
+  "checker": "battery",
+  "dependencies": [],
+  "main": "battery_report.py",
+  "node_version": null,
+  "python_version": [
+    3,
+    12,
+    10
+  ],
+  "required_outputs": [
+    "battery_report.py"
+  ],
+  "test_class": "battery"
+}
