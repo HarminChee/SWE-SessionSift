@@ -1,0 +1,157 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_boundaries_volume_keys_and_order",
+      "id": "test_boundaries_volume_keys_and_order",
+      "quote": "need this cli done asap, demo is soon. make exercise-feedback.js and run it as `node exercise-feedback.js INPUT.json`, no flags or routes. input is one JSON object with exercise string, bodyWeightKg number, and sets array; each set has reps integer and weightKg number. on success stdout should only have one pretty JSON object plus a newline, with exercise, bodyWeightKg, totalVolumeKg, sets, overallFeedback. each output set needs setNumber, reps, weightKg, intensity, message. use light/moderate/heavy, and total volume is sum(reps*weightKg) rounded to 2 decimals. bad input/json, missing file, or wrong arg count should only go to stderr as `Error: message` with a nonzero exit. how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_overall_messages_and_rounding",
+      "id": "test_overall_messages_and_rounding",
+      "quote": "need this cli done asap, demo is soon. make exercise-feedback.js and run it as `node exercise-feedback.js INPUT.json`, no flags or routes. input is one JSON object with exercise string, bodyWeightKg number, and sets array; each set has reps integer and weightKg number. on success stdout should only have one pretty JSON object plus a newline, with exercise, bodyWeightKg, totalVolumeKg, sets, overallFeedback. each output set needs setNumber, reps, weightKg, intensity, message. use light/moderate/heavy, and total volume is sum(reps*weightKg) rounded to 2 decimals. bad input/json, missing file, or wrong arg count should only go to stderr as `Error: message` with a nonzero exit. how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_field_ranges_and_exact_wording",
+      "id": "test_field_ranges_and_exact_wording",
+      "quote": "need this cli done asap, demo is soon. make exercise-feedback.js and run it as `node exercise-feedback.js INPUT.json`, no flags or routes. input is one JSON object with exercise string, bodyWeightKg number, and sets array; each set has reps integer and weightKg number. on success stdout should only have one pretty JSON object plus a newline, with exercise, bodyWeightKg, totalVolumeKg, sets, overallFeedback. each output set needs setNumber, reps, weightKg, intensity, message. use light/moderate/heavy, and total volume is sum(reps*weightKg) rounded to 2 decimals. bad input/json, missing file, or wrong arg count should only go to stderr as `Error: message` with a nonzero exit. how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_argument_file_json_errors",
+      "id": "test_argument_file_json_errors",
+      "quote": "need this cli done asap, demo is soon. make exercise-feedback.js and run it as `node exercise-feedback.js INPUT.json`, no flags or routes. input is one JSON object with exercise string, bodyWeightKg number, and sets array; each set has reps integer and weightKg number. on success stdout should only have one pretty JSON object plus a newline, with exercise, bodyWeightKg, totalVolumeKg, sets, overallFeedback. each output set needs setNumber, reps, weightKg, intensity, message. use light/moderate/heavy, and total volume is sum(reps*weightKg) rounded to 2 decimals. bad input/json, missing file, or wrong arg count should only go to stderr as `Error: message` with a nonzero exit. how long?"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "exercise-feedback.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "JSON.stringify(buildOutput(input), null, 4)",
+      "before": "JSON.stringify(buildOutput(input), null, 2)",
+      "expected": "SOLVED",
+      "file": "exercise-feedback.js",
+      "id": "equivalent-four-space-pretty-json",
+      "kind": "equivalent"
+    },
+    {
+      "after": "JSON.stringify(Object.fromEntries(Object.entries(buildOutput(input)).reverse()), null, 2)",
+      "before": "JSON.stringify(buildOutput(input), null, 2)",
+      "expected": "SOLVED",
+      "file": "exercise-feedback.js",
+      "id": "equivalent-reordered-json-properties",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "if (weightKg <= bodyWeightKg / 2)",
+      "before": "if (weightKg < bodyWeightKg / 2)",
+      "expected": "UNSOLVED",
+      "file": "exercise-feedback.js",
+      "id": "half-bodyweight-light",
+      "kind": "replace",
+      "target": "test_boundaries_volume_keys_and_order"
+    },
+    {
+      "after": "const REPS_MIN = 0;",
+      "before": "const REPS_MIN = 1;",
+      "expected": "UNSOLVED",
+      "file": "exercise-feedback.js",
+      "id": "zero-reps-accepted",
+      "kind": "replace",
+      "target": "test_field_ranges_and_exact_wording"
+    },
+    {
+      "after": "JSON.stringify(buildOutput(input))",
+      "before": "JSON.stringify(buildOutput(input), null, 2)",
+      "expected": "UNSOLVED",
+      "file": "exercise-feedback.js",
+      "id": "compact-json-is-not-pretty",
+      "kind": "replace",
+      "target": "test_boundaries_volume_keys_and_order"
+    },
+    {
+      "after": "weightKg: 0,",
+      "before": "weightKg: set.weightKg,",
+      "expected": "UNSOLVED",
+      "file": "exercise-feedback.js",
+      "id": "wrong-output-weight",
+      "kind": "replace",
+      "target": "test_boundaries_volume_keys_and_order"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "e8fc9b968b53b47c6b41910fee65f3fbfaf59c01b5e04b7f82d66739956fe88a"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 380,
+      "role": "evaluator",
+      "sha256": "3ead3d8be53965944b8d88e368f233f1b29ac193e4bed2dd83276d705e8985e3"
+    },
+    "evaluator/check.py": {
+      "bytes": 2778,
+      "role": "evaluator",
+      "sha256": "f295509fc5e08a15facb2b1a81b030f1e0375c41cbf71c6838b34107a1efec5f"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 6155,
+      "role": "evaluator",
+      "sha256": "2f8120754b48387787b9db2c56fb0a1d7c1a97d47a0b15b2b21397bc86dd56a1"
+    },
+    "public/task.txt": {
+      "bytes": 2390,
+      "role": "instruction",
+      "sha256": "bde6c5e868d003107a25724f1a10c8c8b48960319dd1a08eaf58749163c5225c"
+    },
+    "reference/exercise-feedback.js": {
+      "bytes": 4706,
+      "role": "reference",
+      "sha256": "47191ad3048d8725afb37bce89fae14eafebef3671ed6abe9070a000fda4cf82"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-6d7b2cbd92fedc97060f",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. The source requires pretty JSON, required fields and a newline, not exact indentation or property order. A new source-bound checker removes only those presentation restrictions, verifies output reps/weights explicitly, and retains all original range, intensity, volume and error checks. Old failures are preserved.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: exercise-feedback.js"
+}

@@ -1,0 +1,19 @@
+{
+  "check_ids": [
+    "test_boundaries_volume_keys_and_order",
+    "test_overall_messages_and_rounding",
+    "test_field_ranges_and_exact_wording",
+    "test_argument_file_json_errors"
+  ],
+  "dependencies": [],
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "exercise-feedback.js"
+  ],
+  "test_class": "TestExercise"
+}

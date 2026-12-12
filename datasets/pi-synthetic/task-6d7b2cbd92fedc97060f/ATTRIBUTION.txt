@@ -1,0 +1,11 @@
+Task and recovered reference: Specific Labs, Scaffold-Agent.
+Source: https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent
+Revision: ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b
+License: CC-BY-4.0; https://creativecommons.org/licenses/by/4.0/legalcode.en
+The source user is explicitly simulated, not a verified human.
+Source-native IDs, transcripts, hidden reasoning and private recovery metadata are excluded.
+Task-specific tests retain the selected curator-authored test class and its exact static
+dependency closure; evaluator integration code is covered by repository MIT licensing.
+Test names, people, addresses and file fixtures are newly authored synthetic test data,
+not participant identities or recovered historical user files.
+Where bundled, dependency wheels retain their upstream licenses and exact official bytes.

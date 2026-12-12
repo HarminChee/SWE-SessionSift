@@ -1,0 +1,470 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-four-space-pretty-json",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-reordered-json-properties",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: exercise-feedback.js"
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: exercise-feedback.js"
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: exercise-feedback.js"
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: exercise-feedback.js"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 82, in test_boundaries_volume_keys_and_order\n    assert [r[\"intensity\"] for r in value[\"sets\"]] == [\"light\", \"light\", \"moderate\", \"moderate\", \"heavy\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 95, in test_overall_messages_and_rounding\n    assert pretty_json(cli(\"exercise-feedback.js\", json_file(data)))[\"overallFeedback\"] == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      },
+      "id": "half-bodyweight-light",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 108, in test_field_ranges_and_exact_wording\n    assert \"sets[0].reps must be an integer from 1 to 100\" in bad(cli(\"exercise-feedback.js\", json_file({**base, \"sets\": [{\"reps\": value, \"weightKg\": 1}]})), prefix=\"Error:\")\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 49, in bad\n    assert result.returncode != 0\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "zero-reps-accepted",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 78, in test_boundaries_volume_keys_and_order\n    value = pretty_json(cli(\"exercise-feedback.js\", json_file(data)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 66, in pretty_json\n    assert len(lines) > 1 and any(line[:1].isspace() for line in lines[1:])\n           ^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 95, in test_overall_messages_and_rounding\n    assert pretty_json(cli(\"exercise-feedback.js\", json_file(data)))[\"overallFeedback\"] == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 66, in pretty_json\n    assert len(lines) > 1 and any(line[:1].isspace() for line in lines[1:])\n           ^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      },
+      "id": "compact-json-is-not-pretty",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_argument_file_json_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_boundaries_volume_keys_and_order": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 86, in test_boundaries_volume_keys_and_order\n    assert row[\"weightKg\"] == data[\"sets\"][index - 1][\"weightKg\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_field_ranges_and_exact_wording": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_overall_messages_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "wrong-output-weight",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "223ba6a8dd268f23144f1f10f6ec87b96b1ac25d5e57abc7f87ac01303333ff9",
+  "package_id": "task-6d7b2cbd92fedc97060f",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 26647,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "Actual old rejections of four-space pretty printing and reordered object properties remain preserved. The new checker accepts those presentations while checking one parsed, indented JSON value and the final newline. Required fields and original content/error checks remain; output body weight, reps and weights are now explicitly compared to the input. Compact output and wrong output weights are additional negative controls.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite software-behavior checks, not individualized fitness advice, historical R5/R6 results, initial-only replay or independent reviewer qualification.",
+    "privacy": "Complete task, reference, native tests, check plan and metadata were read. Exercise labels, numerical fixtures and temporary filenames are authored examples. No source participant identity, native session ID, personal path or private crosswalk is included.",
+    "runtime": "A dependency-free Node.js CLI and standard-library Python checker in the pinned official Node 22.23.3/Python 3.11.2 image. All nine reference/equivalent/empty/negative controls passed native and installed-wheel cold reproduction, with zero author-workspace reads and actual write/hidden-host-read denial probes.",
+    "source_resolution": "The complete request and three source-user clarifications define the CLI, required JSON fields, set numbering and order, intensity boundaries, rounded volume, exact feedback strings, field ranges, error prefixes, one-line diagnostics, stderr routing and nonzero error status. The source requires pretty JSON and a newline but no fixed indentation or property order."
+  }
+}
