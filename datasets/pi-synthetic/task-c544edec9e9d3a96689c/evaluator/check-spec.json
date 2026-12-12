@@ -1,0 +1,22 @@
+{
+  "check_ids": [
+    "named-cli-and-api",
+    "add-group-order-cumulative",
+    "decimal-half-up-not-intermediate",
+    "csv-output-file-no-stdout",
+    "strict-invalid-rows-before-output",
+    "header-rate-io-and-empty"
+  ],
+  "checker": "energy",
+  "dependencies": [],
+  "node_version": null,
+  "python_version": [
+    3,
+    12,
+    10
+  ],
+  "required_outputs": [
+    "energy_tracker.py"
+  ],
+  "test_class": "energy"
+}

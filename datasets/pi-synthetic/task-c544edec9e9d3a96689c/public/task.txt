@@ -1,0 +1,38 @@
+Hi! Thanks so much for your help. When you have time, could you please create a small Python command-line program called `energy_tracker.py`? It should read my home energy readings from a CSV file and give me a daily summary. Please combine all the readings from each day, work out the estimated cost using a price per kWh that I can configure, and let me either view the report on screen or save it as a CSV file. Thank you very much!
+
+--- Additional supplied source clarification 1 ---
+Hi! Thanks so much for trying it. I think I described the data a little too broadly before. My CSV has separate usage amounts rather than meter totals, so every row includes a date in `date` and a nonnegative kWh amount in `usage_kwh`. Please simply add together all the rows that have the same date.
+
+Could you use this exact command form: `python energy_tracker.py INPUT.csv [--rate RATE] [--output OUTPUT.csv]`? I also need to be able to import a `summarize_csv(input_path, rate="0.30")` function. It’s fine if the file has additional columns, but those two headers are required. Thank you very much for adjusting this to the simpler behavior whenever you have time!
+
+--- Additional supplied source clarification 2 ---
+Hi! Thanks so much for the update. I looked at the example, and I was wondering if the function could return a plain list of dictionaries instead of a report object. Each dictionary should include exactly `date`, `daily_kwh`, `daily_cost`, and `cumulative_kwh`, with the entries arranged from oldest to newest. Please make every value a string, including the date, and format all three numbers with exactly two decimal places.
+
+For the 1.005 example at a rate of 0.10, the result should be exactly `[{"date": "2025-06-01", "daily_kwh": "1.01", "daily_cost": "0.10", "cumulative_kwh": "1.01"}]`.
+
+Could you please keep the full decimal values while working and only round them for the result? For these nonnegative numbers, values exactly halfway between two rounded amounts should go upward. The `cumulative_kwh` value should also keep adding up everything through that day, rather than showing only that day’s usage.
+
+Thank you very much for adjusting this whenever you have a moment!
+
+--- Additional supplied source clarification 3 ---
+Hi! Thanks so much for checking these cases. I still need every case where the input is not valid to end with exit status 2, including problems with the rate, dates, usage values, or missing or incorrect headers.
+
+When that happens, please put a helpful explanation in standard error, leave standard output completely empty, and do not create the requested output report at all. It would also be helpful to allow CSV rows that are completely blank and simply skip them. However, if `date` or `usage_kwh` is missing or does not look right, please reject the file and mention the row number in the error message.
+
+Thank you very much for your time and for checking these situations as well!
+
+--- Additional supplied source clarification 4 ---
+Hi! Thanks so much for all your help with the error handling. I’m sorry, but the report still isn’t quite in the format I need, whether it is shown on screen or saved to a file. I’m expecting proper CSV with the exact first line `date,daily_kwh,daily_cost,cumulative_kwh`, followed by one row for each date from oldest to newest. Please make sure all three numeric values have exactly two decimal places.
+
+When I use `--output`, could you please put only the report in the named file, leave standard output completely empty, and avoid adding any success message?
+
+I also need dates checked using the strict `YYYY-MM-DD` format, while the rate and usage numbers must be finite, nonnegative decimal values. Any extra columns in the input should be ignored, but the `date` and `usage_kwh` headers both need to be present exactly as written. Blank rows between valid records should be skipped without affecting rows with matching dates.
+
+One last detail: for the example with `0.005` kWh, please show `daily_kwh` as `0.01`, with the other fields included in that same CSV row.
+
+Thank you very much for taking another look whenever you have time!
+
+--- Additional supplied source clarification 5 ---
+Hi! Thanks so much—everything I tried seems to be working now. I noticed one small detail: since the dates must use the strict `YYYY-MM-DD` format, could you also reject any spaces before or after a date value instead of removing them before checking?
+
+When saving the report, could you please make sure the CSV uses LF line endings and includes a newline after the last row? That exact formatting would be very helpful for the tools I use with these reports. Thank you very much for your time!

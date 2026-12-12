@@ -1,0 +1,433 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "add-group-order-cumulative": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "csv-output-file-no-stdout": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "decimal-half-up-not-intermediate": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "header-rate-io-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "named-cli-and-api": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "strict-invalid-rows-before-output": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "add-group-order-cumulative": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "csv-output-file-no-stdout": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "decimal-half-up-not-intermediate": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "header-rate-io-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "named-cli-and-api": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "strict-invalid-rows-before-output": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "add-group-order-cumulative": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "csv-output-file-no-stdout": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "decimal-half-up-not-intermediate": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "header-rate-io-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "named-cli-and-api": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "strict-invalid-rows-before-output": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-without-unrequested-help",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "add-group-order-cumulative": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: energy_tracker.py"
+        },
+        "csv-output-file-no-stdout": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: energy_tracker.py"
+        },
+        "decimal-half-up-not-intermediate": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: energy_tracker.py"
+        },
+        "header-rate-io-and-empty": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: energy_tracker.py"
+        },
+        "named-cli-and-api": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: energy_tracker.py"
+        },
+        "strict-invalid-rows-before-output": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: energy_tracker.py"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "add-group-order-cumulative": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 26, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 75, in grouped\n    eq(module.summarize_csv(path), [\n  File \"/evaluator/native_tests.py\", line 22, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ([{'date': '2025-06-01', 'daily_kwh': '4.00', 'daily_cost': '1.20', 'cumulative_kwh': '4.00'}, {'date': '2025-06-02', 'daily_kwh': '2.00', 'daily_cost': '0.60', 'cumulative_kwh': '2.00'}], [{'date': '2025-06-01', 'daily_kwh': '4.00', 'daily_cost': '1.20', 'cumulative_kwh': '4.00'}, {'date': '2025-06-02', 'daily_kwh': '2.00', 'daily_cost': '0.60', 'cumulative_kwh': '6.00'}])\n"
+        },
+        "csv-output-file-no-stdout": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "decimal-half-up-not-intermediate": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 26, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 85, in decimals\n    eq(module.summarize_csv(path, \"1\"), [\n  File \"/evaluator/native_tests.py\", line 22, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ([{'date': '2025-06-01', 'daily_kwh': '0.01', 'daily_cost': '0.01', 'cumulative_kwh': '0.01'}, {'date': '2025-06-02', 'daily_kwh': '0.01', 'daily_cost': '0.01', 'cumulative_kwh': '0.01'}], [{'date': '2025-06-01', 'daily_kwh': '0.01', 'daily_cost': '0.01', 'cumulative_kwh': '0.01'}, {'date': '2025-06-02', 'daily_kwh': '0.01', 'daily_cost': '0.01', 'cumulative_kwh': '0.02'}])\n"
+        },
+        "header-rate-io-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "named-cli-and-api": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "strict-invalid-rows-before-output": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "noncumulative-total",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "add-group-order-cumulative": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "csv-output-file-no-stdout": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 26, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 93, in output\n    eq(good(run([\"python\", \"energy_tracker.py\", path, \"--rate\", \"0.10\"])), expected)\n  File \"/evaluator/native_tests.py\", line 22, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('date,daily_kwh,daily_cost,cumulative_kwh\\n2025-06-01,0.00,0.00,0.00\\n', 'date,daily_kwh,daily_cost,cumulative_kwh\\n2025-06-01,0.01,0.00,0.01\\n')\n"
+        },
+        "decimal-half-up-not-intermediate": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 26, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 82, in decimals\n    eq(module.summarize_csv(path, \"0.10\"), [\n  File \"/evaluator/native_tests.py\", line 22, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ([{'date': '2025-06-01', 'daily_kwh': '1.00', 'daily_cost': '0.10', 'cumulative_kwh': '1.00'}], [{'date': '2025-06-01', 'daily_kwh': '1.01', 'daily_cost': '0.10', 'cumulative_kwh': '1.01'}])\n"
+        },
+        "header-rate-io-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "named-cli-and-api": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "strict-invalid-rows-before-output": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "wrong-rounding",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "add-group-order-cumulative": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "csv-output-file-no-stdout": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 26, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 93, in output\n    eq(good(run([\"python\", \"energy_tracker.py\", path, \"--rate\", \"0.10\"])), expected)\n  File \"/evaluator/native_tests.py\", line 22, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('date,daily_kwh,daily_cost,cumulative_kwh\\r\\n2025-06-01,0.01,0.00,0.01\\r\\n', 'date,daily_kwh,daily_cost,cumulative_kwh\\n2025-06-01,0.01,0.00,0.01\\n')\n"
+        },
+        "decimal-half-up-not-intermediate": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "header-rate-io-and-empty": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 26, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 123, in invalid_other\n    eq(good(run([\"python\", \"energy_tracker.py\", valid])), \"date,daily_kwh,daily_cost,cumulative_kwh\\n\")\n  File \"/evaluator/native_tests.py\", line 22, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('date,daily_kwh,daily_cost,cumulative_kwh\\r\\n', 'date,daily_kwh,daily_cost,cumulative_kwh\\n')\n"
+        },
+        "named-cli-and-api": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "strict-invalid-rows-before-output": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "crlf-instead-of-required-lf",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "3dfc9793a30abae798c6154b2b073c5f91f8f61c36092aba3898e8e020f7a27a",
+  "package_id": "task-c544edec9e9d3a96689c",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 26918,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "A valid CLI using argparse without --help was actually rejected by the old checker. The user specified no help requirement; only that extra invocation is removed. All original functional checks and negative controls remain, and an explicit CRLF negative protects the required LF output.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite behavioral tests for this source-supplied clarified profile, not formal historical R5/R6 or independent reviewer qualification.",
+    "privacy": "Complete selected task, reference, native test closure, check plan and metadata were read. Dates, reading values and temporary CSV filenames are synthetic fixtures, not participant identities; native locators, raw transcripts and personal paths remain private.",
+    "runtime": "Standard-library Python in the pinned official Python 3.12.10 image. All seven controls passed fresh native and installed-wheel cold reproduction under the complete new package binding, with zero author-workspace reads and real write/hidden-host-read denial probes.",
+    "source_input_repair": "An older private consumer recognized only a different clarification carrier name and omitted these bound user messages. Both its incomplete packages and native/cold captures remain preserved. The new public task contains all five complete clarifications, not an inferred summary or assistant answer.",
+    "source_resolution": "The complete initial user request and five source-user clarifications define summing usage rather than meter deltas, exact command/API, four string-valued result fields, daily and cumulative sums, decimal half-up only at final formatting, configurable rate, strict dates and headers, blank rows, row-number errors, no output artifact on bad input, exact CSV fields and LF/newline behavior. The initial query and all supplied clarifications were independently checked against complete native user-event identities and original wire digests."
+  }
+}

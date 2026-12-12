@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: named-cli-and-api",
+      "id": "named-cli-and-api",
+      "quote": "Hi! Thanks so much for your help. When you have time, could you please create a small Python command-line program called `energy_tracker.py`? It should read my home energy readings from a CSV file and give me a daily summary. Please combine all the readings from each day, work out the estimated cost using a price per kWh that I can configure, and let me either view the report on screen or save it as a CSV file. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: add-group-order-cumulative",
+      "id": "add-group-order-cumulative",
+      "quote": "Hi! Thanks so much for your help. When you have time, could you please create a small Python command-line program called `energy_tracker.py`? It should read my home energy readings from a CSV file and give me a daily summary. Please combine all the readings from each day, work out the estimated cost using a price per kWh that I can configure, and let me either view the report on screen or save it as a CSV file. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: decimal-half-up-not-intermediate",
+      "id": "decimal-half-up-not-intermediate",
+      "quote": "Hi! Thanks so much for your help. When you have time, could you please create a small Python command-line program called `energy_tracker.py`? It should read my home energy readings from a CSV file and give me a daily summary. Please combine all the readings from each day, work out the estimated cost using a price per kWh that I can configure, and let me either view the report on screen or save it as a CSV file. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: csv-output-file-no-stdout",
+      "id": "csv-output-file-no-stdout",
+      "quote": "Hi! Thanks so much for your help. When you have time, could you please create a small Python command-line program called `energy_tracker.py`? It should read my home energy readings from a CSV file and give me a daily summary. Please combine all the readings from each day, work out the estimated cost using a price per kWh that I can configure, and let me either view the report on screen or save it as a CSV file. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: strict-invalid-rows-before-output",
+      "id": "strict-invalid-rows-before-output",
+      "quote": "Hi! Thanks so much for your help. When you have time, could you please create a small Python command-line program called `energy_tracker.py`? It should read my home energy readings from a CSV file and give me a daily summary. Please combine all the readings from each day, work out the estimated cost using a price per kWh that I can configure, and let me either view the report on screen or save it as a CSV file. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: header-rate-io-and-empty",
+      "id": "header-rate-io-and-empty",
+      "quote": "Hi! Thanks so much for your help. When you have time, could you please create a small Python command-line program called `energy_tracker.py`? It should read my home energy readings from a CSV file and give me a daily summary. Please combine all the readings from each day, work out the estimated cost using a price per kWh that I can configure, and let me either view the report on screen or save it as a CSV file. Thank you very much!"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "energy_tracker.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "parser = argparse.ArgumentParser(add_help=False)",
+      "before": "parser = argparse.ArgumentParser()",
+      "expected": "SOLVED",
+      "file": "energy_tracker.py",
+      "id": "equivalent-without-unrequested-help",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "cumulative = usage",
+      "before": "cumulative += usage",
+      "expected": "UNSOLVED",
+      "file": "energy_tracker.py",
+      "id": "noncumulative-total",
+      "kind": "replace",
+      "target": "add-group-order-cumulative"
+    },
+    {
+      "after": "rounding='ROUND_DOWN'",
+      "before": "rounding=ROUND_HALF_UP",
+      "expected": "UNSOLVED",
+      "file": "energy_tracker.py",
+      "id": "wrong-rounding",
+      "kind": "replace",
+      "target": "decimal-half-up-not-intermediate"
+    },
+    {
+      "after": "lineterminator=\"\\r\\n\"",
+      "before": "lineterminator=\"\\n\"",
+      "expected": "UNSOLVED",
+      "file": "energy_tracker.py",
+      "id": "crlf-instead-of-required-lf",
+      "kind": "replace",
+      "target": "csv-output-file-no-stdout"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 835,
+      "role": "metadata",
+      "sha256": "cbcccf10ad1bbe8c9ac5df09fe7687d9b70c66e9ef7f98bd7c7e8546fcf4379c"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "e8fc9b968b53b47c6b41910fee65f3fbfaf59c01b5e04b7f82d66739956fe88a"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 426,
+      "role": "evaluator",
+      "sha256": "97e3ffe32bbbc7bd578fb3eb69767a55530ef09b58a2990abeadadcfb8a0d923"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5524,
+      "role": "evaluator",
+      "sha256": "e42da859083d2f03774c6b4cfbacd812065cc6a7f501cccce33900e1b1410759"
+    },
+    "public/task.txt": {
+      "bytes": 4689,
+      "role": "instruction",
+      "sha256": "bb3154dfcc840fe072f03a18dbd0cbe85522b9e4f478cb48da2d31c785403889"
+    },
+    "reference/energy_tracker.py": {
+      "bytes": 3490,
+      "role": "reference",
+      "sha256": "ac79e9ff9e9ea7b32f8b1d3bcf1501fab3bf145676fb254ef6303e702edde35c"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-c544edec9e9d3a96689c",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound native checker are projected. Check identities follow the original helper's exact output convention. This selected input profile is not historical initial-only replay. This version restores the complete source-bound actual user clarifications omitted by an earlier consumer that recognized only a different carrier name. All text, native event identities, chronology and original wire hashes were reverified. Raw locators and private provenance remain host-only; no assistant answer or generated metadata is substituted for user requirements. The source specifies the CSV CLI and importable function, not a --help option. Remove only that extra help invocation and retain all API, decimal, grouping, CSV-format and invalid-input checks. Add an explicit negative for the source-required LF line endings.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: energy_tracker.py"
+}
