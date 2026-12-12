@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="134" viewBox="0 0 960 134" role="img" aria-labelledby="title">
+  <title id="title">SiftBench study · 12,660 developer sessions · 6,713 execution-ready cases · 10 task categories</title>
+  <style>
+    .panel { fill: #f6f9fd; stroke: #d8e3ef }
+    .rule { stroke: #d1dce8 }
+    .numbers { fill: #132943; font: 700 44px "Helvetica Neue", Arial, sans-serif; letter-spacing: -1.5px }
+    .labels { fill: #425b72; font: 500 20px "Helvetica Neue", Arial, sans-serif }
+    .short { display: none }
+    .a { stroke: #356dd4 } .b { stroke: #735ac9 } .c { stroke: #008675 }
+    @media (prefers-color-scheme: dark) {
+      .panel { fill: #101e31; stroke: #2b4158 }
+      .rule { stroke: #33475e }
+      .numbers { fill: #f0f6ff }
+      .labels { fill: #bbcee4 }
+      .short { display: none }
+    .a { stroke: #84b5ff } .b { stroke: #baadff } .c { stroke: #60dec6 }
+    }
+    @media (max-width: 560px) {
+      .numbers { font-size: 52px }
+      .labels { font-size: 30px }
+      .long { display: none }
+      .short { display: inline }
+    }
+  </style>
+  <rect class="panel" x="1" y="1" width="958" height="132" rx="17" stroke-width="1.5"/>
+  <path class="rule" d="M319 27V107 M641 27V107" fill="none" stroke-width="1.5"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7">
+    <g class="a" transform="translate(68 37)">
+      <path d="M6 0H28Q33 0 33 5V19Q33 24 28 24H15L6 31V24Q1 24 1 19V5Q1 0 6 0Z"/>
+      <path d="M9 9H25M9 15H19"/>
+    </g>
+    <g class="b" transform="translate(405 37)">
+      <rect x="1" y="1" width="30" height="30" rx="7"/>
+      <path d="M8 16L14 22L24 11"/>
+    </g>
+    <g class="c" transform="translate(747 37)">
+      <rect width="12" height="12" rx="2.5"/><rect x="19" width="12" height="12" rx="2.5"/>
+      <rect y="19" width="12" height="12" rx="2.5"/><rect x="19" y="19" width="12" height="12" rx="2.5"/>
+    </g>
+  </g>
+  <g class="numbers">
+    <text x="117" y="68">12,660</text>
+    <text x="454" y="68">6,713</text>
+    <text x="795" y="68">10</text>
+  </g>
+  <g class="labels long" text-anchor="middle">
+    <text x="160" y="103">Developer sessions</text>
+    <text x="480" y="103">Execution-ready cases</text>
+    <text x="800" y="103">Task categories</text>
+  </g>
+  <g class="labels short" text-anchor="middle">
+    <text x="160" y="110">Sessions</text>
+    <text x="480" y="110">Ready cases</text>
+    <text x="800" y="110">Categories</text>
+  </g>
+</svg>

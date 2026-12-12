@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 224" width="1080" height="224" role="img" aria-labelledby="title desc">
+  <title id="title">SWE-SessionSift · Accepted at ICSE 2027</title>
+  <desc id="desc">A stream of session events passes through three translucent filters and emerges as ordered tasks.</desc>
+  <style>
+    @media (max-width: 520px) {
+      #word { transform: translate(40px, 116px) scale(1.08) }
+      #venue { transform: translate(42px, 52px) scale(1.4) }
+      #art { transform: translateX(80px) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ground" x2="1" y2=".12">
+      <stop stop-color="#091629"/>
+      <stop offset=".56" stop-color="#10213d"/>
+      <stop offset="1" stop-color="#06182c"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#215888" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#11213f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent">
+      <stop stop-color="#81bdff"/>
+      <stop offset="1" stop-color="#6cd9f5"/>
+    </linearGradient>
+    <linearGradient id="current" gradientUnits="userSpaceOnUse" x1="626" x2="968">
+      <stop stop-color="#748eff" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#909bff"/>
+      <stop offset=".56" stop-color="#6abfff"/>
+      <stop offset="1" stop-color="#62f6dc"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".05" y1=".02" x2=".96" y2=".98">
+      <stop stop-color="white" stop-opacity=".35"/>
+      <stop offset=".27" stop-color="white" stop-opacity=".02"/>
+      <stop offset=".73" stop-color="white" stop-opacity=".13"/>
+      <stop offset="1" stop-color="white" stop-opacity=".48"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#92b0f3" opacity=".34"/>
+    </pattern>
+    <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".83" fill="#e0fbff" opacity=".65"/>
+    </pattern>
+    <clipPath id="canvas"><rect width="1080" height="224" rx="21"/></clipPath>
+    <g id="filter">
+      <rect x="5" width="84" height="146" rx="13" fill="#08192e" fill-opacity=".47" stroke="currentColor" stroke-opacity=".68" stroke-width="1.5"/>
+      <rect width="84" height="146" rx="13" fill="currentColor" fill-opacity=".17" stroke="currentColor" stroke-width="2"/>
+      <rect width="84" height="146" rx="13" fill="url(#glass)"/>
+      <rect x="7" y="7" width="70" height="132" rx="9" fill="url(#mesh)"/>
+      <path d="M0 42V13Q0 0 13 0H40 M84 103V133Q84 146 71 146H47" stroke="#e2fdff" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </g>
+    <path id="ribbon" d="M571 90C650 -35 685 101 753 108S854 110 939 112"/>
+    <path id="sweep" d="M568 179C644 238 696 124 759 111S853 109 943 112"/>
+    <g id="signal" fill="none" stroke="url(#current)">
+      <use xlink:href="#ribbon" y="-20"/>
+      <use xlink:href="#ribbon" y="-10"/>
+      <use xlink:href="#ribbon"/>
+      <use xlink:href="#ribbon" y="10"/>
+      <use xlink:href="#ribbon" y="20"/>
+      <use xlink:href="#sweep" y="-20"/>
+      <use xlink:href="#sweep" y="-10"/>
+      <use xlink:href="#sweep"/>
+      <use xlink:href="#sweep" y="10"/>
+      <use xlink:href="#sweep" y="20"/>
+    </g>
+    <!-- Wordmark, drawn on a 54-unit cap grid. -->
+    <path id="S" d="M41 15H29.6C28.9 10.9 25.5 8.6 19.7 8.6C14.7 8.6 11.6 10.9 11.6 14.4C11.6 17.8 14.3 19.5 19.4 20.8L26.5 22.6C37.6 25.5 42.2 30.2 42.2 38.3C42.2 48.6 34.1 55 20.9 55C8 55 .1 48.6 0 37.8H11.6C12.1 42.9 15.5 45.4 21.4 45.4C27.1 45.4 30.7 43.2 30.7 39.3C30.7 36 28.4 34.3 22.5 32.8L15.2 30.9C5.5 28.4 .4 23.7 .4 15.6C.4 5.7 8.4 -1 20.2 -1C32.1 -1 40.2 4.9 41 15Z"/>
+    <path id="W" d="M0 0H12L21.4 39L31.6 0H42.7L53 39L62.3 0H74L59.2 54H47.1L37 17.3L27 54H14.9Z"/>
+    <path id="E" d="M0 0H37V9.8H11.4V22H34.5V31.7H11.4V44.2H37.5V54H0Z"/>
+    <path id="e" fill-rule="evenodd" d="M39 36.8H11C11.5 42.9 14.9 46.5 20.4 46.5C24.6 46.5 27.3 44.7 28.2 42H38.6C37.1 50.2 30.2 55 20.1 55C8 55 0 46.5 0 34C0 21.1 8 12.6 19.9 12.6C32 12.6 39.1 21.1 39.1 33.5ZM11.2 29.7H28.1C27.8 24.4 24.5 21 19.8 21C15.1 21 11.9 24.2 11.2 29.7Z"/>
+    <path id="s" d="M34.7 25.3H24.5Q23.7 20.6 17.5 20.6C13.8 20.6 11.5 22 11.5 24.2C11.5 26.5 13.2 27.4 17.4 28.3L23 29.5C31.8 31.4 35.6 35.1 35.6 41.6C35.6 49.9 28.3 55 17.8 55C7.2 55 .5 49.9 0 41.3H10.9C11.5 44.9 13.9 46.7 18 46.7C22.1 46.7 24.6 45.3 24.6 43C24.6 40.9 23.1 39.8 19.1 38.9L12.8 37.5C4.5 35.7 .8 32 .8 25.6C.8 17.8 7.3 12.6 17.9 12.6C27.9 12.6 34.1 17.6 34.7 25.3Z"/>
+    <g id="i"><circle cx="5.6" cy="2.1" r="6.1"/><path d="M0 13.6H11.2V54H0Z"/></g>
+    <path id="o" fill-rule="evenodd" d="M20.3 12.6C32.4 12.6 40.6 21 40.6 33.8C40.6 46.6 32.4 55 20.3 55C8.2 55 0 46.6 0 33.8C0 21 8.2 12.6 20.3 12.6ZM20.3 21.8C14.7 21.8 11.3 26.2 11.3 33.8S14.7 45.8 20.3 45.8S29.3 41.4 29.3 33.8S25.9 21.8 20.3 21.8Z"/>
+    <path id="n" d="M0 13.6H10.6V19.4C13 15 17.5 12.6 23.1 12.6C32.4 12.6 37.8 18.7 37.8 28.8V54H26.5V30.7C26.5 25.1 24.1 22.3 19.2 22.3C14.3 22.3 11.2 25.8 11.2 31.1V54H0Z"/>
+    <path id="f" d="M7 54V22.6H0V13.6H7V10.9Q7 -3 22 -3H28V6H24Q18.2 6 18.2 11.7V13.6H27.2V22.6H18.2V54Z"/>
+    <path id="t" d="M7 3H18.2V13.6H27V22.6H18.2V40.3Q18.2 45 23.2 45H27V54Q24 54.6 20.4 54.6Q7 54.6 7 41.7V22.6H0V13.6H7Z"/>
+  </defs>
+  <g clip-path="url(#canvas)">
+    <rect width="1080" height="224" fill="url(#ground)"/>
+    <g id="art">
+      <ellipse cx="881" cy="100" rx="325" ry="222" fill="url(#aura)"/>
+      <rect x="640" width="440" height="224" fill="url(#grid)"/>
+      <g transform="translate(815 112)" stroke="#659dde" stroke-opacity=".22" stroke-width="1" fill="none">
+        <path d="M-138 -139V139M-41 -139V139M56 -139V139M153 -139V139M-175 -60H295M-175 60H295" stroke-dasharray="2 6"/>
+      </g>
+      <g stroke-width="1.3">
+        <use xlink:href="#signal" opacity=".52"/>
+        <use xlink:href="#signal" opacity=".15" y="-5"/>
+        <use xlink:href="#signal" opacity=".25" y="5"/>
+      </g>
+      <g fill="none" stroke="url(#current)" stroke-width="2.3">
+        <path d="M590 155C684 99 681 42 765 68S845 89 935 90H1084"/>
+        <path d="M590 71C673 95 680 162 758 148S845 134 935 134H1084"/>
+        <path d="M586 105C665 158 693 105 760 110S848 112 935 112H1084"/>
+      </g>
+      <g stroke="#d6faff" stroke-width="1.1">
+        <circle cx="682" cy="65" r="4.2" fill="#8c86ff"/><circle cx="656" cy="108" r="3.2" fill="#938bff"/>
+        <circle cx="701" cy="167" r="3" fill="#7ca5ff"/><circle cx="629" cy="173" r="2.8" fill="#a99eff"/>
+      </g>
+      <use xlink:href="#filter" transform="matrix(.87 -.47 0 1 712 59)" color="#a89afe"/>
+      <use xlink:href="#filter" transform="matrix(.87 -.47 0 1 805 59)" color="#64b4ff"/>
+      <use xlink:href="#filter" transform="matrix(.87 -.47 0 1 898 59)" color="#55e3d1"/>
+      <g stroke="#cbfffa" stroke-width="1.3" fill="#45dcc5">
+        <rect x="1030" y="85.5" width="9" height="9" rx="2"/>
+        <rect x="1001" y="107.5" width="9" height="9" rx="2"/>
+        <rect x="1053" y="129.5" width="9" height="9" rx="2"/>
+      </g>
+    </g>
+    <g id="venue" transform="translate(51 58)">
+      <g fill="#61e9cf">
+        <path d="M0 0 11 -6 22 0 11 6Z"/>
+        <path d="M0 5 11 11 22 5V9L11 15 0 9Z" opacity=".77"/>
+        <path d="M0 13 11 19 22 13V17L11 23 0 17Z" opacity=".5"/>
+      </g>
+      <text x="37" y="15" font-family="'Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="2.1" fill="#9df5e9">ICSE 2027</text>
+      <path d="M181 -2L175 18" fill="none" stroke-width="1.6" stroke="#718eae"/>
+      <text x="199" y="15" font-family="'Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="2.1" fill="#d0deef">ACCEPTED</text>
+    </g>
+    <g id="word" transform="translate(48 111) scale(.956)" fill="#f5f9ff">
+      <use xlink:href="#S"/>
+      <use xlink:href="#W" x="44"/>
+      <use xlink:href="#E" x="122"/>
+      <path d="M166 26H189V35H166Z"/>
+      <use xlink:href="#S" x="195"/>
+      <use xlink:href="#e" x="240"/>
+      <use xlink:href="#s" x="282"/>
+      <use xlink:href="#s" x="320"/>
+      <use xlink:href="#i" x="361"/>
+      <use xlink:href="#o" x="377"/>
+      <use xlink:href="#n" x="422"/>
+      <g fill="url(#accent)">
+        <use xlink:href="#S" x="465"/>
+        <use xlink:href="#i" x="513" fill="#6adff2"/>
+        <use xlink:href="#f" x="528" fill="#62e6e8"/>
+        <use xlink:href="#t" x="557" fill="#58edd8"/>
+      </g>
+    </g>
+  </g>
+</svg>
