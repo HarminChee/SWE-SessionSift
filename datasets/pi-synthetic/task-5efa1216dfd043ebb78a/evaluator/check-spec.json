@@ -1,0 +1,19 @@
+{
+  "check_ids": [
+    "test_scoped_api_trimming_status_and_idempotence",
+    "test_shallow_plain_metadata_and_return_isolation",
+    "test_fresh_process_bad_clock_stores_nothing",
+    "test_ids_outstanding_required_array_and_first_occurrence"
+  ],
+  "dependencies": [],
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "policy-acknowledgment-tracker.js"
+  ],
+  "test_class": "TestPolicy"
+}

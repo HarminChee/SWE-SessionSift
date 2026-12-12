@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_scoped_api_trimming_status_and_idempotence",
+      "id": "test_scoped_api_trimming_status_and_idempotence",
+      "quote": "need `policy-acknowledgment-tracker.js` asap. make it a small in-memory CommonJS lib that tracks what policies users acknowledged. `require('./policy-acknowledgment-tracker')` needs to expose a named `PolicyAcknowledgmentTracker` class with acknowledge, status, outstanding, acknowledgements, and forget. keep timestamp/status behavior as described, no CLI or external deps. how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_shallow_plain_metadata_and_return_isolation",
+      "id": "test_shallow_plain_metadata_and_return_isolation",
+      "quote": "need `policy-acknowledgment-tracker.js` asap. make it a small in-memory CommonJS lib that tracks what policies users acknowledged. `require('./policy-acknowledgment-tracker')` needs to expose a named `PolicyAcknowledgmentTracker` class with acknowledge, status, outstanding, acknowledgements, and forget. keep timestamp/status behavior as described, no CLI or external deps. how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_fresh_process_bad_clock_stores_nothing",
+      "id": "test_fresh_process_bad_clock_stores_nothing",
+      "quote": "need `policy-acknowledgment-tracker.js` asap. make it a small in-memory CommonJS lib that tracks what policies users acknowledged. `require('./policy-acknowledgment-tracker')` needs to expose a named `PolicyAcknowledgmentTracker` class with acknowledge, status, outstanding, acknowledgements, and forget. keep timestamp/status behavior as described, no CLI or external deps. how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_ids_outstanding_required_array_and_first_occurrence",
+      "id": "test_ids_outstanding_required_array_and_first_occurrence",
+      "quote": "need `policy-acknowledgment-tracker.js` asap. make it a small in-memory CommonJS lib that tracks what policies users acknowledged. `require('./policy-acknowledgment-tracker')` needs to expose a named `PolicyAcknowledgmentTracker` class with acknowledge, status, outstanding, acknowledgements, and forget. keep timestamp/status behavior as described, no CLI or external deps. how long?"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "policy-acknowledgment-tracker.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "const forgetPair = PolicyAcknowledgmentTracker.prototype.forget;\nPolicyAcknowledgmentTracker.prototype.forget = function(policyId, userId) {\n  forgetPair.call(this, policyId, userId);\n};\nmodule.exports = { PolicyAcknowledgmentTracker };",
+      "before": "module.exports = { PolicyAcknowledgmentTracker };",
+      "expected": "SOLVED",
+      "file": "policy-acknowledgment-tracker.js",
+      "id": "equivalent-forget-without-return-value",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "const value = new Date(0);",
+      "before": "const value = this._now();",
+      "expected": "UNSOLVED",
+      "file": "policy-acknowledgment-tracker.js",
+      "id": "invalid-clock-ignored",
+      "kind": "replace",
+      "target": "test_fresh_process_bad_clock_stores_nothing"
+    },
+    {
+      "after": "if (false) {",
+      "before": "if (existing) {",
+      "expected": "UNSOLVED",
+      "file": "policy-acknowledgment-tracker.js",
+      "id": "repeat-not-idempotent",
+      "kind": "replace",
+      "target": "test_scoped_api_trimming_status_and_idempotence"
+    },
+    {
+      "after": "const removed = records.delete(policy); records.clear();",
+      "before": "const removed = records.delete(policy);",
+      "expected": "UNSOLVED",
+      "file": "policy-acknowledgment-tracker.js",
+      "id": "forget-deletes-other-policy",
+      "kind": "replace",
+      "target": "test_scoped_api_trimming_status_and_idempotence"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "e8fc9b968b53b47c6b41910fee65f3fbfaf59c01b5e04b7f82d66739956fe88a"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 448,
+      "role": "evaluator",
+      "sha256": "ae4ad55aec4bf2b143ac3100aed74e6b7af01d284b0e5fa2485d021bd0bd316a"
+    },
+    "evaluator/check.py": {
+      "bytes": 2778,
+      "role": "evaluator",
+      "sha256": "f295509fc5e08a15facb2b1a81b030f1e0375c41cbf71c6838b34107a1efec5f"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5406,
+      "role": "evaluator",
+      "sha256": "ea8733d927f3888fb8007b9361c5407fc14f8adb51cc66b001f55710780abd88"
+    },
+    "public/task.txt": {
+      "bytes": 2467,
+      "role": "instruction",
+      "sha256": "0df255ed4ebcaf9390e1fbe1ed79c5e23052c0b084c3272979c9346a98d06fa7"
+    },
+    "reference/policy-acknowledgment-tracker.js": {
+      "bytes": 9108,
+      "role": "reference",
+      "sha256": "274db1250534ee3d7179e04dff080cad2b9291f300f3b45486618ff7345a874a"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-5efa1216dfd043ebb78a",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. The source specifies forget's policy/user-pair effect but not its return value. The new checker observes state instead of requiring the reference boolean. It additionally verifies preservation of another policy for the same user, retaining all existing cross-user, clock, metadata, validation and idempotence tests.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: policy-acknowledgment-tracker.js"
+}

@@ -1,0 +1,16 @@
+need `policy-acknowledgment-tracker.js` asap. make it a small in-memory CommonJS lib that tracks what policies users acknowledged. `require('./policy-acknowledgment-tracker')` needs to expose a named `PolicyAcknowledgmentTracker` class with acknowledge, status, outstanding, acknowledgements, and forget. keep timestamp/status behavior as described, no CLI or external deps. how long?
+
+--- Additional supplied source clarification 1 ---
+not the API i asked for. every method needs user scope: acknowledge(policyId, userId, metadata = {}), status(policyId, userId), outstanding(userId, policyIds), acknowledgements(userId), and forget(policyId, userId). result must be { policyId, userId, acknowledgedAt: <ISO string>, metadata }. fix asap, how long?
+
+--- Additional supplied source clarification 2 ---
+still wrong. `status` must return an object: `{ policyId, userId, acknowledged, acknowledgedAt }`, with `acknowledged` true/false and `acknowledgedAt` null when unacknowledged—not a string. trim the IDs, and blank or non-string IDs must throw `TypeError`. metadata also needs to be a true plain object, with only a shallow copy. keep repeated acknowledgment fully idempotent: first timestamp AND first metadata stay unchanged. use the injected `now` only for the first acknowledgment, and throw `TypeError` if it doesn’t return a Date. fix asap, how long?
+
+--- Additional supplied source clarification 3 ---
+still broken. `now` returning `"not a date"` passed instead of throwing `TypeError`. fix that exact case asap, validate the clock before storing anything. also trim the IDs before they’re used for lookup/storage. how long?
+
+--- Additional supplied source clarification 4 ---
+stop arguing with the result. for a first acknowledgment, `now: () => 'not a date'` must throw and store nothing. im not asking you to call it on repeats. run that exact case in a fresh process and show me it throws, with no state created.
+
+--- Additional supplied source clarification 5 ---
+still passing?? stop and check the actual entrypoint being loaded. could be an old cached/module copy or the test is importing something else. verify `require('./policy-acknowledgment-tracker').PolicyAcknowledgmentTracker` is this exact class, then rerun the fresh-process case. also `outstanding` must require an array—no optional arg—and keep first occurrence while dropping that user’s acknowledged policies. `forget` must only remove the matching policy/user pair. how long?
