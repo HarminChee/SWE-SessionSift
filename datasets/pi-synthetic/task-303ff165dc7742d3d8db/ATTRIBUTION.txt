@@ -1,0 +1,9 @@
+Task and recovered product reference: Specific Labs, Scaffold-Agent.
+Source: https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent
+Revision: ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b
+License: CC-BY-4.0; https://creativecommons.org/licenses/by/4.0/legalcode.en
+The source user is explicitly simulated, not a verified human.
+Curator-authored native tests and integration code use the repository MIT license.
+The test suite is hidden evaluator material, not historical input or a required product file.
+Only its product-import transport is rebound to the isolated submitted workspace.
+Native source IDs, private host paths, transcripts and source mappings are excluded.

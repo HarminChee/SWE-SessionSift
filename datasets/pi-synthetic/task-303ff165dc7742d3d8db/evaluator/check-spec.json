@@ -1,0 +1,12 @@
+{
+  "check_ids": [
+    "school-and-rule-exact-shape",
+    "school-tolerance-actual-limit-positive-difference",
+    "school-exact-unrounded-format",
+    "school-strict-types-versus-ranges"
+  ],
+  "node_version": "v22.23.3",
+  "required_outputs": [
+    "school-zone.js"
+  ]
+}

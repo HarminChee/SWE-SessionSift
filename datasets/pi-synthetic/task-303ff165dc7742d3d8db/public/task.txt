@@ -1,0 +1,10 @@
+need this in school-zone.js asap. CommonJS, must load with `require('./school-zone.js')`, and export `checkSpeed` and `formatSpeedCheck`. `checkSpeed` needs to validate inputs: speed/limits must be numbers, `schoolDay` and `zoneActive` booleans, and optional `toleranceKph` defaults to 0. build that first, how long?
+
+--- Additional supplied source clarification 1 ---
+nope, wrong shape and limits. use exact fields: speedKph, regularLimitKph, schoolZoneLimitKph, schoolDay, zoneActive, plus optional toleranceKph. use schoolZoneLimitKph only when schoolDay AND zoneActive are true, otherwise regularLimitKph. invalid values -> TypeError; non-finite, negative speed/tolerance, or limits <= 0 -> RangeError. no rounding anywhere. fix it now, how long?
+
+--- Additional supplied source clarification 2 ---
+format is still wrong, fix asap. within must be exactly `30.25 km/h is within the 40 km/h limit.` speeding must be exactly `41.5 km/h is over the 40 km/h limit by 1.5 km/h.` use speed, effective limit, and positive difference, no rounding. result must be exactly `{ speedKph, effectiveLimitKph, speeding, overByKph, status }`, status is `within-limit` or `speeding`. keep the speed calculation behavior too. how long?
+
+--- Additional supplied source clarification 3 ---
+one last fix asap: effectiveLimitKph needs to be the actual road limit, not limit + tolerance. tolerance only affects speeding: speed > effectiveLimitKph + toleranceKph. overByKph stays speedKph - effectiveLimitKph when that’s positive, even if tolerance keeps speeding false, otherwise 0. no rounding. retest the tolerance case and finish, how long?

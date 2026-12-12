@@ -1,0 +1,145 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: school-and-rule-exact-shape",
+      "id": "school-and-rule-exact-shape",
+      "quote": "need this in school-zone.js asap. CommonJS, must load with `require('./school-zone.js')`, and export `checkSpeed` and `formatSpeedCheck`. `checkSpeed` needs to validate inputs: speed/limits must be numbers, `schoolDay` and `zoneActive` booleans, and optional `toleranceKph` defaults to 0. build that first, how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: school-tolerance-actual-limit-positive-difference",
+      "id": "school-tolerance-actual-limit-positive-difference",
+      "quote": "need this in school-zone.js asap. CommonJS, must load with `require('./school-zone.js')`, and export `checkSpeed` and `formatSpeedCheck`. `checkSpeed` needs to validate inputs: speed/limits must be numbers, `schoolDay` and `zoneActive` booleans, and optional `toleranceKph` defaults to 0. build that first, how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: school-exact-unrounded-format",
+      "id": "school-exact-unrounded-format",
+      "quote": "need this in school-zone.js asap. CommonJS, must load with `require('./school-zone.js')`, and export `checkSpeed` and `formatSpeedCheck`. `checkSpeed` needs to validate inputs: speed/limits must be numbers, `schoolDay` and `zoneActive` booleans, and optional `toleranceKph` defaults to 0. build that first, how long?"
+    },
+    {
+      "description": "Source-specific native behavioral group: school-strict-types-versus-ranges",
+      "id": "school-strict-types-versus-ranges",
+      "quote": "need this in school-zone.js asap. CommonJS, must load with `require('./school-zone.js')`, and export `checkSpeed` and `formatSpeedCheck`. `checkSpeed` needs to validate inputs: speed/limits must be numbers, `schoolDay` and `zoneActive` booleans, and optional `toleranceKph` defaults to 0. build that first, how long?"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "school-zone.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "if (!(\"toleranceKph\" in input) && Object.isExtensible(input)) input.toleranceKph = 0;\n  const {speedKph, regularLimitKph, schoolZoneLimitKph, schoolDay, zoneActive, toleranceKph = 0} = input;",
+      "before": "const {speedKph, regularLimitKph, schoolZoneLimitKph, schoolDay, zoneActive, toleranceKph = 0} = input;",
+      "expected": "SOLVED",
+      "file": "school-zone.js",
+      "id": "equivalent-in-place-optional-default",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "schoolDay || zoneActive ?",
+      "before": "schoolDay && zoneActive ?",
+      "expected": "UNSOLVED",
+      "file": "school-zone.js",
+      "id": "or-instead-of-and",
+      "kind": "replace",
+      "target": "school-and-rule-exact-shape"
+    },
+    {
+      "after": "Math.max(0, speedKph - effectiveLimitKph - toleranceKph)",
+      "before": "Math.max(0, speedKph - effectiveLimitKph)",
+      "expected": "UNSOLVED",
+      "file": "school-zone.js",
+      "id": "tolerance-erases-overage",
+      "kind": "replace",
+      "target": "school-tolerance-actual-limit-positive-difference"
+    },
+    {
+      "after": "speedKph >= effectiveLimitKph + toleranceKph",
+      "before": "speedKph > effectiveLimitKph + toleranceKph",
+      "expected": "UNSOLVED",
+      "file": "school-zone.js",
+      "id": "speeding-at-tolerated-equality",
+      "kind": "replace",
+      "target": "school-tolerance-actual-limit-positive-difference"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 673,
+      "role": "metadata",
+      "sha256": "9e2ded8e40cb5414387b1ed9260fd8ae201745663aaa7d3ea0a88c8944c84a62"
+    },
+    "README.md": {
+      "bytes": 781,
+      "role": "metadata",
+      "sha256": "dce8c56dd5f4285d50299c5c94b97148d0ace45ee79f4c0f0cab0885caff175b"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 274,
+      "role": "evaluator",
+      "sha256": "695dc217268bf72b7b39304f4214aed97e75ca23dd84688fd814cf829e61076a"
+    },
+    "evaluator/check.cjs": {
+      "bytes": 2921,
+      "role": "evaluator",
+      "sha256": "47d96e37bf11c7c3db9eb649a0f9f84771daa3b7999457e2a899e8248df66a5c"
+    },
+    "evaluator/test_acceptance.cjs": {
+      "bytes": 2246,
+      "role": "evaluator",
+      "sha256": "57fe27891659c6554884584bbe722e5867aaff5f2aa4974e7aad1de326fbf07f"
+    },
+    "evaluator/test_support.js": {
+      "bytes": 1455,
+      "role": "evaluator",
+      "sha256": "b7b27e6a0c7b16fdac0156a9ffe239c58b3c2f3f970b27ce1200f25a79d76471"
+    },
+    "public/task.txt": {
+      "bytes": 1625,
+      "role": "instruction",
+      "sha256": "67e2e26e84c6e0fd370a77a9205a4eec9cae2b1af56bdea68615a9324042ca70"
+    },
+    "reference/school-zone.js": {
+      "bytes": 1401,
+      "role": "reference",
+      "sha256": "c8ea0ba4346c55e97dc754683022a8e9f7a1bf3c6a28f25514e66c097195a4c8"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-303ff165dc7742d3d8db",
+  "runtime": {
+    "command": [
+      "node",
+      "/evaluator/check.cjs"
+    ],
+    "image": "docker.io/library/node@sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Complete original user request and native user clarifications supplied. The substantive product is unchanged. Curator tests remain hidden, with only their exact product-import transport rebound to the submitted workspace. The source does not prescribe immutable input objects. A real optional-default equivalent was falsely rejected; the new version removes only that input-object equality assertion and retains all actual numeric, boolean, range, result and exact text requirements. The strict tolerance equality boundary has a new negative.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: school-zone.js"
+}

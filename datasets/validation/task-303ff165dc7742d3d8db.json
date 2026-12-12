@@ -1,0 +1,377 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "school-and-rule-exact-shape": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-exact-unrounded-format": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-strict-types-versus-ranges": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-tolerance-actual-limit-positive-difference": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "school-and-rule-exact-shape": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-exact-unrounded-format": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-strict-types-versus-ranges": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-tolerance-actual-limit-positive-difference": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "school-and-rule-exact-shape": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-exact-unrounded-format": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-strict-types-versus-ranges": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-tolerance-actual-limit-positive-difference": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-in-place-optional-default",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "school-and-rule-exact-shape": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: school-zone.js"
+        },
+        "school-exact-unrounded-format": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: school-zone.js"
+        },
+        "school-strict-types-versus-ranges": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: school-zone.js"
+        },
+        "school-tolerance-actual-limit-positive-difference": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: school-zone.js"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "school-and-rule-exact-shape": {
+          "decision": "violated",
+          "reason": "TAP version 13\n# Subtest: school-and-rule-exact-shape\nnot ok 1 - school-and-rule-exact-shape\n  ---\n  duration_ms: 6.826607\n  type: 'test'\n  location: '/evaluator/test_acceptance.cjs:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n    +   effectiveLimitKph: 40,\n    +   overByKph: 1.5,\n    -   effectiveLimitKph: 60,\n    -   overByKph: 0,\n        speedKph: 41.5,\n    +   speeding: true,\n    +   status: 'speeding'\n    -   speeding: false,\n    -   status: 'within-limit'\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    speedKph: 41.5\n    effectiveLimitKph: 60\n    speeding: false\n    overByKph: 0\n    status: 'within-limit'\n  actual:\n    speedKph: 41.5\n    effectiveLimitKph: 40\n    speeding: true\n    overByKph: 1.5\n    status: 'speeding'\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (/evaluator/test_acceptance.cjs:8:12)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: school-tolerance-actual-limit-positive-difference\nok 2 - school-tolerance-actual-limit-positive-difference\n  ---\n  duration_ms: 0.6104\n  type: 'test'\n  ...\n# Subtest: school-exact-unrounded-format\nok 3 - school-exact-unrounded-format\n  ---\n  duration_ms: 0.2432\n  type: 'test'\n  ...\n# Subtest: school-strict-types-versus-ranges\nok 4 - school-strict-types-versus-ranges\n  ---\n  duration_ms: 1.690002\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 3\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 109.756819\n\n"
+        },
+        "school-exact-unrounded-format": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-strict-types-versus-ranges": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-tolerance-actual-limit-positive-difference": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "or-instead-of-and",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "school-and-rule-exact-shape": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-exact-unrounded-format": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-strict-types-versus-ranges": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-tolerance-actual-limit-positive-difference": {
+          "decision": "violated",
+          "reason": "TAP version 13\n# Subtest: school-and-rule-exact-shape\nok 1 - school-and-rule-exact-shape\n  ---\n  duration_ms: 1.733802\n  type: 'test'\n  ...\n# Subtest: school-tolerance-actual-limit-positive-difference\nnot ok 2 - school-tolerance-actual-limit-positive-difference\n  ---\n  duration_ms: 1.602302\n  type: 'test'\n  location: '/evaluator/test_acceptance.cjs:11:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n        effectiveLimitKph: 40,\n    +   overByKph: 0,\n    -   overByKph: 1.5,\n        speedKph: 41.5,\n        speeding: false,\n        status: 'within-limit'\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    speedKph: 41.5\n    effectiveLimitKph: 40\n    speeding: false\n    overByKph: 1.5\n    status: 'within-limit'\n  actual:\n    speedKph: 41.5\n    effectiveLimitKph: 40\n    speeding: false\n    overByKph: 0\n    status: 'within-limit'\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (/evaluator/test_acceptance.cjs:12:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: school-exact-unrounded-format\nok 3 - school-exact-unrounded-format\n  ---\n  duration_ms: 0.2579\n  type: 'test'\n  ...\n# Subtest: school-strict-types-versus-ranges\nok 4 - school-strict-types-versus-ranges\n  ---\n  duration_ms: 1.214401\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 3\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 89.185196\n\n"
+        }
+      },
+      "id": "tolerance-erases-overage",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "school-and-rule-exact-shape": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-exact-unrounded-format": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-strict-types-versus-ranges": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "school-tolerance-actual-limit-positive-difference": {
+          "decision": "violated",
+          "reason": "TAP version 13\n# Subtest: school-and-rule-exact-shape\nok 1 - school-and-rule-exact-shape\n  ---\n  duration_ms: 1.886803\n  type: 'test'\n  ...\n# Subtest: school-tolerance-actual-limit-positive-difference\nnot ok 2 - school-tolerance-actual-limit-positive-difference\n  ---\n  duration_ms: 1.171702\n  type: 'test'\n  location: '/evaluator/test_acceptance.cjs:11:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (/evaluator/test_acceptance.cjs:13:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: school-exact-unrounded-format\nok 3 - school-exact-unrounded-format\n  ---\n  duration_ms: 0.3078\n  type: 'test'\n  ...\n# Subtest: school-strict-types-versus-ranges\nok 4 - school-strict-types-versus-ranges\n  ---\n  duration_ms: 1.359603\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 3\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 97.010455\n\n"
+        }
+      },
+      "id": "speeding-at-tolerated-equality",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "be45beeb9c1fd62bc390030ea585308beb926af3eca4d902a63de5bc62400385",
+  "package_id": "task-303ff165dc7742d3d8db",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 18029,
+  "public_file_count": 9,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "The source does not prescribe immutable input objects. The old native suite actually rejected an otherwise equivalent implementation that supplies the optional default in place on an extensible ordinary input. Only that unsupported equality assertion was removed. All exact outputs, numerical/type/range/format checks and original negative controls remain; a new negative verifies that equality at limit plus tolerance is not speeding.",
+    "evaluator_separation": "Curator test_acceptance and test_support are hidden evaluator assets, not claimed historical input or required product outputs. Only the exact product-import transport is rebound to CASE_WORK. Actual Node built-in TAP results must cover every declared check and agree with the native exit. A wrong product plus submitted all-passing fake test files was actually rejected, confirming that submitted tests cannot replace the bound hidden suite.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "A numerical software exercise, not actual traffic enforcement, vehicle measurement or legal advice. Finite checks do not constitute historical R5/R6, initial-only replay, security certification or an independent reviewer approval.",
+    "privacy": "Complete selected task, product, hidden tests/support, native driver, check plan and metadata were read. Speeds and limits are authored numerical examples; native source IDs, personal paths, transcripts and source crosswalks are not included.",
+    "runtime": "Dependency-free CommonJS product and Node's real built-in test runner in the pinned official Node 22.23.3 slim image. All seven reference/equivalent/empty/negative controls passed actual native and installed-wheel cold reproduction with zero author-workspace reads and real non-root write/hidden-host-read denial probes. Four nested-source reader regression tests also passed.",
+    "source_resolution": "The complete initial user request and three actual same-goal corrections define the CommonJS API, exact input/result fields, boolean AND rule for the school limit, strict types versus ranges, optional zero tolerance, actual limit versus tolerance, positive unrounded overage, strict speeding threshold and exact formatted strings. The nested clarification carrier was reverified against original later-user records, complete native event bytes, roles, query identity and chronological order; no assistant answer supplies the rules."
+  }
+}
