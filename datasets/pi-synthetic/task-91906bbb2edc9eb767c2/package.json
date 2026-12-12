@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: flight-api-normalization-and-optional-delay",
+      "id": "flight-api-normalization-and-optional-delay",
+      "quote": "Hi! Thank you so much. Whenever you have a moment, could you please create a small command-line utility named `flight_status.py` in the current folder? I\u2019d like to use it by running `python flight_status.py INPUT.json [--delay-threshold MINUTES]`. It should read a JSON list of flights, skip flights that are running normally, and notify me about flights delayed enough to meet the threshold. It should also always notify me about cancelled flights, using the same predictable format each time. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: flight-alerts-sorting-and-thresholds",
+      "id": "flight-alerts-sorting-and-thresholds",
+      "quote": "Hi! Thank you so much. Whenever you have a moment, could you please create a small command-line utility named `flight_status.py` in the current folder? I\u2019d like to use it by running `python flight_status.py INPUT.json [--delay-threshold MINUTES]`. It should read a JSON list of flights, skip flights that are running normally, and notify me about flights delayed enough to meet the threshold. It should also always notify me about cancelled flights, using the same predictable format each time. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: flight-invalid-api-values",
+      "id": "flight-invalid-api-values",
+      "quote": "Hi! Thank you so much. Whenever you have a moment, could you please create a small command-line utility named `flight_status.py` in the current folder? I\u2019d like to use it by running `python flight_status.py INPUT.json [--delay-threshold MINUTES]`. It should read a JSON list of flights, skip flights that are running normally, and notify me about flights delayed enough to meet the threshold. It should also always notify me about cancelled flights, using the same predictable format each time. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: flight-cli-pretty-and-empty",
+      "id": "flight-cli-pretty-and-empty",
+      "quote": "Hi! Thank you so much. Whenever you have a moment, could you please create a small command-line utility named `flight_status.py` in the current folder? I\u2019d like to use it by running `python flight_status.py INPUT.json [--delay-threshold MINUTES]`. It should read a JSON list of flights, skip flights that are running normally, and notify me about flights delayed enough to meet the threshold. It should also always notify me about cancelled flights, using the same predictable format each time. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: flight-cli-validation-and-errors",
+      "id": "flight-cli-validation-and-errors",
+      "quote": "Hi! Thank you so much. Whenever you have a moment, could you please create a small command-line utility named `flight_status.py` in the current folder? I\u2019d like to use it by running `python flight_status.py INPUT.json [--delay-threshold MINUTES]`. It should read a JSON list of flights, skip flights that are running normally, and notify me about flights delayed enough to meet the threshold. It should also always notify me about cancelled flights, using the same predictable format each time. Thank you very much!"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "flight_status.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "if delay <= delay_threshold:",
+      "before": "if delay < delay_threshold:",
+      "expected": "UNSOLVED",
+      "file": "flight_status.py",
+      "id": "omit-threshold-boundary",
+      "kind": "replace",
+      "target": "flight-alerts-sorting-and-thresholds"
+    },
+    {
+      "after": "alerts.sort(key=lambda item: item[\"flight\"], reverse=True)",
+      "before": "alerts.sort(key=lambda item: item[\"flight\"])",
+      "expected": "UNSOLVED",
+      "file": "flight_status.py",
+      "id": "reverse-alert-order",
+      "kind": "replace",
+      "target": "flight-alerts-sorting-and-thresholds"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 453,
+      "role": "evaluator",
+      "sha256": "a7a567ccca28feee81861295d5423e096102524979ec9f509a228dbda2e55c40"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5793,
+      "role": "evaluator",
+      "sha256": "80e5adf9b290149f26faac8e42e2e854b0d629b1232301f81d6bb461240d832b"
+    },
+    "public/task.txt": {
+      "bytes": 3269,
+      "role": "instruction",
+      "sha256": "8bb76d85bfab19cd5bdd0de53148ca7ecd5797a188eb8e23679d1d96b827dd52"
+    },
+    "reference/flight_status.py": {
+      "bytes": 8308,
+      "role": "reference",
+      "sha256": "b6e8cb9335f1fce5f5d18d018965cf29df58e3d81124dfed3a0de1e17fac9376"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-91906bbb2edc9eb767c2",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: flight_status.py"
+}

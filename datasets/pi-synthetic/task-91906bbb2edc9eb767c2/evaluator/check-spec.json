@@ -1,0 +1,22 @@
+{
+  "check_ids": [
+    "flight-api-normalization-and-optional-delay",
+    "flight-alerts-sorting-and-thresholds",
+    "flight-invalid-api-values",
+    "flight-cli-pretty-and-empty",
+    "flight-cli-validation-and-errors"
+  ],
+  "checker": "flight",
+  "dependencies": [],
+  "main": "flight_status.py",
+  "node_version": null,
+  "python_version": [
+    3,
+    12,
+    10
+  ],
+  "required_outputs": [
+    "flight_status.py"
+  ],
+  "test_class": "flight"
+}
