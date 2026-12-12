@@ -1,0 +1,170 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_health_initial_and_post_order",
+      "id": "test_health_initial_and_post_order",
+      "quote": "Hi! Sorry if this is a silly question, but could you please make a file called `app.py` in the current folder? I need to start it using `PORT=8000 python app.py`, and the port should be read from the `PORT` environment variable. The server should only listen on `127.0.0.1` using that port, and it shouldn\u2019t need any command-line arguments."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_missing_blank_nontext_credentials",
+      "id": "test_missing_blank_nontext_credentials",
+      "quote": "Hi! Sorry if this is a silly question, but could you please make a file called `app.py` in the current folder? I need to start it using `PORT=8000 python app.py`, and the port should be read from the `PORT` environment variable. The server should only listen on `127.0.0.1` using that port, and it shouldn\u2019t need any command-line arguments."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_exact_length_boundaries",
+      "id": "test_exact_length_boundaries",
+      "quote": "Hi! Sorry if this is a silly question, but could you please make a file called `app.py` in the current folder? I need to start it using `PORT=8000 python app.py`, and the port should be read from the `PORT` environment variable. The server should only listen on `127.0.0.1` using that port, and it shouldn\u2019t need any command-line arguments."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_bad_json_and_device_type",
+      "id": "test_bad_json_and_device_type",
+      "quote": "Hi! Sorry if this is a silly question, but could you please make a file called `app.py` in the current folder? I need to start it using `PORT=8000 python app.py`, and the port should be read from the `PORT` environment variable. The server should only listen on `127.0.0.1` using that port, and it shouldn\u2019t need any command-line arguments."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "app.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "return datetime.now(timezone.utc).isoformat(timespec=\"seconds\").replace(\"+00:00\", \"Z\")",
+      "before": "return datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "expected": "SOLVED",
+      "file": "app.py",
+      "id": "equivalent-utc-seconds",
+      "kind": "equivalent"
+    },
+    {
+      "after": "return datetime.now(timezone.utc).isoformat(timespec=\"minutes\").replace(\"+00:00\", \"Z\")",
+      "before": "return datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "expected": "SOLVED",
+      "file": "app.py",
+      "id": "equivalent-utc-minutes",
+      "kind": "equivalent"
+    },
+    {
+      "after": "return datetime.now(timezone.utc).isoformat(timespec=\"hours\").replace(\"+00:00\", \"Z\")",
+      "before": "return datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "expected": "SOLVED",
+      "file": "app.py",
+      "id": "equivalent-utc-hours",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "MAX_PASSWORD = 201",
+      "before": "MAX_PASSWORD = 200",
+      "expected": "UNSOLVED",
+      "file": "app.py",
+      "id": "password-overlimit-accepted",
+      "kind": "replace",
+      "target": "test_exact_length_boundaries"
+    },
+    {
+      "after": "device = \"other\"",
+      "before": "device = \"unknown\"",
+      "expected": "UNSOLVED",
+      "file": "app.py",
+      "id": "wrong-default-device",
+      "kind": "replace",
+      "target": "test_health_initial_and_post_order"
+    },
+    {
+      "after": "return \"2020-01-01T00:00:00Z\"",
+      "before": "return datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "expected": "UNSOLVED",
+      "file": "app.py",
+      "id": "stale-fixed-log-time",
+      "kind": "replace",
+      "target": "test_health_initial_and_post_order"
+    },
+    {
+      "after": "return datetime.now(timezone.utc).isoformat()",
+      "before": "return datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+      "expected": "UNSOLVED",
+      "file": "app.py",
+      "id": "missing-required-utc-z",
+      "kind": "replace",
+      "target": "test_health_initial_and_post_order"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 277,
+      "role": "evaluator",
+      "sha256": "4b8187416c377cf4558d654e4bc40b3268297fbe3261f8c85768f80d943be705"
+    },
+    "evaluator/check.py": {
+      "bytes": 2474,
+      "role": "evaluator",
+      "sha256": "787f5e9771c77d723d1d6dca7975352c79a287719c492667b2e36847a829600c"
+    },
+    "evaluator/logged_at_interval.py": {
+      "bytes": 1157,
+      "role": "evaluator",
+      "sha256": "57559733cf12e07dc1875c8da0e1311ef39131b9d5aee0641347312fe18512b5"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 6145,
+      "role": "evaluator",
+      "sha256": "ecc73a804d229fbafdd2834b373abe350e62df4f1b891e73b01ce859b1c3afcd"
+    },
+    "public/task.txt": {
+      "bytes": 1747,
+      "role": "instruction",
+      "sha256": "ffa6c397d3f128c93142bc716981230ce1826a2440865035cb8880cc4e6c3ed8"
+    },
+    "reference/app.py": {
+      "bytes": 4449,
+      "role": "reference",
+      "sha256": "e4dae0c194543f16628c94ab759bd9ac59e7bde05b6b5668bfce43f92b1c4592"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-2896ee7ff9a82e498b31",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. The user did not prescribe timestamp precision. The new checker observes logging time at the representation's actual hour/minute/second/fractional precision rather than imposing the host's microsecond precision. It retains UTC/Z and fresh-log semantics, all payload/length/error/order checks, and adds stale-time and missing-Z negatives. Old real precision rejections are preserved.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native Python task: app.py"
+}

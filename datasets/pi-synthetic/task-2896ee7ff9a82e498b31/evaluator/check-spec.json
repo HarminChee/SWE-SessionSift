@@ -1,0 +1,13 @@
+{
+  "check_ids": [
+    "test_health_initial_and_post_order",
+    "test_missing_blank_nontext_credentials",
+    "test_exact_length_boundaries",
+    "test_bad_json_and_device_type"
+  ],
+  "dependencies": [],
+  "required_outputs": [
+    "app.py"
+  ],
+  "test_class": "TestLogs"
+}
