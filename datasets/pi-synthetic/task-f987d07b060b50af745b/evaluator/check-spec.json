@@ -1,0 +1,21 @@
+{
+  "check_ids": [
+    "test_real_timestamp_order_across_same_zone_fold",
+    "test_frozen_fields_and_csv_timezone_preservation",
+    "test_summary_iterables_actual_latest_tie_and_rounding",
+    "test_exact_format_sort_decimal_and_final_newlines",
+    "test_rise_threshold_inclusive_unrounded_and_sorted",
+    "test_strict_headers_missing_values_and_physical_row_errors"
+  ],
+  "dependencies": [],
+  "node_version": null,
+  "python_version": [
+    3,
+    12,
+    10
+  ],
+  "required_outputs": [
+    "river_monitor.py"
+  ],
+  "test_class": "TestRiver"
+}

@@ -1,0 +1,28 @@
+can you make a small Python file named river_monitor.py that i can bring in with import river_monitor? it should read the water readings from CSV text and give me a short summary for each place, then show me which stations have gone up. i think it needs StationReading, parse_readings, summarize_readings, find_rising_stations, and format_summary. no command-line stuff or outside packages, please.
+
+--- Additional supplied source clarification 1 ---
+oh no, i meant StationReading to be like StationReading("Birch", 2.5, datetime(...)), just with station_id: str, water_level_m: float, and recorded_at: datetime in that order. i don't think it needs separate place and station bits. can you change it and make sure those values can't be changed later?
+
+--- Additional supplied source clarification 2 ---
+ah okay, i meant `summarize_readings(readings)`, where `readings` is any iterable of `StationReading` things, not station IDs. can the summary use station IDs as the keys and have exactly `count`, `minimum_m`, `maximum_m`, `average_m`, and `latest_m`? for `latest_m`, use the real timestamp, and if two times are the same, keep whichever one came later in the input.
+
+--- Additional supplied source clarification 3 ---
+can you fix format_summary so it only gets the summary dict, not readings or CSV? each line should be exactly `Station: count=N, minimum_m=X, maximum_m=X, average_m=X, latest_m=X`, with stations in alphabetical order, and every line that isn't empty should end with a newline. if the summary is empty, it should return an empty string.
+
+--- Additional supplied source clarification 4 ---
+yeah, can whole numbers still show the decimal bit? like Alder should be `minimum_m=1.0`, `maximum_m=3.0`, `average_m=2.0`, and `latest_m=3.0`, but don't stretch 1.5 out to three places. also, round the summary values to three decimal places before showing them, i think.
+
+--- Additional supplied source clarification 5 ---
+could `find_rising_stations` take the readings and also have `threshold_m=0.1`? i need it to give back the station IDs and how much they went up overall. use the earliest and latest times, and a rise equal to the threshold should still be included. check the actual rise before rounding it, but round what gets returned to three decimals and sort the IDs alphabetically. if a station only has one reading, it shouldn’t show up with the normal 0.1 threshold.
+
+--- Additional supplied source clarification 6 ---
+oh wait, the summary numbers themselves should get rounded to three decimal places, not just when showing them. so Willow's average should come back as 1.078, and 1.0782 is way too much. the min, max, and latest should be rounded the same way.
+
+--- Additional supplied source clarification 7 ---
+can you make sure those bad threshold values all cause `ValueError`? that includes `-0.01`, either infinity, NaN, strings, and None. `0.0` should still be okay. and for bad CSV data, the message needs to say exactly `CSV row 2`, not `line 2`—blank physical rows should still count.
+
+--- Additional supplied source clarification 8 ---
+can you make sure the times keep their timezone? `Z` and offsets like `+00:00` should work, but if there’s no timezone at all, that row should be rejected. and if something like `A,1.0` is missing the time, it should fail too, with the error still saying `CSV row 2`.
+
+--- Additional supplied source clarification 9 ---
+can you make sure every row has all three values? it sounds like the level might still be allowed to be missing. infinity and NaN should be rejected too, and keep the error marker exactly `CSV row N`. also, the headers should be only those three exact names, but they can be in any order.

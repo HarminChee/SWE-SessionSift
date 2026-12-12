@@ -1,0 +1,488 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "test_exact_format_sort_decimal_and_final_newlines": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_frozen_fields_and_csv_timezone_preservation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_timestamp_order_across_same_zone_fold": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_rise_threshold_inclusive_unrounded_and_sorted": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_strict_headers_missing_values_and_physical_row_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_summary_iterables_actual_latest_tie_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_exact_format_sort_decimal_and_final_newlines": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_frozen_fields_and_csv_timezone_preservation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_timestamp_order_across_same_zone_fold": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_rise_threshold_inclusive_unrounded_and_sorted": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_strict_headers_missing_values_and_physical_row_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_summary_iterables_actual_latest_tie_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_exact_format_sort_decimal_and_final_newlines": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_frozen_fields_and_csv_timezone_preservation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_timestamp_order_across_same_zone_fold": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_rise_threshold_inclusive_unrounded_and_sorted": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_strict_headers_missing_values_and_physical_row_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_summary_iterables_actual_latest_tie_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-immutable-named-tuple",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_exact_format_sort_decimal_and_final_newlines": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: river_monitor.py"
+        },
+        "test_frozen_fields_and_csv_timezone_preservation": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: river_monitor.py"
+        },
+        "test_real_timestamp_order_across_same_zone_fold": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: river_monitor.py"
+        },
+        "test_rise_threshold_inclusive_unrounded_and_sorted": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: river_monitor.py"
+        },
+        "test_strict_headers_missing_values_and_physical_row_errors": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: river_monitor.py"
+        },
+        "test_summary_iterables_actual_latest_tie_and_rounding": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: river_monitor.py"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_exact_format_sort_decimal_and_final_newlines": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_frozen_fields_and_csv_timezone_preservation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_timestamp_order_across_same_zone_fold": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_rise_threshold_inclusive_unrounded_and_sorted": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 80, in test_rise_threshold_inclusive_unrounded_and_sorted\n    assert m.find_rising_stations(iter(rows)) == {\"A\": 0.123, \"Z\": 0.1}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_strict_headers_missing_values_and_physical_row_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_summary_iterables_actual_latest_tie_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "rounded-rise-compared",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_exact_format_sort_decimal_and_final_newlines": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_frozen_fields_and_csv_timezone_preservation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_timestamp_order_across_same_zone_fold": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 38, in test_real_timestamp_order_across_same_zone_fold\n    assert m.summarize_readings(iter(rows))[\"Fold\"][\"latest_m\"] == 4\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_rise_threshold_inclusive_unrounded_and_sorted": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_strict_headers_missing_values_and_physical_row_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_summary_iterables_actual_latest_tie_and_rounding": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 63, in test_summary_iterables_actual_latest_tie_and_rounding\n    assert summary[\"Alder\"] == {\"count\": 3, \"minimum_m\": 1, \"maximum_m\": 3, \"average_m\": 2, \"latest_m\": 2}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      },
+      "id": "oldest-used-as-latest",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_exact_format_sort_decimal_and_final_newlines": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_frozen_fields_and_csv_timezone_preservation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_real_timestamp_order_across_same_zone_fold": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 38, in test_real_timestamp_order_across_same_zone_fold\n    assert m.summarize_readings(iter(rows))[\"Fold\"][\"latest_m\"] == 4\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_rise_threshold_inclusive_unrounded_and_sorted": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_strict_headers_missing_values_and_physical_row_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_summary_iterables_actual_latest_tie_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "preserved-v1-reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_exact_format_sort_decimal_and_final_newlines": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_frozen_fields_and_csv_timezone_preservation": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 50, in test_frozen_fields_and_csv_timezone_preservation\n    assert (reading.station_id, reading.water_level_m, reading.recorded_at) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_real_timestamp_order_across_same_zone_fold": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_rise_threshold_inclusive_unrounded_and_sorted": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_strict_headers_missing_values_and_physical_row_errors": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_summary_iterables_actual_latest_tie_and_rounding": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "mutable-reading-fields",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "f62122f65b433ad9ec0a652de202df5f4c37ed3568355c80d6cc1e94a5ec7215",
+  "package_id": "task-f987d07b060b50af745b",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 63632,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "A real immutable NamedTuple equivalent was rejected by dataclass introspection and FrozenInstanceError assumptions that the user never requested. The new checker verifies the public field values and that attempted changes leave them unchanged, without requiring that implementation. Source-specified ValueError and regex assertions are retained using equivalent unittest checks. The old full-file predecessor/fold failure and all original negative controls remain.",
+    "dependency_minimization": "The selected checks require no pytest-specific features after the equivalent standard-library assertion adaptation. Five unnecessary verified wheels totaling 1811366 bytes are omitted only from the fresh package; the old package and dependency records remain preserved. The product source is unchanged and standard-library-only.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite software-behavior checks, not live environmental measurement or flood-safety advice, historical R5/R6 results or an independent reviewer approval.",
+    "privacy": "Complete selected task, reference, native tests, check plan and metadata were read. Tree-like station labels, dates and CSV readings are authored fixtures, not participant identities; private source IDs, host paths and mappings are absent.",
+    "runtime": "Pinned official Python 3.12.10, including the image's timezone data. All eight controls passed native and installed-wheel cold reproduction, including actual DST-fold ordering, raw-threshold/rounding boundaries, immutable-record equivalence and a mutable-record negative. Author-workspace reads were zero and real write/hidden-host-file denial probes passed.",
+    "source_resolution": "The original request and nine actual user clarifications specify the immutable three-field reading record, exact CSV header/value requirements and physical row markers, timezone preservation, iterable summaries, real-time ordering and later-input ties, three-decimal values, exact text formatting, inclusive unrounded rise thresholds and invalid-threshold ValueError behavior. Complete source text and reference bytes were replayed against their original bound artifacts."
+  }
+}
