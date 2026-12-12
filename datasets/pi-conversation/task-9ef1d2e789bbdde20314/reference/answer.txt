@@ -1,0 +1,9 @@
+I would harden /compact around the failure boundary, not just retry the same oversized request.
+
+First verify the current accounting and compaction request construction against the reported incident. Budget the actual request—including system/tool content and an output reserve—against the selected model's capacity. Cached input is not a reason to ignore context capacity.
+
+If the complete history cannot fit, use a bounded recovery path: summarize older material in fitting chunks or stages, retain current goals/recent turns and necessary tool-call/result relationships, and avoid assuming one giant summarization request will work. Keep the full original transcript available outside the active condensed context.
+
+Make replacement transactional: preserve the old usable state, validate a nonempty usable summary, then switch to it. On timeout, cancellation, provider rejection or malformed output, preserve the original state and report the failure honestly. The UI should distinguish progress, failure and unknown usage rather than silently presenting unknown as zero.
+
+Test below/near/over-capacity requests, cached-input accounting, large tool results, incomplete tool pairs and interrupted compaction. These are proposed checks and changes; the earlier diagnosis is reported context to verify, not independent proof that every claimed bug or fix is correct.

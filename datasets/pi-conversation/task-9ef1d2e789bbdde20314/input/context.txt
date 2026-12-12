@@ -1,0 +1,44 @@
+From the log, this is **real context overflow**, and our **context % indicator is definitely wrong (it’s undercounting badly when prompt caching is in play).**
+
+## What happened in this session (from `.research/log-20260210.json`)
+There are two failing calls at the end (lines ~6910 and ~6944):
+
+- `prompt is too long: 203077 tokens > 200000 maximum`
+- `prompt is too long: 203094 tokens > 200000 maximum`
+
+The **last successful assistant turn right before the failure** has:
+
+- **prompt tokens** ≈ `input + cacheRead + cacheWrite` = `3 + 0 + 199,858` = **199,861**
+- **output tokens** = **3,237**
+- **totalTokens** = **203,098**
+
+So we were *barely under* 200k on the last successful call, but then the assistant generated a ~3.2k-token reply. On the *next* user message, that reply becomes part of the prompt, so the next request’s prompt becomes ~203k → **Anthropic correctly rejects it**.
+
+### Important: prompt caching doesn’t change the context limit
+Even if prompt caching is working, **cached tokens still count toward the 200k context window**. Caching only changes cost/latency (cacheRead/cacheWrite pricing), not the maximum allowed prompt size.
+
+## Why the UI “context %” was misleading
+`src/taskpane/status-bar.ts` was computing context usage like this:
+
+- Sum over all assistant messages of `usage.input + usage.output`
+
+That **ignores `cacheRead` and `cacheWrite`**, which (for Anthropic caching) is where *most* of the prompt tokens show up.
+
+In this session:
+- Sum(`input+output`) across assistant msgs ≈ **35,274** tokens (~18% of 200k)
+- Actual prompt that failed: **203,094** tokens (~102% of 200k)
+
+So the status bar could show something like ~18% while you’re actually already at/over the limit.
+
+## Fix I made
+I updated **`src/taskpane/status-bar.ts`** to compute context usage from the **last successful assistant message’s `usage.totalTokens`**, which *includes cached tokens* and tracks “how big the next prompt will be” much more accurately.
+
+Also added an explicit warning state when **pct > 100** (“next message will fail”).
+
+- File changed: `src/taskpane/status-bar.ts`
+- Checks: `npm run typecheck` + `npm run lint` both pass
+
+## Practical implication
+In the exact scenario in the log: once the assistant produced that big “Proposed New Model Design” message, the chat was effectively **non-continuable** on a 200k model without `/compact` or `/new`.
+
+If you want, next I can also harden `/compact` so it *still works* when the chat is huge (right now it can easily exceed context because it includes giant tool outputs verbatim).
