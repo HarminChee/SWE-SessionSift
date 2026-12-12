@@ -1,0 +1,268 @@
+{
+  "schema": "sessionsift.dataset-package/v3",
+  "id": "task-9f6a1f481affdc3c943a",
+  "title": "Clarified CommonJS crop frost warnings",
+  "source": {
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "origin": "upstream_simulated_user_not_human",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "changes": "Complete initial request plus all four original same-goal user corrections supplied up front. New source-grounded reference and acceptance; older first-request-only holds remain unchanged. Actual examples are executed and displayed in checker evidence."
+  },
+  "framework": {
+    "id": "builtin/native-v1",
+    "version": "0.3.0",
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2"
+  },
+  "runtime": {
+    "image": "docker.io/library/node@sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+    "platform": "linux/amd64",
+    "command": [
+      "node",
+      "/evaluator/check.cjs"
+    ],
+    "timeout": 180
+  },
+  "checks": [
+    {
+      "id": "commonjs-export-no-cli-side-effects",
+      "quote": "I want to be able to access it using `require('./crop-frost.js').frostWarnings`.",
+      "description": "The actual CommonJS entry point exposes a synchronous callable; import produces no CLI output."
+    },
+    {
+      "id": "warning-shape-inclusive-threshold-and-margin",
+      "quote": "The result should be an array I can turn into JSON, and every warning should include exactly `{ crop, date, lowC, thresholdC, severity }`.",
+      "description": "JSON warning fields and source input schema; inclusive crop threshold and decision-only marginC, defaulting to zero."
+    },
+    {
+      "id": "multiple-crops-dates-two-severities",
+      "quote": "There should only be two kinds of warning: use `hard-frost` when the low temperature is 0°C or lower, and use `frost` for all other warnings, even when the extra margin helped cause the warning.",
+      "description": "Several crops and dates, with the low-temperature severity boundary independent of crop threshold and margin."
+    },
+    {
+      "id": "preserve-exact-source-values",
+      "quote": "Please don’t remove spaces from names, round temperatures, or use the margin in the displayed threshold—the margin should only be used when deciding whether there is a warning.",
+      "description": "Keep original names, lowC and frostThresholdC values in each emitted warning."
+    },
+    {
+      "id": "real-iso-dates",
+      "quote": "Could you also check that each date is a real date and uses exactly the `YYYY-MM-DD` format?",
+      "description": "Validate Gregorian calendar dates, fixed-width spelling, leap years, and source-specified TypeError failures."
+    },
+    {
+      "id": "invalid-crops-margin-and-sparse-inputs",
+      "quote": "If the crop information is invalid, or `marginC` is negative or isn’t a number, could the code throw a `TypeError` instead of skipping it or changing it automatically?",
+      "description": "Invalid crop schema, invalid margin, and missing array entries throw TypeError, without coercion or silent skipping."
+    },
+    {
+      "id": "only-margin-option",
+      "quote": "The only optional setting should be `marginC`, and its default should be 0.",
+      "description": "Removed minSeverity/offsetC settings do not filter or shift warnings. Unknown keys may be ignored or rejected as TypeError."
+    },
+    {
+      "id": "empty-inputs-and-source-demonstrations",
+      "quote": "If either the forecast array or the crops array is `[]`, the function should return `[]` without causing an error, and an empty array itself should still be allowed.",
+      "description": "Run the requested 0°C/1°C examples and empty-forecast, empty-crops and both-empty cases; show actual returned values in the receipt."
+    }
+  ],
+  "files": {
+    "public/task.txt": {
+      "role": "instruction",
+      "bytes": 2934,
+      "sha256": "24508928b93c9678fc5c438cb7097aa3e91029b5d4783d090ef498547ffdb36f"
+    },
+    "reference/crop-frost.js": {
+      "role": "reference",
+      "bytes": 2318,
+      "sha256": "a7697929de2d46dd1e69d23caeb5b4b89c561dad348a658ff9d7816f2ea3c65a"
+    },
+    "evaluator/check.cjs": {
+      "role": "evaluator",
+      "bytes": 8628,
+      "sha256": "c63e82fc0220f8dace24541d2edec92357b4b10313a60c506c61c31e7e265c85"
+    },
+    "evaluator/check-spec.json": {
+      "role": "evaluator",
+      "bytes": 368,
+      "sha256": "f841941b3d6d2c052e7c4be9a9fb4cec69aa5f35389e927894cd0e7c374943b2"
+    },
+    "ATTRIBUTION.txt": {
+      "role": "metadata",
+      "bytes": 2242,
+      "sha256": "ffd841aa29a7db58b45fad1d80ef037700a386d84e8d722e696d9cf992a5a906"
+    },
+    "README.md": {
+      "role": "metadata",
+      "bytes": 2609,
+      "sha256": "c2cbe3d03db5e72982573704f7615de3bd9d7a49d6fa219ecbbabc873dec0862"
+    }
+  },
+  "controls": [
+    {
+      "id": "reference",
+      "kind": "reference",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace",
+      "file": "crop-frost.js",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-warning-key-order",
+      "kind": "equivalent",
+      "file": "crop-frost.js",
+      "before": "warnings.push({crop: name, date, lowC, thresholdC: frostThresholdC, severity});",
+      "after": "warnings.push({severity, thresholdC: frostThresholdC, lowC, date, crop: name});",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-warning-array-order",
+      "kind": "equivalent",
+      "file": "crop-frost.js",
+      "before": "return warnings;",
+      "after": "return warnings.reverse();",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-nonenumerable-export",
+      "kind": "equivalent",
+      "file": "crop-frost.js",
+      "before": "module.exports = {frostWarnings};",
+      "after": "Object.defineProperty(module.exports, \"frostWarnings\", {value: frostWarnings});",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-input-array-reordering",
+      "kind": "equivalent",
+      "file": "crop-frost.js",
+      "before": "const warnings = [];",
+      "after": "forecast.sort((a, b) => a.date.localeCompare(b.date));\n  crops.sort((a, b) => a.name.localeCompare(b.name));\n  const warnings = [];",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-reject-unknown-options",
+      "kind": "equivalent",
+      "file": "crop-frost.js",
+      "before": "const marginC = options.marginC === undefined ? 0 : options.marginC;",
+      "after": "if (Object.keys(options).some(key => key !== \"marginC\")) throw new TypeError(\"Unknown option\");\n  const marginC = options.marginC === undefined ? 0 : options.marginC;",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "unchanged-empty-starter",
+      "kind": "empty",
+      "expected": "UNSOLVED"
+    },
+    {
+      "id": "negative-exclusive-threshold",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "if (lowC <= frostThresholdC + marginC)",
+      "after": "if (lowC < frostThresholdC + marginC)",
+      "expected": "UNSOLVED",
+      "target": "warning-shape-inclusive-threshold-and-margin"
+    },
+    {
+      "id": "negative-extra-warning-field",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "warnings.push({crop: name, date, lowC, thresholdC: frostThresholdC, severity});",
+      "after": "warnings.push({crop: name, date, lowC, thresholdC: frostThresholdC, severity, extra: true});",
+      "expected": "UNSOLVED",
+      "target": "warning-shape-inclusive-threshold-and-margin"
+    },
+    {
+      "id": "negative-zero-is-not-hard-frost",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "const severity = lowC <= 0 ? \"hard-frost\" : \"frost\";",
+      "after": "const severity = lowC < 0 ? \"hard-frost\" : \"frost\";",
+      "expected": "UNSOLVED",
+      "target": "multiple-crops-dates-two-severities"
+    },
+    {
+      "id": "negative-displayed-margin",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "warnings.push({crop: name, date, lowC, thresholdC: frostThresholdC, severity});",
+      "after": "warnings.push({crop: name, date, lowC, thresholdC: frostThresholdC + marginC, severity});",
+      "expected": "UNSOLVED",
+      "target": "preserve-exact-source-values"
+    },
+    {
+      "id": "negative-trimmed-name",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "warnings.push({crop: name, date, lowC, thresholdC: frostThresholdC, severity});",
+      "after": "warnings.push({crop: name.trim(), date, lowC, thresholdC: frostThresholdC, severity});",
+      "expected": "UNSOLVED",
+      "target": "preserve-exact-source-values"
+    },
+    {
+      "id": "negative-rounded-temperature",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "warnings.push({crop: name, date, lowC, thresholdC: frostThresholdC, severity});",
+      "after": "warnings.push({crop: name, date, lowC: Math.round(lowC * 10) / 10, thresholdC: frostThresholdC, severity});",
+      "expected": "UNSOLVED",
+      "target": "preserve-exact-source-values"
+    },
+    {
+      "id": "negative-february-overflow",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "return day <= maximum;",
+      "after": "return day <= 31;",
+      "expected": "UNSOLVED",
+      "target": "real-iso-dates"
+    },
+    {
+      "id": "negative-retained-severity-filter",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "return warnings;",
+      "after": "return options.minSeverity ? warnings.filter(row => row.severity === options.minSeverity) : warnings;",
+      "expected": "UNSOLVED",
+      "target": "only-margin-option"
+    },
+    {
+      "id": "negative-retained-offset",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "if (lowC <= frostThresholdC + marginC)",
+      "after": "if (lowC <= frostThresholdC + marginC + (options.offsetC || 0))",
+      "expected": "UNSOLVED",
+      "target": "only-margin-option"
+    },
+    {
+      "id": "negative-skipped-sparse-entries",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "if (forecast.length === 0 || crops.length === 0) return [];",
+      "after": "forecast = forecast.filter(() => true);\n  crops = crops.filter(() => true);\n  if (forecast.length === 0 || crops.length === 0) return [];",
+      "expected": "UNSOLVED",
+      "target": "invalid-crops-margin-and-sparse-inputs"
+    },
+    {
+      "id": "negative-clamped-margin",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "const marginC = options.marginC === undefined ? 0 : options.marginC;",
+      "after": "const marginC = Math.max(0, options.marginC === undefined ? 0 : options.marginC);",
+      "expected": "UNSOLVED",
+      "target": "invalid-crops-margin-and-sparse-inputs"
+    },
+    {
+      "id": "negative-rejected-empty-arrays",
+      "kind": "replace",
+      "file": "crop-frost.js",
+      "before": "if (forecast.length === 0 || crops.length === 0) return [];",
+      "after": "if (forecast.length === 0 || crops.length === 0) throw new TypeError(\"Empty arrays\");",
+      "expected": "UNSOLVED",
+      "target": "empty-inputs-and-source-demonstrations"
+    }
+  ]
+}

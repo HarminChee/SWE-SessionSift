@@ -1,0 +1,13 @@
+{
+  "node_version": "v22.23.3",
+  "check_ids": [
+    "commonjs-export-no-cli-side-effects",
+    "warning-shape-inclusive-threshold-and-margin",
+    "multiple-crops-dates-two-severities",
+    "preserve-exact-source-values",
+    "real-iso-dates",
+    "invalid-crops-margin-and-sparse-inputs",
+    "only-margin-option",
+    "empty-inputs-and-source-demonstrations"
+  ]
+}

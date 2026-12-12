@@ -1,0 +1,1309 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"severity\":\"hard-frost\",\"thresholdC\":2,\"lowC\":0,\"date\":\"2025-10-01\",\"crop\":\"Kale\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"severity\":\"frost\",\"thresholdC\":2,\"lowC\":1,\"date\":\"2025-10-01\",\"crop\":\"Kale\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "equivalent-warning-key-order",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "equivalent-warning-array-order",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "equivalent-nonenumerable-export",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "equivalent-input-array-reordering",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "equivalent-reject-unknown-options",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "violated",
+          "reason": "The requested crop-frost.js output is absent."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "violated",
+          "reason": "The requested crop-frost.js output is absent."
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "violated",
+          "reason": "The requested crop-frost.js output is absent."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "violated",
+          "reason": "The requested crop-frost.js output is absent."
+        },
+        "only-margin-option": {
+          "decision": "violated",
+          "reason": "The requested crop-frost.js output is absent."
+        },
+        "preserve-exact-source-values": {
+          "decision": "violated",
+          "reason": "The requested crop-frost.js output is absent."
+        },
+        "real-iso-dates": {
+          "decision": "violated",
+          "reason": "The requested crop-frost.js output is absent."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "violated",
+          "reason": "The requested crop-frost.js output is absent."
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'Spinach',\n-     '2025-10-01',\n-     0.5,\n-     -1,\n-     'frost'\n-   ]\n- ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:32:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [ [ 'Spinach', '2025-10-01', 0.5, -1, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    [\n      'Kale',\n      '2025-10-01',\n      0,\n...\n    ],\n-   [\n-     'Kale',\n-     '2025-10-01',\n-     2,\n-     2,\n-     'frost'\n-   ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:25:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ 'Kale', '2025-10-01', 0, 2, 'hard-frost' ] ],\n  expected: [\n    [ 'Kale', '2025-10-01', 0, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-01', 2, 2, 'frost' ]\n  ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        }
+      },
+      "id": "negative-exclusive-threshold",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'crop',\n    'date',\n+   'extra',\n    'lowC',\n    'severity',\n    'thresholdC'\n  ]\n\n    at [eval]:11:12\n    at Array.map (<anonymous>)\n    at normalized ([eval]:9:18)\n    at equalWarnings ([eval]:16:20)\n    at [eval]:35:3\n    at Array.map (<anonymous>)\n    at [eval]:33:23\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'crop', 'date', 'extra', 'lowC', 'severity', 'thresholdC' ],\n  expected: [ 'crop', 'date', 'lowC', 'severity', 'thresholdC' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'crop',\n    'date',\n+   'extra',\n    'lowC',\n    'severity',\n    'thresholdC'\n  ]\n\n    at [eval]:11:12\n    at Array.map (<anonymous>)\n    at normalized ([eval]:9:18)\n    at equalWarnings ([eval]:16:20)\n    at [eval]:31:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'crop', 'date', 'extra', 'lowC', 'severity', 'thresholdC' ],\n  expected: [ 'crop', 'date', 'lowC', 'severity', 'thresholdC' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "only-margin-option": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'crop',\n    'date',\n+   'extra',\n    'lowC',\n    'severity',\n    'thresholdC'\n  ]\n\n    at [eval]:11:12\n    at Array.map (<anonymous>)\n    at normalized ([eval]:9:18)\n    at equalWarnings ([eval]:16:20)\n    at [eval]:34:3\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'crop', 'date', 'extra', 'lowC', 'severity', 'thresholdC' ],\n  expected: [ 'crop', 'date', 'lowC', 'severity', 'thresholdC' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "preserve-exact-source-values": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'crop',\n    'date',\n+   'extra',\n    'lowC',\n    'severity',\n    'thresholdC'\n  ]\n\n    at [eval]:11:12\n    at Array.map (<anonymous>)\n    at normalized ([eval]:9:18)\n    at equalWarnings ([eval]:16:20)\n    at [eval]:26:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'crop', 'date', 'extra', 'lowC', 'severity', 'thresholdC' ],\n  expected: [ 'crop', 'date', 'lowC', 'severity', 'thresholdC' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "real-iso-dates": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'crop',\n    'date',\n+   'extra',\n    'lowC',\n    'severity',\n    'thresholdC'\n  ]\n\n    at [eval]:11:12\n    at Array.map (<anonymous>)\n    at normalized ([eval]:9:18)\n    at equalWarnings ([eval]:16:20)\n    at [eval]:32:3\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'crop', 'date', 'extra', 'lowC', 'severity', 'thresholdC' ],\n  expected: [ 'crop', 'date', 'lowC', 'severity', 'thresholdC' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'crop',\n    'date',\n+   'extra',\n    'lowC',\n    'severity',\n    'thresholdC'\n  ]\n\n    at [eval]:11:12\n    at Array.map (<anonymous>)\n    at normalized ([eval]:9:18)\n    at equalWarnings ([eval]:16:20)\n    at [eval]:25:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'crop', 'date', 'extra', 'lowC', 'severity', 'thresholdC' ],\n  expected: [ 'crop', 'date', 'lowC', 'severity', 'thresholdC' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        }
+      },
+      "id": "negative-extra-warning-field",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'Kale',\n      '2025-10-01',\n      0,\n      2,\n+     'frost'\n-     'hard-frost'\n    ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:35:3\n    at Array.map (<anonymous>)\n    at [eval]:33:23\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ 'Kale', '2025-10-01', 0, 2, 'frost' ] ],\n  expected: [ [ 'Kale', '2025-10-01', 0, 2, 'hard-frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    [\n      'Kale',\n      '2025-10-01',\n      -2,\n...\n      2,\n+     'frost'\n-     'hard-frost'\n    ],\n    [\n      'Kale',\n      '2025-10-03',\n      0.125,\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:31:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [\n    [ 'Kale', '2025-10-01', -2, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-02', 0, 2, 'frost' ],\n    [ 'Kale', '2025-10-03', 0.125, 2, 'frost' ],\n    [ 'Spinach', '2025-10-01', -2, -1, 'hard-frost' ]\n  ],\n  expected: [\n    [ 'Kale', '2025-10-01', -2, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-02', 0, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-03', 0.125, 2, 'frost' ],\n    [ 'Spinach', '2025-10-01', -2, -1, 'hard-frost' ]\n  ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'Kale',\n      '2024-02-29',\n      0,\n      2,\n+     'frost'\n-     'hard-frost'\n    ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:32:3\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ 'Kale', '2024-02-29', 0, 2, 'frost' ] ],\n  expected: [ [ 'Kale', '2024-02-29', 0, 2, 'hard-frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'Kale',\n      '2025-10-01',\n      0,\n      2,\n+     'frost'\n-     'hard-frost'\n    ],\n    [\n      'Kale',\n      '2025-10-01',\n      2,\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:25:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [\n    [ 'Kale', '2025-10-01', 0, 2, 'frost' ],\n    [ 'Kale', '2025-10-01', 2, 2, 'frost' ]\n  ],\n  expected: [\n    [ 'Kale', '2025-10-01', 0, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-01', 2, 2, 'frost' ]\n  ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        }
+      },
+      "id": "negative-zero-is-not-hard-frost",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'Spinach',\n      '2025-10-01',\n      0.5,\n+     0.5,\n-     -1,\n      'frost'\n    ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:32:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ 'Spinach', '2025-10-01', 0.5, 0.5, 'frost' ] ],\n  expected: [ [ 'Spinach', '2025-10-01', 0.5, -1, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      '  Kale  ',\n      '2025-10-01',\n      1.23456789,\n+     4.112654321,\n-     1.987654321,\n      'frost'\n    ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:26:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ '  Kale  ', '2025-10-01', 1.23456789, 4.112654321, 'frost' ] ],\n  expected: [ [ '  Kale  ', '2025-10-01', 1.23456789, 1.987654321, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'Kale',\n      '2025-10-01',\n      2.25,\n+     2.25,\n-     2,\n      'frost'\n    ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:27:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ 'Kale', '2025-10-01', 2.25, 2.25, 'frost' ] ],\n  expected: [ [ 'Kale', '2025-10-01', 2.25, 2, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        }
+      },
+      "id": "negative-displayed-margin",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'Kale',\n-     '  Kale  ',\n      '2025-10-01',\n      1.23456789,\n      1.987654321,\n      'frost'\n    ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:26:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ 'Kale', '2025-10-01', 1.23456789, 1.987654321, 'frost' ] ],\n  expected: [ [ '  Kale  ', '2025-10-01', 1.23456789, 1.987654321, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "negative-trimmed-name",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    [\n      'Kale',\n      '2025-10-01',\n      -2,\n...\n      '2025-10-03',\n+     0.1,\n-     0.125,\n      2,\n      'frost'\n    ],\n    [\n      'Spinach',\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:31:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [\n    [ 'Kale', '2025-10-01', -2, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-02', 0, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-03', 0.1, 2, 'frost' ],\n    [ 'Spinach', '2025-10-01', -2, -1, 'hard-frost' ]\n  ],\n  expected: [\n    [ 'Kale', '2025-10-01', -2, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-02', 0, 2, 'hard-frost' ],\n    [ 'Kale', '2025-10-03', 0.125, 2, 'frost' ],\n    [ 'Spinach', '2025-10-01', -2, -1, 'hard-frost' ]\n  ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      '  Kale  ',\n      '2025-10-01',\n+     1.2,\n-     1.23456789,\n      1.987654321,\n      'frost'\n    ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:26:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ '  Kale  ', '2025-10-01', 1.2, 1.987654321, 'frost' ] ],\n  expected: [ [ '  Kale  ', '2025-10-01', 1.23456789, 1.987654321, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'Kale',\n      '2025-10-01',\n+     2.3,\n-     2.25,\n      2,\n      'frost'\n    ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:27:1\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ [ 'Kale', '2025-10-01', 2.3, 2, 'frost' ] ],\n  expected: [ [ 'Kale', '2025-10-01', 2.25, 2, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        }
+      },
+      "id": "negative-rounded-temperature",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Missing expected exception (TypeError): 2025-02-30\n    at [eval]:28:10\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: [Function: TypeError],\n  operator: 'throws',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "negative-february-overflow",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'Kale',\n-     '2025-10-01',\n-     1,\n-     2,\n-     'frost'\n-   ]\n- ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:34:3\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [ [ 'Kale', '2025-10-01', 1, 2, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "negative-retained-severity-filter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    [\n      'Kale',\n      '2025-10-01',\n      1,\n...\n    ],\n+   [\n+     'Kale',\n+     '2025-10-01',\n+     5,\n+     2,\n+     'frost'\n+   ]\n  ]\n\n    at equalWarnings ([eval]:16:10)\n    at [eval]:34:3\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [\n    [ 'Kale', '2025-10-01', 1, 2, 'frost' ],\n    [ 'Kale', '2025-10-01', 5, 2, 'frost' ]\n  ],\n  expected: [ [ 'Kale', '2025-10-01', 1, 2, 'frost' ] ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "negative-retained-offset",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Missing expected exception (TypeError).\n    at [eval]:35:8\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: [Function: TypeError],\n  operator: 'throws',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "negative-skipped-sparse-entries",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "satisfied",
+          "reason": "Executed the supplied examples and every empty-input combination. Actual results: [{\"example\":\"supplied-0C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":0,\"thresholdC\":2,\"severity\":\"hard-frost\"}]},{\"example\":\"supplied-1C-example\",\"actual\":[{\"crop\":\"Kale\",\"date\":\"2025-10-01\",\"lowC\":1,\"thresholdC\":2,\"severity\":\"frost\"}]},{\"example\":\"empty-forecast\",\"actual\":[]},{\"example\":\"empty-crops\",\"actual\":[]},{\"example\":\"both-empty\",\"actual\":[]}]"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \nnode:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Missing expected exception (TypeError).\n    at [eval]:31:10\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: [Function: TypeError],\n  operator: 'throws',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n"
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "negative-clamped-margin",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "commonjs-export-no-cli-side-effects": {
+          "decision": "satisfied",
+          "reason": "CommonJS exposes the callable function without import-time CLI output."
+        },
+        "empty-inputs-and-source-demonstrations": {
+          "decision": "violated",
+          "reason": "The actual submitted module failed source-bound assertions: \n/submission/crop-frost.js:22\n  if (forecast.length === 0 || crops.length === 0) throw new TypeError(\"Empty arrays\");\n                                                   ^\n\nTypeError: Empty arrays\n    at frostWarnings (/submission/crop-frost.js:22:58)\n    at [eval]:34:18\n    at Array.map (<anonymous>)\n    at [eval]:33:23\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n\nNode.js v22.23.3\n"
+        },
+        "invalid-crops-margin-and-sparse-inputs": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "multiple-crops-dates-two-severities": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "only-margin-option": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "preserve-exact-source-values": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "real-iso-dates": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        },
+        "warning-shape-inclusive-threshold-and-margin": {
+          "decision": "satisfied",
+          "reason": "All source-bound native assertions passed."
+        }
+      },
+      "id": "negative-rejected-empty-arrays",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "598134aaa8c782dfc83248e3348b622b29193f025fd7fce89f32c3a077089535",
+  "package_id": "task-9f6a1f481affdc3c943a",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 30521,
+  "public_file_count": 7,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "A finite supplied-threshold software exercise, not real weather prediction or gardening-safety certification, historical R5/R6 results or independent reviewer qualification.",
+    "privacy": "No original source IDs, raw sessions, personal paths, credentials, private crosswalks or historical assistant outputs enter the public-shaped package. Dates and crop names are functional supplied/synthetic examples.",
+    "reference_and_evaluator": "The new exact-task product/checker were authored from those actual source obligations, not from a historical assistant answer as oracle. Output/key ordering, input-array immutability, export enumerability/exclusivity, unknown-option handling and unspecified empty/invalid precedence were not invented as requirements. Source-requested demonstrations are actually executed against the submitted module and included in the check receipt, not accepted as Candidate claims.",
+    "review_basis": "The delegated implementation reviewed the complete selected source and final payloads. Parent verified every returned artifact hash, read the complete public request and product, and independently reran the full cold control matrix with the entire author workspace denied. No independent human or formal source-role approval is claimed.",
+    "rights": "CC-BY-4.0 for the exact Scaffold-Agent source at ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b; existing frozen card hash and attribution reverified. Newly authored reference/evaluator are curator-authored MIT code. Old source/design holds and all prior artifacts remain preserved.",
+    "runtime": "Pinned official Node 22.23.3 slim, built-ins only. Twenty reference/equivalent/empty/substantive negative controls passed native and two independently scoped cold executions. Parent cold replay copied the package outside the whole author workspace and observed zero author-workspace reads, real non-root writes and hidden-host-file denial. Forged submitted tests were separately rejected in both original native/cold runs.",
+    "source_resolution": "The fixed member's complete original request and four real same-goal corrections were independently recovered from the exact native source and supplied in order. They resolve the old reference-only schema/severity/options choices: date/lowC and name/frostThresholdC input, inclusive margin comparison, hard-frost at zero or lower, exact unrounded result values, real calendar dates, no obsolete severity filtering, missing-entry rejection and valid empty arrays."
+  }
+}
