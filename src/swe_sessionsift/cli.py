@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import __version__, demo, plugins
 from .contracts import ContractError, InfrastructureError, Record, loads, obj, require
-from .execution import collect, score
+from .execution import collect, preflight_evaluation, score
 from .privacy import scan
 from .qualification import calibrate, project, qualify, review_packet
 from .recovery import prepare
@@ -113,6 +113,12 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument("--study", required=True, type=Path)
         if name != "status":
             command.add_argument("--run-id", required=True)
+        if name == "audit":
+            command.add_argument(
+                "--capture-only",
+                action="store_true",
+                help="Verify capture only, without certifying a score",
+            )
         if name == "score":
             command.add_argument("--evaluator", required=True)
             command.add_argument("--wsl-distro")
@@ -147,6 +153,10 @@ def parser() -> argparse.ArgumentParser:
 
 def _collect(args) -> Record:
     case = read_json(args.case)
+    evaluator = None
+    if args.command == "run":
+        evaluator = plugins.evaluator(args.evaluator, wsl_distro=args.wsl_distro)
+        preflight_evaluation(case, evaluator)
     store = Store(args.study)
     if args.replay:
         records = obj(read_json(args.replay), ("responses",))["responses"]
@@ -166,9 +176,8 @@ def _collect(args) -> Record:
     captured = collect(case, store, harness.respond, harness=harness.identity())
     if args.command == "collect":
         return captured
-    return score(
-        store, captured["run_id"], plugins.evaluator(args.evaluator, wsl_distro=args.wsl_distro)
-    )
+    require(evaluator is not None, "run requires its preflighted evaluator")
+    return score(store, captured["run_id"], evaluator)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -212,12 +221,15 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command in {"collect", "run"}:
             result = _collect(args)
         elif args.command == "status":
-            result = Store(args.study).status()
+            result = Store(args.study, create=False).status()
         elif args.command == "audit":
-            result = Store(args.study).audit(args.run_id)
+            study = Store(args.study, create=False)
+            result = (
+                study.audit_capture(args.run_id) if args.capture_only else study.audit(args.run_id)
+            )
         elif args.command == "score":
             result = score(
-                Store(args.study),
+                Store(args.study, create=False),
                 args.run_id,
                 plugins.evaluator(args.evaluator, wsl_distro=args.wsl_distro),
             )

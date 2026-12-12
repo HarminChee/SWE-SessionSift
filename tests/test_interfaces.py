@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from swe_sessionsift import demo
+from swe_sessionsift import __version__, demo
 from swe_sessionsift.assets import blob
 from swe_sessionsift.cli import install_skill
 from swe_sessionsift.contracts import ContractError, canonical
@@ -37,7 +37,7 @@ def command(*arguments, data=None):
 
 class CLITests(unittest.TestCase):
     def test_version_and_doctor(self):
-        self.assertEqual(command("--version").stdout.strip(), b"0.3.0")
+        self.assertEqual(command("--version").stdout.strip(), __version__.encode("ascii"))
         result = command("doctor")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(json.loads(result.stdout)["models_configured_by_core"])
@@ -186,7 +186,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     repeated = await session.call_tool("submit", {"answer": "again"})
                     self.assertTrue(repeated.is_error)
             store = Store(study)
-            self.assertEqual(store.audit(result["run_id"])["status"], "capture_verified")
+            self.assertEqual(store.audit_capture(result["run_id"])["status"], "capture_verified")
             self.assertEqual(score(store, result["run_id"], FileAssertions())["outcome"], "SOLVED")
 
     async def test_native_command_goes_through_the_actual_mcp_tool(self):

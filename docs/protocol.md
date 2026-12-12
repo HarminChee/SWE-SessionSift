@@ -1,6 +1,6 @@
 # Public protocol v1
 
-This is the protocol implemented by release 0.3.0, not a retrospective change
+This describes release 0.3.1, not a retrospective change
 to any research study. All inputs are UTF-8 JSON. Duplicate keys, non-finite
 numbers, unknown required enums and inconsistent bindings fail explicitly.
 
@@ -125,6 +125,11 @@ failure has status `blocked_infrastructure`, not an incorrect reference answer.
 Later controls retain their supplied fixture with `grade: null`; no later
 Judge roles are dispatched. A stopped certificate cannot qualify.
 
+The `builtin/python-behavior-v1` profile additionally requires `early_exit`,
+`hard_exit` and `spoofed_result` controls, each targeting a real criterion and
+expecting UNSOLVED. This is a prospective profile, not an upgrade of historical
+six-control admissions.
+
 ## 4. Review and qualify
 
 `review-packet` binds the complete draft, control submissions, judgments and
@@ -158,18 +163,26 @@ inventory. They do not receive source-native identities, hidden criteria,
 reference answers, reviews or evaluator files. Host plugins are trusted code;
 MCP candidate tools and Docker mounts enforce the candidate-facing boundary.
 
-The study claims a case before exposure and preserves its once-only allowance
-after failure. Per-turn input/reply records, tool observations, final submission
+Construction of a run object and MCP discovery do not claim a Case. Activation
+claims it immediately before first public task access and starts the time budget.
+After activation, failure/disconnection preserves the consumed allowance.
+Per-turn input/reply records, tool observations, final submission
 and capture manifest are immutable. The committed SQLite capture ID binds the
-manifest. Audit checks the exact turn chain and file-release timeline.
+manifest. Capture-only audit checks the exact turn chain and file-release timeline.
 
 Each Docker command starts a fresh, offline container. Files persist via the
 captured snapshot; background processes and temporary container state do not.
 Install dependencies in the pinned image. Do not assume package installation,
 deployment or arbitrary live side effects are available.
-Candidate-writable POSIX modes apply only to a newly materialized public copy
-inside a private temporary parent. Original repositories and hidden evaluator
-inputs are never chmod-ed to make an unprivileged candidate work.
+When a host-side synthetic fixture needs writable POSIX modes, they apply only
+to its newly materialized public copy inside a private temporary parent.
+Original repositories and hidden evaluator inputs are never chmod-ed to make
+an unprivileged candidate work.
+Native Candidate execution now stages an owned `/workspace/source` directory on
+a disposable Docker volume. A checked input archive preserves primary bytes and
+executable modes; the output archive is decoded without extracting arbitrary
+members onto the host. Symlinks/hardlinks/sparse/special entries are rejected.
+Direct Windows filesystem capture cannot attest POSIX modes and fails explicitly.
 
 ## 6. Evaluate
 
@@ -185,6 +198,12 @@ Built-in evaluators:
 - `builtin/native-v1`: separate hidden evaluator files and actual pinned-image
   commands with disjoint, declared pass/fail exit codes. Unexpected exit codes,
   unavailable runtimes, OOM and timeouts are infrastructure failures.
+- `builtin/python-behavior-v1`: the host freezes call inputs/expected values and
+  compares captured native return data outside the submitted-code process.
+  Expected values and host predicates are not mounted into that process.
+  Early exit, absent/malformed return data and wrong values are task failures;
+  runtime failures remain distinct. This observed-call profile is not a proof
+  of arbitrary Python program correctness or of every possible adversarial behavior.
 - `builtin/two-judges-v1`: provided through a configured Python evaluator
   factory. Two pinned roles cite independent source and actual submission lines.
   Positive content claims cannot borrow their citations from GT.
@@ -199,6 +218,14 @@ Agreement produces a criterion decision. Disagreement is `not_decidable`, not
 an individual Judge claiming that source evidence is missing. A jointly
 violated criterion means UNSOLVED; otherwise undecided means NOT_EVALUABLE;
 all satisfied means SOLVED. Public edit-scope violations also mean UNSOLVED.
+
+The final score is committed with a digest in a separate `score_bindings` table.
+Default `audit` checks that anchor plus case/run/capture/assurance, grade input,
+observations and aggregate outcome. Model-mode grades are also checked against
+the retained original role requests/responses. No Judge or task code is rerun.
+Use `audit --capture-only` for a trajectory without score certification.
+Legacy completed scores without an original anchor remain uncertified; creating
+the new sidecar table never backfills an approval or refunds an allowance.
 
 ## Exit codes and reporting
 

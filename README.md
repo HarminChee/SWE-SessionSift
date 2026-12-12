@@ -15,7 +15,8 @@ session + explicit provenance
   -> separately claimed evaluation -> outcome + auditable receipts
 ```
 
-This is the canonical public **0.3.0** framework. It is not the old 0.1 SDK or
+**0.3.1** is a maintenance release with the reviewed correctness fixes.
+The published `v0.3.0` tag and archives remain unchanged. This is not the old 0.1 SDK or
 0.2 portable text-validation package, and does not import their private research
 artifacts. See [the release boundary](docs/release-boundary.md).
 
@@ -30,7 +31,7 @@ python -m pip install -e .
 swe-sessionsift demo --profile answer --output demo-output
 ```
 
-The command performs **normalization, recovery, six-condition calibration,
+The command performs **normalization, recovery, profile-bound calibration,
 review binding, qualification, candidate capture, scoring and audit**. It writes
 the full inspectable chain into the new output directory and prints `SOLVED`.
 Use a different directory for another run: existing artifacts are never replaced.
@@ -106,10 +107,10 @@ prevent a separately granted host tool from reading hidden material.
 | --- | --- |
 | Intake | Explicit native JSON field/role adapters; exact local Git object snapshots; text and binary regular files |
 | Recovery | Human-origin attestation, original request order, episode predicates, requirements, typed claims, bounded citations, coverage and public/private separation |
-| Qualification | Positive, equivalent, unchanged/no-op, omission, wrong-answer and genuinely withheld-evidence controls; two version-bound host review attestations |
+| Qualification | Profile-bound controls, including native early-exit/spoof negatives; two version-bound host review attestations |
 | Delivery | Answer or full file snapshot; scoped edits; single-turn or justified staged input release |
 | Execution | Python harness plugins or a candidate MCP server; digest-pinned offline Docker commands; no task code on the host |
-| Evaluation | JSON-field checks, literal-file assertions, actual native command checks, or two source/submission-citing Judge adapters |
+| Evaluation | JSON/literal-file/mode checks, host-judged native Python behavior, custom native commands, or two source/submission-citing Judge adapters |
 | Operations | Private immutable artifacts, SQLite transactional once-only claims, capture integrity, separately claimed grading and explicit failure states |
 | Agent access | CLI, Python API, MCP 2.x and an Agent Skill, all using the same functions |
 
@@ -127,15 +128,21 @@ swe-sessionsift demo --profile native --image sha256:YOUR_IMAGE_ID --output demo
 ```
 
 Replace `sha256:YOUR_IMAGE_ID` with the full ID printed by Docker. The framework
-does not pull images automatically. The native example changes a Python function
-and runs behavioral checks for both reference implementations, negative controls
-and the captured submission. Hidden checker files are mounted only in the
-separate evaluator container, never in the candidate workspace.
+does not pull images automatically. The native example changes a Python function.
+A trusted host compares actual return data from isolated executions; a zero exit
+alone is not success. Expected values are never mounted into the submitted-code
+process. The profile must also reject `SystemExit(0)`, `os._exit(0)` and forged
+stdout controls. Saved observations replay without executing submitted code.
+Custom command checkers are a separate profile and need their own adversarial
+validity checks.
 
 Images need the task's toolchain and dependencies already installed. Containers
 have no network, no added capabilities, a non-root user, a read-only root and
 bounded CPU, memory, process count and time. Windows users with Docker in WSL can
 add `--wsl-distro DISTRO_NAME`; no distro or machine path is embedded in the code.
+Candidate file execution uses a fresh owned Docker volume and archive transport,
+not Windows host mode guesses. Its command root is `/workspace/source`; changed
+and newly executable files are captured from the native filesystem.
 
 ## Work with your own sessions
 
@@ -174,6 +181,12 @@ swe-sessionsift audit --study .sessionsift/study --run-id RUN_ID
 Plugin names are explicitly installed entry points, not Python code supplied by
 a case. Native execution is isolated; **host plugins themselves are trusted
 code**, not sandboxed. [How to write an extension](docs/extensions.md).
+
+`run` checks the frozen evaluator binding and its readiness before claiming or
+exposing a Candidate. The default `audit` must return `score_verified`; use
+`--capture-only` only when you intentionally do not certify a score.
+MCP initialization and tool discovery do not claim a Case. Its one-shot allowance
+and time budget begin on first task access, not when the client lists tools.
 
 ## Guarantees and limits
 

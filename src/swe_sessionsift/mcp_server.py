@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
-import tempfile
 import time
 from pathlib import Path
 
@@ -99,11 +98,17 @@ def candidate_server(
     run = CandidateRun(
         case, store, harness={"id": "mcp-candidate", "version": "1", "kind": "agent"}
     )
-    started = time.monotonic()
     commands = 0
 
     def live():
-        if time.monotonic() - started >= max_seconds:
+        if not run.active and runtime is not None:
+            try:
+                runtime.available()
+            except (InfrastructureError, ContractError) as error:
+                raise ToolError(
+                    "Native preflight failed; no candidate allowance was consumed"
+                ) from error
+        if run.started_at is not None and time.monotonic() - run.started_at >= max_seconds:
             run.fail("interrupted", "Candidate wall-clock budget exhausted")
             raise ToolError("Candidate time budget exhausted; this attempt cannot restart")
         try:
@@ -126,6 +131,14 @@ def candidate_server(
     def get_task() -> dict:
         """Read only the currently released request and file inventory. No rubric or future input."""
         value = live()
+        if runtime is not None:
+            value["native_runtime"] = {
+                "command_root": "/workspace/source",
+                "network": "none",
+                "image": runtime.image,
+                "command_timeout_seconds": runtime.timeout,
+                "max_commands": max_commands,
+            }
         run.observe({"kind": "public_task", "response": value})
         return value
 
@@ -206,18 +219,15 @@ def candidate_server(
 
         @server.tool()
         def run_command(argv: list[str]) -> dict:
-            """Execute argv in a fresh offline, non-root container with only the public file snapshot."""
+            """Execute argv in /workspace/source on native Linux storage; only public files are present."""
             nonlocal commands
             live()
             if commands >= max_commands:
                 raise ToolError("Command allowance exhausted; no additional execution was started")
             commands += 1
             try:
-                with tempfile.TemporaryDirectory(prefix="sessionsift-candidate-") as temporary:
-                    workspace = Path(temporary) / "workspace"
-                    assets.materialize(run.files, workspace, writable=True)
-                    result = runtime.run(argv, workspace)
-                    run.files = assets.capture(workspace, original=run.files)
+                result, captured = runtime.run_snapshot(argv, run.files)
+                run.files = captured
                 run.observe({"kind": "native_command", "result": result})
                 return {
                     "exit_code": result["exit_code"],

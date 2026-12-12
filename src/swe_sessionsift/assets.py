@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import base64
 import binascii
+import io
 import os
 import re
 import stat
+import tarfile
 from pathlib import Path, PurePosixPath
 
 from .contracts import ContractError, Record, byte_digest, fields, obj, require, text
@@ -14,7 +16,10 @@ from .contracts import ContractError, Record, byte_digest, fields, obj, require,
 MAX_FILE_BYTES = 8 * 1024 * 1024
 MAX_TREE_BYTES = 64 * 1024 * 1024
 MAX_FILES = 10_000
-_RESERVED = re.compile(r"^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)", re.I)
+MAX_ARCHIVE_BYTES = MAX_TREE_BYTES + MAX_FILES * 4096 + 1024 * 1024
+_RESERVED = re.compile(
+    r"^(?:CON|PRN|AUX|NUL|COM[1-9\u00b9\u00b2\u00b3]|LPT[1-9\u00b9\u00b2\u00b3])(?:\.|$)", re.I
+)
 
 
 def relative_path(value: str) -> str:
@@ -28,7 +33,7 @@ def relative_path(value: str) -> str:
     for part in parts:
         require(part not in {".", ".."} and part.rstrip(". ") == part, "Unsafe file path")
         require(
-            not _RESERVED.match(part) and not any(ord(c) < 32 for c in part),
+            not _RESERVED.match(part) and not any(ord(c) < 32 or c in '<>"|?*' for c in part),
             "Reserved or control-character file path",
         )
     return value
@@ -139,6 +144,10 @@ def materialize(files: Record, root: Path, *, writable: bool = False) -> None:
 
 
 def capture(root: Path, *, original: Record | None = None) -> Record:
+    require(
+        os.name != "nt",
+        "Windows cannot attest POSIX executable modes; capture a native Docker snapshot instead",
+    )
     require(root.is_dir() and not root.is_symlink(), "Missing or linked workspace root")
     result = {}
     for directory, children, names in os.walk(root, followlinks=False):
@@ -155,7 +164,84 @@ def capture(root: Path, *, original: Record | None = None) -> Record:
             require(info.st_size <= MAX_FILE_BYTES, "Captured file exceeds size limit")
             relative = entry.relative_to(root).as_posix()
             executable = bool(info.st_mode & 0o111)
-            if os.name == "nt":
-                executable = bool((original or {}).get(relative, {}).get("executable", False))
             result[relative] = from_bytes(entry.read_bytes(), executable=executable)
+    return validate(result)
+
+
+def pack(files: Record, *, prefix: str = "") -> bytes:
+    validate(files)
+    if prefix:
+        relative_path(prefix)
+    output = io.BytesIO()
+    directories = {""}
+    for name in files:
+        parts = name.split("/")
+        directories.update("/".join(parts[:index]) for index in range(1, len(parts)))
+    with tarfile.open(fileobj=output, mode="w", format=tarfile.PAX_FORMAT) as archive:
+        for name in sorted(directories, key=lambda value: (value.count("/"), value)):
+            target = "/".join(part for part in (prefix, name) if part)
+            info = tarfile.TarInfo(target or ".")
+            info.type = tarfile.DIRTYPE
+            info.mode = 0o755
+            info.uid = info.gid = 65534
+            archive.addfile(info)
+        for name, value in sorted(files.items()):
+            raw = bytes_of(value)
+            info = tarfile.TarInfo("/".join(part for part in (prefix, name) if part))
+            info.size = len(raw)
+            info.mode = 0o755 if value["executable"] else 0o644
+            info.uid = info.gid = 65534
+            archive.addfile(info, io.BytesIO(raw))
+    result = output.getvalue()
+    require(len(result) <= MAX_ARCHIVE_BYTES, "Native snapshot archive exceeds its transport limit")
+    return result
+
+
+def unpack(payload: bytes) -> Record:
+    require(
+        len(payload) <= MAX_ARCHIVE_BYTES, "Native snapshot archive exceeds its transport limit"
+    )
+    result = {}
+    names = set()
+    total = 0
+    try:
+        with tarfile.open(fileobj=io.BytesIO(payload), mode="r:") as archive:
+            for member in archive:
+                name = member.name
+                if name in {".", "./"}:
+                    require(member.isdir(), "Invalid native snapshot root")
+                    continue
+                if name.startswith("./"):
+                    name = name[2:]
+                if member.isdir():
+                    name = name.removesuffix("/")
+                name = relative_path(name)
+                require(name not in names, "Duplicate native archive member")
+                names.add(name)
+                require(
+                    len(names) <= MAX_FILES * 2, "Native archive member count exceeds its limit"
+                )
+                require(
+                    member.isdir() or (member.isfile() and not member.issparse()),
+                    "Native snapshots reject links, sparse files and special objects",
+                )
+                if member.isdir():
+                    continue
+                require(
+                    0 <= member.size <= MAX_FILE_BYTES,
+                    "Native file exceeds the declared size limit",
+                )
+                total += member.size
+                require(
+                    total <= MAX_TREE_BYTES and len(result) < MAX_FILES,
+                    "Native snapshot exceeds file-count or byte limits",
+                )
+                stream = archive.extractfile(member)
+                require(stream is not None, "Native archive has no file payload")
+                with stream:
+                    raw = stream.read(MAX_FILE_BYTES + 1)
+                require(len(raw) == member.size, "Native archive file payload is incomplete")
+                result[name] = from_bytes(raw, executable=bool(member.mode & 0o111))
+    except tarfile.TarError as error:
+        raise ContractError(f"Invalid native snapshot archive: {error}") from error
     return validate(result)

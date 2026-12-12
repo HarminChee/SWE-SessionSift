@@ -99,6 +99,9 @@ If an extension relies on other code, configuration or dependencies, override
 `binding()` to include their immutable identities. This binding is checked
 against calibration before formal grading. It is not a signature or a proof
 of a reproducible external service.
+Implement `preflight(draft)` for readiness/configuration checks that must happen
+before any Candidate exposure. It must not dispatch a model. `run` loads and
+checks the evaluator first, and scoring repeats the binding check.
 
 Raise `InfrastructureError` for transport/runtime failure. Return
 `not_decidable` only for real evaluator-evidence insufficiency or unresolved
@@ -156,3 +159,5 @@ qualify real source data.
 promoted to this case schema. Reconstruct a new, separately versioned case from
 the authorized original sources and retain the old records. Do not relabel an
 old approval, retry a consumed research role, or treat migration as run authority.
+The published 0.3.0 artifacts also remain unchanged. Existing scores without an
+original score binding are not silently upgraded by the new cold auditor.

@@ -18,18 +18,27 @@ CONTROL_OUTCOMES = {
 }
 
 
+def control_outcomes(draft: Record) -> dict[str, str]:
+    extra = {}
+    if checked_draft(draft)["evaluator"]["id"] == "builtin/python-behavior-v1":
+        extra = {"early_exit": "UNSOLVED", "hard_exit": "UNSOLVED", "spoofed_result": "UNSOLVED"}
+    return {**CONTROL_OUTCOMES, **extra}
+
+
 def _controls(draft: Record, controls: Record) -> None:
     body = checked_draft(draft)
+    outcomes = control_outcomes(draft)
+    negative = set(outcomes) - {"positive", "equivalent", "no_op", "missing_evidence"}
     require(
-        set(obj(controls)) == set(CONTROL_OUTCOMES), "All six calibration conditions are required"
+        set(obj(controls)) == set(outcomes), "The complete declared calibration matrix is required"
     )
     ids = {row["id"] for row in body["criteria"]}
     for name, row in controls.items():
         fields(row, ("submission", "target"))
         submission(row["submission"])
         require(
-            (name in {"omission", "wrong"} and row["target"] in ids)
-            or (name not in {"omission", "wrong"} and row["target"] is None),
+            (name in negative and row["target"] in ids)
+            or (name not in negative and row["target"] is None),
             "Negative controls must declare their intended criterion defect",
         )
     require(
@@ -44,7 +53,7 @@ def _controls(draft: Record, controls: Record) -> None:
                 if name != "missing_evidence"
             }
         )
-        == 5,
+        == len(outcomes) - 1,
         "Control submissions must be distinct",
     )
     require(
@@ -53,8 +62,8 @@ def _controls(draft: Record, controls: Record) -> None:
     )
 
 
-def _passed(name: str, control: Record, row: Record) -> bool:
-    if row["outcome"] != CONTROL_OUTCOMES[name]:
+def _passed(expected: str, control: Record, row: Record) -> bool:
+    if row["outcome"] != expected:
         return False
     target = control["target"]
     return target is None or row["criteria"][target]["decision"] == "violated"
@@ -62,10 +71,12 @@ def _passed(name: str, control: Record, row: Record) -> bool:
 
 def calibrate(draft: Record, controls: Record, evaluator: Evaluator) -> Record:
     _controls(draft, controls)
+    evaluator.preflight(draft)
     binding = evaluator.binding()
-    records = {name: {**clone(controls[name]), "grade": None} for name in CONTROL_OUTCOMES}
+    outcomes = control_outcomes(draft)
+    records = {name: {**clone(controls[name]), "grade": None} for name in outcomes}
     status = "passed"
-    for name in CONTROL_OUTCOMES:
+    for name, expected in outcomes.items():
         control = controls[name]
         result = grade(
             draft,
@@ -75,7 +86,7 @@ def calibrate(draft: Record, controls: Record, evaluator: Evaluator) -> Record:
             evidence_available=name != "missing_evidence",
         )
         records[name] = {**clone(control), "grade": result}
-        if not _passed(name, control, result["body"]):
+        if not _passed(expected, control, result["body"]):
             status = (
                 "blocked_infrastructure"
                 if result["body"]["outcome"] == "INFRA_ERROR"
@@ -98,7 +109,7 @@ def verify_calibration(draft: Record, certificate: Record) -> Record:
     }
     _controls(draft, controls)
     status = "passed"
-    for name in CONTROL_OUTCOMES:
+    for name, expected in control_outcomes(draft).items():
         control = body["records"][name]
         fields(control, ("submission", "target", "grade"))
         if status != "passed":
@@ -113,7 +124,7 @@ def verify_calibration(draft: Record, certificate: Record) -> Record:
             f"calibration:{draft['id']}:{name}",
             name != "missing_evidence",
         )
-        if not _passed(name, control, row):
+        if not _passed(expected, control, row):
             status = "blocked_infrastructure" if row["outcome"] == "INFRA_ERROR" else "rejected"
     require(body["status"] == status, "Calibration summary mismatch")
     return body

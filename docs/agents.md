@@ -11,8 +11,12 @@ python -m pip install -e ".[mcp]"
 Without a checkout:
 
 ```sh
-python -m pip install "swe-sessionsift[mcp] @ git+https://github.com/HarminChee/SWE-SessionSift.git@v0.3.0"
+python -m pip install "swe-sessionsift[mcp] @ git+https://github.com/HarminChee/SWE-SessionSift.git@v0.3.1"
 ```
+
+The immutable `v0.3.1` tag includes the reviewed feedback fixes. The older
+`v0.3.0` tag remains available for historical reproduction, not as an upgraded
+admission or score certificate.
 
 This is a GitHub release, not a claim that the package is published on PyPI.
 The optional transport uses the official Python MCP SDK 2.x.
@@ -115,8 +119,15 @@ and records an explicit infrastructure failure with the bounded partial capture;
 it cannot become a successful complete trace. Smaller tool responses explicitly
 mark truncation without discarding the complete host-side capture.
 
-The MCP server closing before final submission leaves a consumed interrupted
-attempt. Do not reconnect a fresh server and call it the same trajectory.
+Initialization and `list_tools` do not claim a Case or start its time budget.
+Discovery-only connections can close and reconnect. The first task access
+activates the one-shot run; closing after that leaves a consumed interrupted
+attempt. Do not reopen an already exposed trajectory.
+
+Native file commands use `/workspace/source` on a newly owned Docker volume.
+Input bytes and modes are checked after staging; the daemon's archive stream
+captures final bytes and executable bits before cleanup. Windows host stat data
+or remembered input flags are not accepted as native mode observations.
 
 ## Score from the host
 
@@ -129,6 +140,10 @@ swe-sessionsift audit --study .sessionsift/study --run-id RUN_ID
 
 The evaluator must be the one calibrated in the case. Native evaluators may
 need the same explicit WSL backend setting as the candidate runtime.
+The default audit verifies the final score digest, its case/run/capture bindings,
+the grade and its original Judge responses without new calls. For an unscored
+capture, explicitly use `--capture-only`. An old score without its original
+digest is not retroactively certified.
 
 For model Judges, use a configured evaluator extension with two distinct pinned
 roles. Their identity and approved service route are the host's responsibility.

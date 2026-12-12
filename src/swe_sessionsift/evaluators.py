@@ -61,6 +61,10 @@ class Evaluator:
     def evaluate(self, context: Record) -> Record:
         raise NotImplementedError
 
+    def preflight(self, draft: Record) -> None:
+        body = checked_draft(draft)
+        require(body["evaluator"]["id"] == self.evaluator_id, "Wrong evaluator for this draft")
+
 
 def decision(passed: bool, reason: str) -> Record:
     return {"decision": "satisfied" if passed else "violated", "reason": reason}
@@ -68,6 +72,18 @@ def decision(passed: bool, reason: str) -> Record:
 
 class JsonFields(Evaluator):
     evaluator_id = "builtin/json-fields-v1"
+
+    def preflight(self, draft: Record) -> None:
+        super().preflight(draft)
+        body = checked_draft(draft)
+        checks = fields(body["evaluator"]["config"], ("checks",))["checks"]
+        require(
+            set(obj(checks)) == {row["id"] for row in body["criteria"]},
+            "JSON checks must cover every criterion",
+        )
+        for check in checks.values():
+            fields(check, ("field", "equals"))
+            text(check["field"], "JSON field name")
 
     def evaluate(self, context: Record) -> Record:
         checks = obj(context["config"], ("checks",))["checks"]
@@ -95,6 +111,29 @@ class JsonFields(Evaluator):
 class FileAssertions(Evaluator):
     evaluator_id = "builtin/files-v1"
 
+    def preflight(self, draft: Record) -> None:
+        super().preflight(draft)
+        body = checked_draft(draft)
+        checks = fields(body["evaluator"]["config"], ("checks",))["checks"]
+        require(
+            set(obj(checks)) == {row["id"] for row in body["criteria"]},
+            "File checks must cover every criterion",
+        )
+        for check in checks.values():
+            fields(check, ("path", "operation", "value"))
+            assets.relative_path(check["path"])
+            operation = check["operation"]
+            require(
+                operation in {"equals", "contains", "absent", "sha256", "executable"},
+                "Unknown file assertion",
+            )
+            if operation == "absent":
+                require(check["value"] is None, "Absent assertion requires null")
+            elif operation == "executable":
+                require(type(check["value"]) is bool, "Executable assertion requires a boolean")
+            else:
+                text(check["value"], empty=operation != "sha256")
+
     def evaluate(self, context: Record) -> Record:
         checks = obj(context["config"], ("checks",))["checks"]
         require(
@@ -106,7 +145,8 @@ class FileAssertions(Evaluator):
             name = assets.relative_path(check["path"])
             operation = check["operation"]
             require(
-                operation in {"equals", "contains", "absent", "sha256"}, "Unknown file assertion"
+                operation in {"equals", "contains", "absent", "sha256", "executable"},
+                "Unknown file assertion",
             )
             files = context["submission"]["files"]
             passed = False
@@ -117,7 +157,10 @@ class FileAssertions(Evaluator):
                 passed = name not in files
             elif name in files:
                 raw = assets.bytes_of(files[name])
-                if operation == "sha256":
+                if operation == "executable":
+                    require(type(check["value"]) is bool, "Executable assertion requires a boolean")
+                    passed = files[name]["executable"] == check["value"]
+                elif operation == "sha256":
                     passed = byte_digest(raw) == text(check["value"])
                 else:
                     try:
@@ -139,6 +182,34 @@ class NativeCommands(Evaluator):
 
     def __init__(self, *, wsl_distro: str | None = None):
         self.wsl_distro = wsl_distro
+
+    def preflight(self, draft: Record) -> None:
+        super().preflight(draft)
+        body = checked_draft(draft)
+        config = fields(
+            body["evaluator"]["config"], ("image", "checks", "evaluator_files", "timeout")
+        )
+        assets.validate(config["evaluator_files"])
+        require(
+            set(obj(config["checks"])) == {row["id"] for row in body["criteria"]},
+            "Native checks must cover every criterion",
+        )
+        for check in config["checks"].values():
+            fields(check, ("argv", "pass_codes", "fail_codes"))
+            argv = array(check["argv"])
+            require(
+                all(isinstance(arg, str) and "\0" not in arg for arg in argv) and bool(argv[0]),
+                "Native check requires a valid argv",
+            )
+            passed, failed = set(check["pass_codes"]), set(check["fail_codes"])
+            require(
+                passed
+                and failed
+                and not passed & failed
+                and all(type(code) is int and 0 <= code < 256 for code in passed | failed),
+                "Declare disjoint pass/fail exit codes",
+            )
+        Docker(config["image"], timeout=config["timeout"], wsl_distro=self.wsl_distro).available()
 
     def evaluate(self, context: Record) -> Record:
         config = fields(context["config"], ("image", "checks", "evaluator_files", "timeout"))
@@ -278,8 +349,13 @@ def submission(value: Record) -> Record:
 
 
 def scope_violations(body: Record, value: Record) -> list[str]:
-    before = initial_files(body)
-    after = value["files"]
+    before = {
+        row["path"]: (row["sha256"], row["executable"])
+        for row in assets.inventory(initial_files(body))
+    }
+    after = {
+        row["path"]: (row["sha256"], row["executable"]) for row in assets.inventory(value["files"])
+    }
     changed = {name for name in set(before) | set(after) if before.get(name) != after.get(name)}
     allowed = body["delivery"]["allowed_paths"]
     return sorted(
@@ -523,4 +599,11 @@ def verify_grade(
                     row["criteria"][key]["decision"] == expected_decision,
                     "Native decision differs from the actual captured exit",
                 )
+        elif binding["id"] == "builtin/python-behavior-v1":
+            from .native_behavior import replay
+
+            require(
+                replay(body, value, row["details"]) == row["criteria"],
+                "Native behavior verdict does not replay from captured return data",
+            )
     return row

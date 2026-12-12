@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -284,7 +285,7 @@ class ExecutionTests(unittest.TestCase):
                 )
                 scored = score(store, result["run_id"], evaluator)
                 self.assertEqual(scored["outcome"], "SOLVED")
-                self.assertEqual(store.audit(result["run_id"])["status"], "capture_verified")
+                self.assertEqual(store.audit(result["run_id"])["status"], "score_verified")
 
     def test_future_request_and_input_are_not_visible(self):
         *_, case = example("multi-turn")
@@ -323,7 +324,7 @@ class ExecutionTests(unittest.TestCase):
             with self.assertRaises(AlreadyClaimedError):
                 score(store, captured["run_id"], evaluator)
             with self.assertRaises(AlreadyClaimedError):
-                CandidateRun(case, store, harness={"id": "another"})
+                CandidateRun(case, store, harness={"id": "another"}).task()
 
     def test_artifact_tampering_is_detected(self):
         *_, case = example()
@@ -338,7 +339,7 @@ class ExecutionTests(unittest.TestCase):
             path = store.path(f"runs/{captured['run_id']}/submission.json")
             path.write_text('{"answer":"changed","files":{}}', encoding="utf-8")
             with self.assertRaises(ContractError):
-                store.audit(captured["run_id"])
+                store.audit_capture(captured["run_id"])
 
     def test_capture_manifest_cannot_be_rewritten_without_the_ledger(self):
         *_, case = example()
@@ -357,7 +358,7 @@ class ExecutionTests(unittest.TestCase):
 
             path.write_bytes(canonical(changed))
             with self.assertRaises(ContractError):
-                store.audit(captured["run_id"])
+                store.audit_capture(captured["run_id"])
 
     def test_invalid_submission_remains_a_consumed_protocol_failure(self):
         *_, case = example()
@@ -405,10 +406,15 @@ class AssetTests(unittest.TestCase):
 
     def test_binary_round_trip_and_immutable_materialization(self):
         files = {"file.bin": assets.from_bytes(b"\xff\x00\x01"), "empty.txt": assets.blob("")}
+        self.assertEqual(assets.unpack(assets.pack(files)), files)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "files"
             assets.materialize(files, root)
-            self.assertEqual(assets.capture(root, original=files), files)
+            if os.name == "nt":
+                with self.assertRaises(ContractError):
+                    assets.capture(root, original=files)
+            else:
+                self.assertEqual(assets.capture(root), files)
             with self.assertRaises(FileExistsError):
                 assets.materialize(files, root)
 

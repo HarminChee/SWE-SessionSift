@@ -17,6 +17,7 @@ from .contracts import (
     Record,
     canonical,
     digest,
+    fields,
     loads,
     require,
     utc_now,
@@ -24,12 +25,16 @@ from .contracts import (
 
 
 class Store:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, create: bool = True):
         require(not root.is_symlink(), "Study root must not be a link")
         self.root = root.resolve()
-        self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        if create:
+            self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        else:
+            require(self.root.is_dir(), "Study does not exist")
         marker = self.root / "study.json"
         if not marker.exists():
+            require(create, "Study marker is missing")
             require(not any(self.root.iterdir()), "Choose an empty directory for a new study")
             self.write(
                 "study.json",
@@ -37,6 +42,9 @@ class Store:
             )
         self.study = self.read("study.json")
         require(self.study["schema"] == "sessionsift/study/v1", "Not a SessionSift study")
+        if not create:
+            require((self.root / "state.sqlite3").is_file(), "Study ledger is missing")
+            return
         with self.database() as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS runs(
@@ -54,15 +62,26 @@ class Store:
                     response_id TEXT, created_at TEXT NOT NULL,
                     PRIMARY KEY(evaluation_id, role)
                 );
+                CREATE TABLE IF NOT EXISTS score_bindings(
+                    run_id TEXT PRIMARY KEY, score_id TEXT NOT NULL,
+                    case_id TEXT NOT NULL, capture_id TEXT NOT NULL,
+                    FOREIGN KEY(run_id) REFERENCES grades(run_id)
+                );
             """)
 
     @contextmanager
-    def database(self):
-        db = sqlite3.connect(self.root / "state.sqlite3", timeout=15)
+    def database(self, *, readonly: bool = False):
+        path = self.root / "state.sqlite3"
+        db = (
+            sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=15)
+            if readonly
+            else sqlite3.connect(path, timeout=15)
+        )
         db.row_factory = sqlite3.Row
         try:
             db.execute("PRAGMA foreign_keys=ON")
-            db.execute("PRAGMA journal_mode=WAL")
+            if not readonly:
+                db.execute("PRAGMA journal_mode=WAL")
             with db:
                 yield db
         finally:
@@ -102,6 +121,13 @@ class Store:
         now = utc_now()
         with self.database() as db:
             db.execute("BEGIN IMMEDIATE")
+            require(
+                db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='score_bindings'"
+                ).fetchone()
+                is not None,
+                "Initialize the current study schema before execution; old allowances are not reset",
+            )
             if db.execute("SELECT 1 FROM runs WHERE case_id=?", (case["id"],)).fetchone():
                 raise AlreadyClaimedError(
                     "This case already has a reservation in this study; no retry"
@@ -124,7 +150,7 @@ class Store:
         return run_id
 
     def state(self, run_id: str) -> Record:
-        with self.database() as db:
+        with self.database(readonly=True) as db:
             row = db.execute("SELECT * FROM runs WHERE run_id=?", (run_id,)).fetchone()
         require(row is not None, "Unknown run")
         return dict(row)
@@ -230,6 +256,13 @@ class Store:
     def claim_grade(self, run_id: str) -> None:
         with self.database() as db:
             db.execute("BEGIN IMMEDIATE")
+            require(
+                db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='score_bindings'"
+                ).fetchone()
+                is not None,
+                "Final score binding storage is unavailable; no Judge was dispatched",
+            )
             run = db.execute("SELECT status FROM runs WHERE run_id=?", (run_id,)).fetchone()
             require(
                 run is not None and run[0] == "captured", "Grade requires a completely captured run"
@@ -240,8 +273,32 @@ class Store:
                 )
             db.execute("INSERT INTO grades VALUES (?,?,?)", (run_id, "claimed", utc_now()))
 
-    def finish_grade(self, run_id: str, status: str) -> None:
+    def finish_grade(self, run_id: str, status: str, *, receipt: Record | None = None) -> None:
+        require(status in {"completed", "failed"}, "Invalid terminal grading state")
         with self.database() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if status == "completed":
+                require(receipt is not None, "A completed grade requires its exact score receipt")
+                fields(
+                    receipt, ("case_id", "run_id", "capture_id", "assurance", "grade", "outcome")
+                )
+                run = db.execute("SELECT * FROM runs WHERE run_id=?", (run_id,)).fetchone()
+                require(
+                    run is not None
+                    and receipt["case_id"] == run["case_id"]
+                    and receipt["run_id"] == run_id
+                    and receipt["capture_id"] == run["capture_id"]
+                    and receipt["outcome"] == receipt["grade"]["body"]["outcome"],
+                    "Score receipt does not bind the captured run",
+                )
+                require(
+                    self.read(f"runs/{run_id}/score.json") == receipt,
+                    "Persisted score differs from its ledger binding",
+                )
+                db.execute(
+                    "INSERT INTO score_bindings VALUES (?,?,?,?)",
+                    (run_id, digest(receipt), receipt["case_id"], receipt["capture_id"]),
+                )
             updated = db.execute(
                 "UPDATE grades SET status=?,updated_at=? WHERE run_id=? AND status='claimed'",
                 (status, utc_now(), run_id),
@@ -249,7 +306,7 @@ class Store:
             require(updated.rowcount == 1, "Grade slot is not in its claimed state")
 
     def status(self) -> Record:
-        with self.database() as db:
+        with self.database(readonly=True) as db:
             runs = [dict(row) for row in db.execute("SELECT * FROM runs ORDER BY created_at")]
             grades = [dict(row) for row in db.execute("SELECT * FROM grades ORDER BY updated_at")]
             roles = [
@@ -266,7 +323,7 @@ class Store:
             "reservations_are_not_proof_of_model_calls": True,
         }
 
-    def audit(self, run_id: str) -> Record:
+    def audit_capture(self, run_id: str) -> Record:
         from . import assets
         from .evaluators import submission
         from .qualification import checked_case, project
@@ -345,3 +402,111 @@ class Store:
             "capture_id": digest(capture),
             "actual_model_execution_attested": False,
         }
+
+    def audit(self, run_id: str) -> Record:
+        from .evaluators import TwoJudges, verify_grade
+        from .qualification import checked_case
+
+        capture = self.audit_capture(run_id)
+        with self.database(readonly=True) as db:
+            db.execute("BEGIN")
+            graded = db.execute("SELECT status FROM grades WHERE run_id=?", (run_id,)).fetchone()
+            require(
+                graded is not None and graded["status"] == "completed",
+                "No completed score; use capture-only audit for execution evidence",
+            )
+            has_bindings = db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='score_bindings'"
+            ).fetchone()
+            require(
+                has_bindings is not None,
+                "Legacy score has no original score binding; it cannot be retroactively certified",
+            )
+            anchor = db.execute("SELECT * FROM score_bindings WHERE run_id=?", (run_id,)).fetchone()
+            require(
+                anchor is not None,
+                "Legacy or incomplete score has no original binding; no digest was backfilled",
+            )
+            score = self.read(f"runs/{run_id}/score.json")
+            require(
+                digest(score) == anchor["score_id"], "Final score differs from its committed digest"
+            )
+            fields(score, ("case_id", "run_id", "capture_id", "assurance", "grade", "outcome"))
+            case = self.read(f"runs/{run_id}/case.json")
+            qualified = checked_case(case)
+            require(
+                score["case_id"] == case["id"] == anchor["case_id"]
+                and score["run_id"] == run_id
+                and score["capture_id"] == capture["capture_id"] == anchor["capture_id"]
+                and score["assurance"] == qualified["assurance"],
+                "Final score case, capture or assurance binding mismatch",
+            )
+            submitted = self.read(f"runs/{run_id}/submission.json")
+            observed = self.read(f"runs/{run_id}/observations.json")["observations"]
+            binding = qualified["calibration"]["body"]["evaluator"]
+            grade = verify_grade(
+                score["grade"], qualified["draft"], submitted, binding, "run:" + run_id, True
+            )
+            require(
+                grade["observations"] == observed and score["outcome"] == grade["outcome"],
+                "Score outcome or observation view differs from the captured evaluation",
+            )
+            if (
+                binding["id"] == TwoJudges.evaluator_id
+                and binding["execution_kind"] == "model"
+                and grade["outcome"] != "INFRA_ERROR"
+            ):
+                self._audit_judge_origins(db, qualified["draft"]["body"], submitted, grade)
+        return {
+            **capture,
+            "status": "score_verified",
+            "score_id": anchor["score_id"],
+            "outcome": score["outcome"],
+            "new_model_calls": 0,
+        }
+
+    def _audit_judge_origins(
+        self, db: sqlite3.Connection, body: Record, submitted: Record, grade: Record
+    ) -> None:
+        expected_context = {
+            "input_id": grade["input_id"],
+            "evaluation_id": grade["evaluation_id"],
+            "criterion_ids": [row["id"] for row in body["criteria"]],
+            "criteria": body["criteria"],
+            "requirements": body["requirements"],
+            "claims": body["claims"],
+            "sources": body["sources"],
+            "submission": submitted,
+            "config": body["evaluator"]["config"],
+            "observations": grade["observations"],
+        }
+        for role in grade["evaluator"]["judges"]:
+            row = db.execute(
+                "SELECT * FROM roles WHERE evaluation_id=? AND role=?",
+                (grade["evaluation_id"], role),
+            ).fetchone()
+            require(
+                row is not None
+                and row["state"] == "captured"
+                and row["input_id"] == grade["input_id"]
+                and loads(row["binding"]) == grade["evaluator"],
+                "Original Judge call binding is absent or changed",
+            )
+            key = digest([grade["evaluation_id"], role])
+            request = self.read(f"roles/{key}/request.json")
+            response = self.read(f"roles/{key}/response.json")
+            require(
+                request
+                == {
+                    "evaluation_id": grade["evaluation_id"],
+                    "role": role,
+                    "context": expected_context,
+                    "binding": grade["evaluator"],
+                },
+                "Original Judge request differs from the actual evaluation",
+            )
+            require(
+                digest(response) == row["response_id"]
+                and response["response"] == grade["details"]["judgments"][role],
+                "Final grade is not the retained original Judge response",
+            )

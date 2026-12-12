@@ -19,6 +19,11 @@ for a new immutable JSON file. Never parse a nonzero command as a passed gate.
 `--study`. Candidate and grading allowances are durable per case/run in that
 study, including after errors. A different study is a different experiment,
 not a recovery of the old attempt.
+MCP initialization/listing alone creates no Case claim or active time budget.
+Once public task access activates the run, disconnects remain consumed attempts.
+`audit` verifies the bound final score without model calls; `--capture-only`
+does not certify a score. Legacy scores lacking an original score digest remain
+uncertified instead of receiving a newly inferred approval.
 
 ## Evidence
 
@@ -37,13 +42,24 @@ Per-file and total snapshot limits are explicit failures, never truncations.
 
 Two distinct reviewer names are host attestations, not authenticated identities
 by themselves. The host must authenticate and separate actors and provide all
-review evidence. Six controls verify those supplied conditions, not all possible
-answers. Privacy pattern checks are not anonymization or publication clearance.
+review evidence. The declared controls verify supplied conditions, not all
+possible answers. The Python behavior profile adds early-exit, hard-exit and
+spoofed stdout negatives to the six basic conditions. Privacy pattern checks
+are not anonymization or publication clearance.
 
 The native backend uses local digest-pinned images, no network, a non-root
 user, a read-only root, resource limits and only declared mounts. Command
 containers are fresh; file snapshots persist, background processes do not.
+Candidate commands run in `/workspace/source` on a newly owned native volume.
+Docker's archive stream supplies file bytes and executable modes together;
+Windows host metadata or remembered input modes are not substitutes.
 Install dependencies in the pinned image before running a task.
+
+The Candidate must have a fresh model context and a host-enforced tool allowlist.
+Do not give it curator/reviewer context, general host filesystem/search, terminal
+or unrelated MCP tools. Exclude private editors, attachments, memory and automatic
+context. Keep private case/study storage outside its visible environment.
+MCP isolates only its own capability surface, not a separately privileged client.
 
 Full protocol and integration documentation:
 https://github.com/HarminChee/SWE-SessionSift/tree/main/docs

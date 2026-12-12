@@ -4,9 +4,11 @@
 
 This repository is the public SWE-SessionSift framework. The former 0.1 SDK and
 0.2 portable validation package are historical designs, not two parallel
-current releases. The public 0.3.0 core implements normalization, recovery,
+current releases. The public core implements normalization, recovery,
 qualification, candidate delivery, capture, native/semantic evaluation and
 agent interfaces under one new contract.
+Release 0.3.1 addresses review feedback; it does not rewrite the
+published 0.3.0 tag, artifacts, previous captures or approvals.
 
 Small primitives from the MIT SDK are reused with their license preserved.
 Restricted research snapshots and their deployment-specific consumers are

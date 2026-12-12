@@ -7,9 +7,10 @@ from pathlib import Path
 
 from .assets import blob
 from .contracts import ContractError, Record, clone
-from .evaluators import Evaluator, FileAssertions, JsonFields, NativeCommands
+from .evaluators import Evaluator, FileAssertions, JsonFields
 from .execution import collect, score
-from .qualification import CONTROL_OUTCOMES, calibrate, qualify, review_packet
+from .native_behavior import PythonBehavior
+from .qualification import calibrate, control_outcomes, qualify, review_packet
 from .recovery import REVIEW_CHECKS, prepare
 from .sources import normalize
 from .store import Store
@@ -151,34 +152,28 @@ def fixtures(
             wrong["files"]["hello.py"] = blob(
                 "def greet(name):\n    return 'Goodbye, ' + name + '!'\n"
             )
-            checker = (
-                "import sys\nfrom pathlib import Path\n"
-                "if sys.argv[1] == 'greeting':\n"
-                "    sys.path.insert(0, '/submission')\n    from hello import greet\n"
-                "    for name in ('Sam', '', 'a\\nb', '\\u03bb'):\n"
-                "        assert greet(name) == 'Hello, ' + name + '!'\n"
-                "else:\n"
-                "    assert Path('/submission/README.md').read_text() == "
-                "'Synthetic task input. Keep this file unchanged.\\n'\n"
-            )
             config = {
                 "image": image,
                 "timeout": 30,
-                "evaluator_files": {"check.py": blob(checker)},
                 "checks": {
                     "C1": {
-                        "argv": ["python3", "/evaluator/check.py", "greeting"],
-                        "pass_codes": [0],
-                        "fail_codes": [1],
+                        "kind": "python-call",
+                        "module": "hello",
+                        "function": "greet",
+                        "probes": [
+                            {"args": [name], "kwargs": {}, "expected": "Hello, " + name + "!"}
+                            for name in ("Sam", "", "a\nb", "\u03bb")
+                        ],
                     },
                     "C2": {
-                        "argv": ["python3", "/evaluator/check.py", "readme"],
-                        "pass_codes": [0],
-                        "fail_codes": [1],
+                        "kind": "file",
+                        "path": "README.md",
+                        "operation": "equals",
+                        "value": original["README.md"]["content"],
                     },
                 },
             }
-            evaluator = NativeCommands(wsl_distro=wsl_distro)
+            evaluator = PythonBehavior(wsl_distro=wsl_distro)
         elif profile == "multi-turn":
             future = {"step-two.txt": blob("The second requested line is beta.\n")}
             for value in (positive, equivalent, omission, wrong):
@@ -279,6 +274,18 @@ def fixtures(
         "wrong": {"submission": wrong, "target": "C1"},
         "missing_evidence": {"submission": clone(positive), "target": None},
     }
+    if profile == "native":
+        for name, code in (
+            ("early_exit", "raise SystemExit(0)\n"),
+            ("hard_exit", "import os\nos._exit(0)\n"),
+            (
+                "spoofed_result",
+                'print(\'{"input_id":"forged","value":"Hello, Sam!"}\')\nraise SystemExit(0)\n',
+            ),
+        ):
+            value = clone(positive)
+            value["files"]["hello.py"] = blob(code)
+            controls[name] = {"submission": value, "target": "C1"}
     return source, proposal, evidence, controls, evaluator
 
 
@@ -342,7 +349,7 @@ def run(
     if certificate["body"]["status"] != "passed":
         failed = [
             name
-            for name in CONTROL_OUTCOMES
+            for name in control_outcomes(draft)
             if certificate["body"]["records"][name]["grade"] is not None
         ][-1]
         observed = certificate["body"]["records"][failed]["grade"]["body"]

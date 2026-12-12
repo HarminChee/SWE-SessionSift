@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable
 
 from . import assets
@@ -14,11 +15,13 @@ from .store import Store
 
 class CandidateRun:
     def __init__(self, case: Record, store: Store, *, harness: Record):
-        qualified = checked_case(case)
         self.case = clone(case)
+        qualified = checked_case(self.case)
         self.body = qualified["draft"]["body"]
         self.store = store
-        self.run_id = store.claim(case, harness)
+        self.harness = clone(harness)
+        self._run_id: str | None = None
+        self.started_at: float | None = None
         self.turn = 1
         self.replies: list[str] = []
         self.files = initial_files(self.body, 1)
@@ -28,12 +31,25 @@ class CandidateRun:
         self.closed = False
         self.exposed = False
 
+    @property
+    def active(self) -> bool:
+        return self._run_id is not None
+
+    @property
+    def run_id(self) -> str:
+        if self._run_id is None:
+            raise ContractError("Candidate has not been activated")
+        return self._run_id
+
     def _record(self, name: str, value: Record) -> None:
         self.store.write(f"runs/{self.run_id}/{name}", value)
         self.artifacts[name] = digest(value)
 
     def task(self) -> Record:
         require(not self.closed, "Candidate run is already closed")
+        if not self.active:
+            self._run_id = self.store.claim(self.case, self.harness)
+            self.started_at = time.monotonic()
         if not self.exposed:
             self.store.transition(self.run_id, {"reserved"}, "exposed")
             self.exposed = True
@@ -87,6 +103,9 @@ class CandidateRun:
         )
         if self.closed:
             return
+        if not self.active:
+            self.closed = True
+            return
         self._record(
             "failure.json",
             {
@@ -116,17 +135,25 @@ def collect(
     except (InfrastructureError, OSError) as error:
         run.fail("infrastructure_error", str(error), getattr(error, "evidence", {}))
         raise
-    return store.audit(run.run_id)
+    return store.audit_capture(run.run_id)
+
+
+def preflight_evaluation(case: Record, evaluator: Evaluator) -> Record:
+    qualified = checked_case(case)
+    expected = qualified["calibration"]["body"]["evaluator"]
+    require(
+        evaluator.binding() == expected,
+        "Evaluator implementation or Judge profile differs from calibration",
+    )
+    evaluator.preflight(qualified["draft"])
+    require(evaluator.binding() == expected, "Evaluator binding changed during preflight")
+    return qualified
 
 
 def score(store: Store, run_id: str, evaluator: Evaluator) -> Record:
-    audit = store.audit(run_id)
+    audit = store.audit_capture(run_id)
     case = store.read(f"runs/{run_id}/case.json")
-    qualified = checked_case(case)
-    require(
-        evaluator.binding() == qualified["calibration"]["body"]["evaluator"],
-        "Evaluator implementation or Judge profile differs from calibration",
-    )
+    qualified = preflight_evaluation(case, evaluator)
     value = store.read(f"runs/{run_id}/submission.json")
     observations = store.read(f"runs/{run_id}/observations.json")["observations"]
     store.claim_grade(run_id)
@@ -144,9 +171,10 @@ def score(store: Store, run_id: str, evaluator: Evaluator) -> Record:
             "outcome": result["body"]["outcome"],
         }
         store.write(f"runs/{run_id}/score.json", receipt)
-        store.finish_grade(run_id, "completed")
+        store.finish_grade(run_id, "completed", receipt=receipt)
     except (ContractError, OSError, InfrastructureError) as error:
         store.write(f"runs/{run_id}/grade-error.json", {"error": str(error), "at": utc_now()})
         store.finish_grade(run_id, "failed")
         raise
+    store.audit(run_id)
     return receipt

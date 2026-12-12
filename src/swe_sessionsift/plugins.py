@@ -8,6 +8,7 @@ from importlib.metadata import entry_points
 
 from .contracts import Record, require, text
 from .evaluators import Evaluator, FileAssertions, JsonFields, NativeCommands
+from .native_behavior import PythonBehavior
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,8 @@ def evaluator(name: str, *, wsl_distro: str | None = None) -> Evaluator:
         return builtins[name]()
     if name == NativeCommands.evaluator_id:
         return NativeCommands(wsl_distro=wsl_distro)
+    if name == PythonBehavior.evaluator_id:
+        return PythonBehavior(wsl_distro=wsl_distro)
     value = load("evaluators", name)()
     require(isinstance(value, Evaluator), "Evaluator factory must return an Evaluator")
     return value
