@@ -1,0 +1,13 @@
+{
+  "schema": "sessionsift.dataset-runtime/v1",
+  "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+  "platform": "linux/amd64",
+  "node": "v22.23.3",
+  "python": "3.11.2",
+  "python_executable": "python3",
+  "source": "https://hub.docker.com/v2/repositories/library/node/tags/22.23.3-bookworm",
+  "actual_nonroot_python_and_node_entrypoints_verified": true,
+  "setup_requires_network": true,
+  "evaluation_network": "none",
+  "distribution": "An official manifest-pinned full Node image supplies both interpreters; no private mixed image or host-language fallback is used."
+}

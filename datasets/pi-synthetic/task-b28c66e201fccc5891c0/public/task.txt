@@ -1,0 +1,32 @@
+Hi! Thanks so much for helping with this. Whenever you have time, could you please create a file named `bedding-calculator.js` and run it with `node bedding-calculator.js`? I’d like it to be a small command-line calculator for mattress sheets using metric measurements, with an option for how much extra fabric to leave around the mattress.
+
+Please require `--width-cm <number>`, `--length-cm <number>`, and `--thickness-cm <number>` for the mattress height. The optional settings should be `--ease-percent <number>` and `--output json|text`; the ease should default to 5, the output should default to text, and each option should only be allowed once.
+
+For text output, please print exactly these two lines followed by a newline: `Fitted sheet: <width> x <length> cm` and `Flat sheet: <width> x <length> cm`. For JSON output, please pretty-print it with two-space indentation and include only the `fittedSheet` and `flatSheet` objects, with numeric `widthCm` and `lengthCm` fields in each one.
+
+Finally, running `node bedding-calculator.js --help` should print exactly `Usage: node bedding-calculator.js --width-cm <number> --length-cm <number> --thickness-cm <number> [--ease-percent <number>] [--output json|text]` followed by a newline. Thank you very much!
+
+--- Additional supplied source clarification 1 ---
+Hi! Thanks so much for taking a look. I’m sorry, but that isn’t quite the behavior I need. I do want the dimensions calculated in centimeters like this: for the fitted sheet, please add twice the sum of the mattress thickness and the extra fabric allowance to both the mattress width and length. For the flat sheet, please add twice the extra fabric allowance to both the mattress width and length.
+
+Also, even though the option is called `--ease-percent`, could you please use the number entered there directly as the extra fabric allowance in centimeters per side? When the options are used incorrectly, there shouldn’t be anything printed to the normal output. Instead, I’d like one line on the error output that begins with `Error:`, an exit status of 2, and no stack trace. The same should happen when an option is used more than once.
+
+Thank you very much! Whenever you have time, could you please make those corrections and run the checks again?
+
+--- Additional supplied source clarification 2 ---
+Hi! Thanks so much for your help. There are just a couple more details I’d like you to adjust whenever you have time.
+
+Please reject `--ease-percent 101` because the extra fabric value needs to be from 0 through 100, including both 0 and 100. Also, `--help` should work only when it is the sole command-line option. If anything appears after it, please show a clean error instead.
+
+The three measurement values should be finite decimal numbers greater than zero. The extra fabric value should also be finite and within that same 0–100 range. Please round every calculated centimeter value to the nearest hundredth, while leaving off any unnecessary zeroes at the end.
+
+Could you also make sure the JSON property order stays as I requested, the file ends with exactly one newline, and successful runs don’t write anything to the error output? Positional arguments should not be accepted, and every valid run should finish successfully within 10 seconds. For any invalid or repeated option, please continue to show exactly one error line and use exit status 2.
+
+Thank you very much! No rush at all.
+
+--- Additional supplied source clarification 3 ---
+Hi! Thanks so much, that’s working well now. I noticed one more thing: I only asked for `--help`, so please make sure `--help extra` is treated as invalid. Also, I’d like `-h` to be treated like any other unrecognized option rather than as another way to show the help information.
+
+Whenever you have time, could you please also do one final check that the plain text output contains exactly the two requested lines, followed by a single newline at the end? For the pretty-printed JSON, please make sure there are no extra properties, the properties appear in the order I requested, and there is exactly one newline at the end.
+
+Thank you very much! No rush at all.

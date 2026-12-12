@@ -1,0 +1,10 @@
+make checklist.py run with python checklist.py INPUT.json only 1 arg stdlib only. load camping gear json. require nonempty string trip_name positive int nights nonempty items list. each item needs name optional category quantity packed. stdout exact packed vs unpacked markdown. expose load_checklist render_markdown main returns exit code. default text category other quantity 1 packed false. reject bad data quietly status 2
+
+--- Additional supplied source clarification 1 ---
+fix stderr exactly: Error: expected exactly one JSON input file. also output is wrong. default category is Other not other. no packed/unpacked sections or unpacked count. exact format is # trip blank - Nights: n - Packed: p/i items blank then ## category with - [x] or - [ ] name (qty), blank between sections
+
+--- Additional supplied source clarification 2 ---
+sort categories and items case-insensitively keep caps and data unchanged use - [x] name (quantity) lines packed count counts records trim trip_name name category empty trimmed category bad null category quantity packed no defaults errors stderr Error: no traceback or stdout
+
+--- Additional supplied source clarification 3 ---
+last bit load_checklist returns normalized dict records with trimmed values defaults filled input order kept render sorts copies only verify utf8 nonascii output unchanged

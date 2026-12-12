@@ -3,3 +3,5 @@
 *.jpg binary
 *.whl binary
 datasets/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+datasets/pi-synthetic/**/public/task.txt whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+datasets/pi-synthetic/**/evaluator/native_tests.py whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

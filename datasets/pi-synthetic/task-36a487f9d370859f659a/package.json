@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_exact_unicode_notice_order_and_file_output",
+      "id": "test_exact_unicode_notice_order_and_file_output",
+      "quote": "could you make a little command line thing called `copyright.py`? i want to run it like `python copyright.py METADATA_JSON [--output OUTPUT_FILE]`. it should read a UTF-8 JSON thing where `title` and `author` are strings that aren't empty, and `year` is a whole number from 1 to 9999. it could also have a `contributors` list, and each one should have a non-empty `name` and `role` that are strings.\n\nnormally it should print UTF-8 text with a newline at the end, exactly like this: `Copyright \u00a9 YEAR AUTHOR. All rights reserved.` and then `Title: TITLE`. if there are contributors, add `Contributors:` and put each one on its own line like `- NAME \u2014 ROLE`, in the same order they came in. with `--output`, it should write the exact same text to the file and not print anything. if the metadata is bad, can't be read, or isn't there, it should exit with 2, say something on stderr starting with `Error:`, and print nothing to stdout."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_year_boundaries_and_empty_contributors",
+      "id": "test_year_boundaries_and_empty_contributors",
+      "quote": "could you make a little command line thing called `copyright.py`? i want to run it like `python copyright.py METADATA_JSON [--output OUTPUT_FILE]`. it should read a UTF-8 JSON thing where `title` and `author` are strings that aren't empty, and `year` is a whole number from 1 to 9999. it could also have a `contributors` list, and each one should have a non-empty `name` and `role` that are strings.\n\nnormally it should print UTF-8 text with a newline at the end, exactly like this: `Copyright \u00a9 YEAR AUTHOR. All rights reserved.` and then `Title: TITLE`. if there are contributors, add `Contributors:` and put each one on its own line like `- NAME \u2014 ROLE`, in the same order they came in. with `--output`, it should write the exact same text to the file and not print anything. if the metadata is bad, can't be read, or isn't there, it should exit with 2, say something on stderr starting with `Error:`, and print nothing to stdout."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_field_and_contributor_validation",
+      "id": "test_field_and_contributor_validation",
+      "quote": "could you make a little command line thing called `copyright.py`? i want to run it like `python copyright.py METADATA_JSON [--output OUTPUT_FILE]`. it should read a UTF-8 JSON thing where `title` and `author` are strings that aren't empty, and `year` is a whole number from 1 to 9999. it could also have a `contributors` list, and each one should have a non-empty `name` and `role` that are strings.\n\nnormally it should print UTF-8 text with a newline at the end, exactly like this: `Copyright \u00a9 YEAR AUTHOR. All rights reserved.` and then `Title: TITLE`. if there are contributors, add `Contributors:` and put each one on its own line like `- NAME \u2014 ROLE`, in the same order they came in. with `--output`, it should write the exact same text to the file and not print anything. if the metadata is bad, can't be read, or isn't there, it should exit with 2, say something on stderr starting with `Error:`, and print nothing to stdout."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_every_text_field_rejects_cr_lf",
+      "id": "test_every_text_field_rejects_cr_lf",
+      "quote": "could you make a little command line thing called `copyright.py`? i want to run it like `python copyright.py METADATA_JSON [--output OUTPUT_FILE]`. it should read a UTF-8 JSON thing where `title` and `author` are strings that aren't empty, and `year` is a whole number from 1 to 9999. it could also have a `contributors` list, and each one should have a non-empty `name` and `role` that are strings.\n\nnormally it should print UTF-8 text with a newline at the end, exactly like this: `Copyright \u00a9 YEAR AUTHOR. All rights reserved.` and then `Title: TITLE`. if there are contributors, add `Contributors:` and put each one on its own line like `- NAME \u2014 ROLE`, in the same order they came in. with `--output`, it should write the exact same text to the file and not print anything. if the metadata is bad, can't be read, or isn't there, it should exit with 2, say something on stderr starting with `Error:`, and print nothing to stdout."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_read_write_and_argument_errors",
+      "id": "test_read_write_and_argument_errors",
+      "quote": "could you make a little command line thing called `copyright.py`? i want to run it like `python copyright.py METADATA_JSON [--output OUTPUT_FILE]`. it should read a UTF-8 JSON thing where `title` and `author` are strings that aren't empty, and `year` is a whole number from 1 to 9999. it could also have a `contributors` list, and each one should have a non-empty `name` and `role` that are strings.\n\nnormally it should print UTF-8 text with a newline at the end, exactly like this: `Copyright \u00a9 YEAR AUTHOR. All rights reserved.` and then `Title: TITLE`. if there are contributors, add `Contributors:` and put each one on its own line like `- NAME \u2014 ROLE`, in the same order they came in. with `--output`, it should write the exact same text to the file and not print anything. if the metadata is bad, can't be read, or isn't there, it should exit with 2, say something on stderr starting with `Error:`, and print nothing to stdout."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "copyright.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "return \"\\n\".join(lines)",
+      "before": "return \"\\n\".join(lines) + \"\\n\"",
+      "expected": "UNSOLVED",
+      "file": "copyright.py",
+      "id": "missing-final-newline",
+      "kind": "replace",
+      "target": "test_exact_unicode_notice_order_and_file_output"
+    },
+    {
+      "after": "if False and any(break_char in value for break_char in LINE_BREAKS):",
+      "before": "if any(break_char in value for break_char in LINE_BREAKS):",
+      "expected": "UNSOLVED",
+      "file": "copyright.py",
+      "id": "line-injection-accepted",
+      "kind": "replace",
+      "target": "test_every_text_field_rejects_cr_lf"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 364,
+      "role": "evaluator",
+      "sha256": "7ab43888565e1955d1b59d80c2a3de002c76d3bdfbbc28ba0b070785fd6e3414"
+    },
+    "evaluator/check.py": {
+      "bytes": 2474,
+      "role": "evaluator",
+      "sha256": "787f5e9771c77d723d1d6dca7975352c79a287719c492667b2e36847a829600c"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 4883,
+      "role": "evaluator",
+      "sha256": "092ddee59bd1b35b19d9f7244362f6cd816067560a9d1aa1130754efa1fcb030"
+    },
+    "public/task.txt": {
+      "bytes": 1214,
+      "role": "instruction",
+      "sha256": "eee25417819d9a4a0c8c2acbd4346ef44a6a73aed925454e61aa79c749740ce6"
+    },
+    "reference/copyright.py": {
+      "bytes": 5303,
+      "role": "reference",
+      "sha256": "7c88d521586aa09b1d147d7703e09a655588b064b33e5395fd2716a99b65d2b1"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-36a487f9d370859f659a",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native Python task: copyright.py"
+}

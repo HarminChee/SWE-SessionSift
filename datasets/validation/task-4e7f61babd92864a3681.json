@@ -1,4 +1,11 @@
 {
+  "consumer_revalidation": {
+    "actual_new_native_and_cold_controls_passed": true,
+    "old_package_binding": "2bc723f58e0000f663291ef849788be7d7bbd82f5f45c5285db0d7034d18008c",
+    "old_receipts_not_relabelled": true,
+    "reason": "Whitespace-equivalent controls now keep an interpreter hashbang on the first line.",
+    "source_reference_evaluator_and_control_expectations_unchanged": true
+  },
   "controls": [
     {
       "criteria": {
@@ -417,22 +424,20 @@
   },
   "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
   "framework_binding": {
-    "framework_sha256": "a5598c24d5fe6569d440b271f8328c29643bed3b3eb2d7aa92839a41dadc3f26",
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
     "id": "builtin/native-v1",
     "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
     "version": "0.3.0"
   },
   "model_calls": 0,
-  "package_binding": "2bc723f58e0000f663291ef849788be7d7bbd82f5f45c5285db0d7034d18008c",
+  "package_binding": "ef5ac18abcc6a864573a93a9583e3651aa9f50880936aaf5d829abbc3bced853",
   "package_id": "task-4e7f61babd92864a3681",
   "portability": {
     "actual_candidate_write_verified": true,
     "actual_hidden_host_file_read_denied": true,
     "author_workspace_access_attempts": 0,
-    "author_workspace_access_guard_installed": true,
     "isolated_python_startup": true,
-    "separate_installed_wheel_environment": true,
-    "wheel_sha256": "e68fc0438a95e6c61257692aeca4f9e113e9fb6bc09da29273871c1afe890128"
+    "separate_installed_wheel_environment": true
   },
   "privacy_review": {
     "all_selected_files_utf8": true,

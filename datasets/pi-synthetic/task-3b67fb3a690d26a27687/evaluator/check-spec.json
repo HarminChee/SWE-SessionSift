@@ -1,0 +1,13 @@
+{
+  "check_ids": [
+    "test_exact_markdown_defaults_and_record_count",
+    "test_public_api_normalizes_without_sorting_or_mutation",
+    "test_invalid_shapes_fields_and_explicit_nulls",
+    "test_exact_arg_message_and_read_errors"
+  ],
+  "dependencies": [],
+  "required_outputs": [
+    "checklist.py"
+  ],
+  "test_class": "TestChecklist"
+}

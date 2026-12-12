@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_order_fields_status",
+      "id": "test_order_fields_status",
+      "quote": "Sorry if this is a silly question, but I\u2019m new to Python and trying to make a small homework planner. Could you help me create a Python file named `planner.py` that I can run like this: `python planner.py INPUT.csv [--today YYYY-MM-DD]`? I need INPUT.csv to be required, while `--today` is optional and should use my computer\u2019s local date when I leave it out. The file should be UTF-8 CSV data with `title`, `due_date`, and `class` headers, and I\u2019d like the results printed in date order as a JSON list showing whether each item is overdue, due today, or upcoming. Can you build that for me?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_blank_rows_numbered",
+      "id": "test_blank_rows_numbered",
+      "quote": "Sorry if this is a silly question, but I\u2019m new to Python and trying to make a small homework planner. Could you help me create a Python file named `planner.py` that I can run like this: `python planner.py INPUT.csv [--today YYYY-MM-DD]`? I need INPUT.csv to be required, while `--today` is optional and should use my computer\u2019s local date when I leave it out. The file should be UTF-8 CSV data with `title`, `due_date`, and `class` headers, and I\u2019d like the results printed in date order as a JSON list showing whether each item is overdue, due today, or upcoming. Can you build that for me?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_dates_and_headers",
+      "id": "test_dates_and_headers",
+      "quote": "Sorry if this is a silly question, but I\u2019m new to Python and trying to make a small homework planner. Could you help me create a Python file named `planner.py` that I can run like this: `python planner.py INPUT.csv [--today YYYY-MM-DD]`? I need INPUT.csv to be required, while `--today` is optional and should use my computer\u2019s local date when I leave it out. The file should be UTF-8 CSV data with `title`, `due_date`, and `class` headers, and I\u2019d like the results printed in date order as a JSON list showing whether each item is overdue, due today, or upcoming. Can you build that for me?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_local_date_empty_and_optional_notes",
+      "id": "test_local_date_empty_and_optional_notes",
+      "quote": "Sorry if this is a silly question, but I\u2019m new to Python and trying to make a small homework planner. Could you help me create a Python file named `planner.py` that I can run like this: `python planner.py INPUT.csv [--today YYYY-MM-DD]`? I need INPUT.csv to be required, while `--today` is optional and should use my computer\u2019s local date when I leave it out. The file should be UTF-8 CSV data with `title`, `due_date`, and `class` headers, and I\u2019d like the results printed in date order as a JSON list showing whether each item is overdue, due today, or upcoming. Can you build that for me?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_csv_quotes_and_io",
+      "id": "test_csv_quotes_and_io",
+      "quote": "Sorry if this is a silly question, but I\u2019m new to Python and trying to make a small homework planner. Could you help me create a Python file named `planner.py` that I can run like this: `python planner.py INPUT.csv [--today YYYY-MM-DD]`? I need INPUT.csv to be required, while `--today` is optional and should use my computer\u2019s local date when I leave it out. The file should be UTF-8 CSV data with `title`, `due_date`, and `class` headers, and I\u2019d like the results printed in date order as a JSON list showing whether each item is overdue, due today, or upcoming. Can you build that for me?"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "planner.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "return (item[\"due_date\"], item[\"_title_key\"], item[\"_class_key\"])",
+      "before": "return (item[\"due_date\"], item[\"_class_key\"], item[\"_title_key\"])",
+      "expected": "UNSOLVED",
+      "file": "planner.py",
+      "id": "wrong-class-title-tie-order",
+      "kind": "replace",
+      "target": "test_order_fields_status"
+    },
+    {
+      "after": "klass = row.get(\"class\", \"\").strip()",
+      "before": "klass = field(row, \"class\", row_number, path)",
+      "expected": "UNSOLVED",
+      "file": "planner.py",
+      "id": "blank-class-accepted",
+      "kind": "replace",
+      "target": "test_blank_rows_numbered"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 295,
+      "role": "evaluator",
+      "sha256": "adcd75802a8efa99a8a8ab6ce306b2c43584f305b7087ead92cb7dfc741652a1"
+    },
+    "evaluator/check.py": {
+      "bytes": 2474,
+      "role": "evaluator",
+      "sha256": "787f5e9771c77d723d1d6dca7975352c79a287719c492667b2e36847a829600c"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 4853,
+      "role": "evaluator",
+      "sha256": "fde72935d7f63f4aa45da9abbeabbf15189e608a729d20b8d601a06dad665390"
+    },
+    "public/task.txt": {
+      "bytes": 3181,
+      "role": "instruction",
+      "sha256": "70ea721c51552697902968e19c0d26ae52985baf382ab1cacea7330893f06346"
+    },
+    "reference/planner.py": {
+      "bytes": 8898,
+      "role": "reference",
+      "sha256": "9f20c307926e6e194aead7343560b43d6f076cb81fd31faaafae60b1bcb82a51"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-4b1bba72d6440ce5d24d",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native Python task: planner.py"
+}

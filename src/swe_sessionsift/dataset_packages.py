@@ -261,7 +261,12 @@ class Package:
             value = files[name]
             raw = assets.bytes_of(value).decode("utf-8")
             if control["kind"] == "whitespace":
-                raw = "\n" + raw
+                if raw.startswith("#!"):
+                    first, newline, rest = raw.partition("\n")
+                    require(bool(newline), "A shebang-only file has no implementation to vary")
+                    raw = first + newline + "\n" + rest
+                else:
+                    raw = "\n" + raw
             else:
                 require(
                     raw.count(control["before"]) == 1, "Control must replace one exact occurrence"

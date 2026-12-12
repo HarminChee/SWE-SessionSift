@@ -1,0 +1,20 @@
+{
+  "check_ids": [
+    "test_csv_quotes_reordered_headers_and_stdin",
+    "test_text_output_exact_cutoff_and_fraction",
+    "test_exact_help_and_argument_failures",
+    "test_strict_csv_headers_and_malformed_quotes",
+    "test_each_record_validated_duplicates_and_decimal_lengths"
+  ],
+  "dependencies": [],
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "insect-finder.js"
+  ],
+  "test_class": "TestInsect"
+}

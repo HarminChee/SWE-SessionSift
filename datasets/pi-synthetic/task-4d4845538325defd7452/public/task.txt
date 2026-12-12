@@ -1,0 +1,68 @@
+Hi! Sorry if this is a basic question—I’m still pretty new to coding. Could you make a Node.js program in a file named `insect-finder.js` that reads insect sightings from a CSV and finds the larger ones? I’d like to be able to change the cutoff, and it should work with `node insect-finder.js <input.csv|-> [--min-mm NUMBER] [--format json|text]`. The input could be either a file or standard input. Please show the largest ones first, with an option to print the results as JSON or plain text.
+
+--- Additional supplied source clarification 1 ---
+Sorry if I wasn’t clear. Could you make it so that bad input or bad arguments exit with status `1`, not `2`? In that case, please only print a message that starts with `Error:` to stderr, without usage text or a stack trace. I also don’t want the shorter `-m` and `-f` options—only `--min-mm` and `--format` should work. Please reject any other options.
+
+--- Additional supplied source clarification 2 ---
+Thanks, that’s much closer! Sorry if I wasn’t clear before. When I leave out the CSV path, I need the error message to contain exactly `Missing input CSV path`, rather than saying that an input file is missing. Also, I don’t want `-h` to work—only the standalone `--help` option should be accepted.
+
+--- Additional supplied source clarification 3 ---
+Sorry if I wasn’t clear again. Could you capitalize that wording too? If the program sees an option it doesn’t know, the error message needs to contain exactly `Unknown option`, with a capital U. It should still exit with status `1` and print nothing to stdout. Also, please make sure something like `--unknown` is reported as an unknown option before checking whether the input path was left out.
+
+--- Additional supplied source clarification 4 ---
+Sorry if I wasn’t clear. Could you change the wording to exactly `--min-mm requires a value`? It should appear in the `Error:` message when the option is last or its value is otherwise missing. I’d also like zero to be accepted as the cutoff, but negative, nonnumeric, and non-finite values should be rejected with an error containing `Invalid --min-mm value`.
+
+--- Additional supplied source clarification 5 ---
+Sorry, I should’ve explained that better. If the format isn’t `json` or `text`, could the error contain exactly `Unsupported format`? It should still go to stderr as an `Error:` message, exit with status `1`, and print nothing to stdout. Also, if the value after `--min-mm` looks like another option, please treat it as a missing value and show `--min-mm requires a value` there too. Thank you!
+
+--- Additional supplied source clarification 6 ---
+Sorry, I should’ve explained that better. I meant for JSON to be used when I leave out `--format`. In that case, it should print nicely formatted JSON with a newline at the end, even if none of the sightings are large enough. The main keys need to be exactly `threshold_mm`, `matches`, and `excluded_count`, in that order. Each matching sighting should have only `id`, `name`, and `length_mm`, in that order, and the values for `threshold_mm` and `length_mm` should be numbers instead of text. If nothing matches, `matches` should be `[]`, and `excluded_count` should include all the records from the input.
+
+--- Additional supplied source clarification 7 ---
+Thanks for catching that. I did mean `excluded_count` should count only the records that didn’t meet the cutoff, not every record in the file. For example, if two sightings are read and only one is large enough, it should be `1`. Also, all IDs in the JSON need to be strings, even when an ID in the CSV looks like a number.
+
+Could you please fix `--help` too? It should exit with status `0`, write nothing to stderr, and print exactly this to stdout, with a final newline:
+
+`Usage: node insect-finder.js <input.csv|-> [--min-mm NUMBER] [--format json|text]`
+
+After that, it should add one blank line, followed by:
+
+`Find insects whose body length is at least a threshold (default: 10 mm).`
+
+There shouldn’t be an extra Options section. I’m also still seeing some invalid-CSV cases and cases where the CSV columns are in a different order or some values are quoted fail. I’ll check those after the help output and counts are fixed.
+
+--- Additional supplied source clarification 8 ---
+Oh no, sorry, I wrote that test incorrectly—the header should be `id,name,length_mm`. With `A,Thing,3`, the program should accept that and treat 3 mm as a valid record, but leave it out because the default cutoff is 10.
+
+The important part is that the CSV headings need to match strictly. It must have exactly `id`, `name`, and `length_mm`, once each, but they can be in any order. If a required heading is missing or there’s an extra one, it should fail with an error containing `exactly id, name, and length_mm`.
+
+Could you also stop it from guessing whether the file uses semicolons, tabs, or pipes? It should only read comma-separated CSV. Normal comma CSV quoting still needs to work, including names with commas and doubled quotes inside quoted values. Sorry for the confusion!
+
+--- Additional supplied source clarification 9 ---
+Sorry, I should’ve been clearer. If a row has a problem, the program should stop with an error instead of quietly skipping it. A blank ID should show an `Error:` message containing `ID must not be blank`, and a blank name should contain `name must not be blank`. Could you please still check the rest of the rows too, so a bad value later on is reported instead of being missed?
+
+--- Additional supplied source clarification 10 ---
+Sorry if I wasn’t clear before, but could you make duplicate IDs an error too? If the same ID appears more than once, please exit with status `1`, print nothing to stdout, and make sure the error sent to stderr includes `Duplicate ID`.
+
+Also, `length_mm` should only allow a non-negative decimal number, although scientific notation is okay. Please reject values with an `mm` or `cm` suffix instead of trying to interpret them. The error should still contain `Invalid length_mm` for bad values, including negative, nonnumeric, infinite, and other non-finite values.
+
+It’s okay if blank lines are ignored, and the line numbers don’t have to be physical—that’s fine.
+
+--- Additional supplied source clarification 11 ---
+Sorry, I forgot to explain how the text output should look. With `--format text`, could you make the output match this exactly, with a final newline:
+
+`Threshold: NUMBER mm`  
+`Found: COUNT`  
+`ID | Name | Length (mm)`
+
+Then add one line for each match like this:
+
+`ID | Name | LENGTH`
+
+Finally, add:
+
+`Excluded: COUNT`
+
+Please sort the matches by length from largest to smallest, and sort by ID alphabetically when the lengths are the same. If a number has no fractional part, please don’t add an unnecessary `.0`—for example, if the cutoff is entered as `12.0`, it should show `Threshold: 12 mm`.
+
+There shouldn’t be any location, alignment padding, or extra columns in the text output. Also, could you make sure a record whose length is exactly the cutoff is included?

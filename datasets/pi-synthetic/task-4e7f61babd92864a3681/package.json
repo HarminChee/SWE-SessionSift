@@ -115,7 +115,7 @@
     }
   },
   "framework": {
-    "framework_sha256": "a5598c24d5fe6569d440b271f8328c29643bed3b3eb2d7aa92839a41dadc3f26",
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
     "id": "builtin/native-v1",
     "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
     "version": "0.3.0"

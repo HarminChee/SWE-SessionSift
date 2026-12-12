@@ -14,6 +14,9 @@ repository revision accompanying the package; changing the implementation
 requires an explicit new package validation, not editing an old expected hash.
 Git preserves dataset file bytes without line-ending conversion. Do not
 normalize a package's text after calibration: its hashes bind the exact bytes.
+Original request text can contain meaningful Markdown line breaks, and
+source-bound test projections preserve separator lines. Their scoped Git
+whitespace rules do not alter the framework code's formatting checks.
 
 ## Prepare and check
 
@@ -30,6 +33,26 @@ For the Node 22 Linux/amd64 profile:
 ```sh
 docker pull --platform linux/amd64 docker.io/library/node@sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e
 ```
+
+For Python-only packages, the exact official Python 3.12.10 image is:
+
+```sh
+docker pull --platform linux/amd64 docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4
+```
+
+Some Node tasks use a Python test harness. Their official full Node image
+contains Node 22.23.3 and Python 3.11.2, both checked through actual non-root
+entrypoints:
+
+```sh
+docker pull --platform linux/amd64 docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee
+```
+
+Select the image recorded in the individual package, not an arbitrary image
+from this list. The harness language does not change the requested program
+language. A Python-harness package can still require a Node.js deliverable.
+Retained source clarifications remain explicit; these profiles do not claim
+to replay the historical initial-only interaction.
 
 Use an actual package directory in place of `PACKAGE`:
 

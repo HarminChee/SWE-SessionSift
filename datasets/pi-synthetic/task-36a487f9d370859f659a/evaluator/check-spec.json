@@ -1,0 +1,14 @@
+{
+  "check_ids": [
+    "test_exact_unicode_notice_order_and_file_output",
+    "test_year_boundaries_and_empty_contributors",
+    "test_field_and_contributor_validation",
+    "test_every_text_field_rejects_cr_lf",
+    "test_read_write_and_argument_errors"
+  ],
+  "dependencies": [],
+  "required_outputs": [
+    "copyright.py"
+  ],
+  "test_class": "TestCopyright"
+}

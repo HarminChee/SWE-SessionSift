@@ -1,0 +1,14 @@
+{
+  "check_ids": [
+    "test_order_fields_status",
+    "test_blank_rows_numbered",
+    "test_dates_and_headers",
+    "test_local_date_empty_and_optional_notes",
+    "test_csv_quotes_and_io"
+  ],
+  "dependencies": [],
+  "required_outputs": [
+    "planner.py"
+  ],
+  "test_class": "TestPlanner"
+}

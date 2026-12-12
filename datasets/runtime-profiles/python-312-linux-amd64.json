@@ -1,0 +1,11 @@
+{
+  "schema": "sessionsift.dataset-runtime/v1",
+  "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+  "platform": "linux/amd64",
+  "python": "3.12.10",
+  "optional_bundled_pytest": "9.1.1",
+  "source": "https://hub.docker.com/v2/repositories/library/python/tags/3.12.10-slim-bookworm",
+  "setup_requires_network": true,
+  "evaluation_network": "none",
+  "dependency_policy": "Each package includes the exact required pure-Python wheels with verified upstream SHA-256 and retained licenses. Evaluation does not install or download dependencies."
+}

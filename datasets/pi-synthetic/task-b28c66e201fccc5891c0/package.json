@@ -1,0 +1,123 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_formula_text_and_json",
+      "id": "test_formula_text_and_json",
+      "quote": "Hi! Thanks so much for helping with this. Whenever you have time, could you please create a file named `bedding-calculator.js` and run it with `node bedding-calculator.js`? I\u2019d like it to be a small command-line calculator for mattress sheets using metric measurements, with an option for how much extra fabric to leave around the mattress.\n\nPlease require `--width-cm <number>`, `--length-cm <number>`, and `--thickness-cm <number>` for the mattress height. The optional settings should be `--ease-percent <number>` and `--output json|text`; the ease should default to 5, the output should default to text, and each option should only be allowed once.\n\nFor text output, please print exactly these two lines followed by a newline: `Fitted sheet: <width> x <length> cm` and `Flat sheet: <width> x <length> cm`. For JSON output, please pretty-print it with two-space indentation and include only the `fittedSheet` and `flatSheet` objects, with numeric `widthCm` and `lengthCm` fields in each one.\n\nFinally, running `node bedding-calculator.js --help` should print exactly `Usage: node bedding-calculator.js --width-cm <number> --length-cm <number> --thickness-cm <number> [--ease-percent <number>] [--output json|text]` followed by a newline. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_hundredth_rounding",
+      "id": "test_hundredth_rounding",
+      "quote": "Hi! Thanks so much for helping with this. Whenever you have time, could you please create a file named `bedding-calculator.js` and run it with `node bedding-calculator.js`? I\u2019d like it to be a small command-line calculator for mattress sheets using metric measurements, with an option for how much extra fabric to leave around the mattress.\n\nPlease require `--width-cm <number>`, `--length-cm <number>`, and `--thickness-cm <number>` for the mattress height. The optional settings should be `--ease-percent <number>` and `--output json|text`; the ease should default to 5, the output should default to text, and each option should only be allowed once.\n\nFor text output, please print exactly these two lines followed by a newline: `Fitted sheet: <width> x <length> cm` and `Flat sheet: <width> x <length> cm`. For JSON output, please pretty-print it with two-space indentation and include only the `fittedSheet` and `flatSheet` objects, with numeric `widthCm` and `lengthCm` fields in each one.\n\nFinally, running `node bedding-calculator.js --help` should print exactly `Usage: node bedding-calculator.js --width-cm <number> --length-cm <number> --thickness-cm <number> [--ease-percent <number>] [--output json|text]` followed by a newline. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_help_and_repeated_options",
+      "id": "test_help_and_repeated_options",
+      "quote": "Hi! Thanks so much for helping with this. Whenever you have time, could you please create a file named `bedding-calculator.js` and run it with `node bedding-calculator.js`? I\u2019d like it to be a small command-line calculator for mattress sheets using metric measurements, with an option for how much extra fabric to leave around the mattress.\n\nPlease require `--width-cm <number>`, `--length-cm <number>`, and `--thickness-cm <number>` for the mattress height. The optional settings should be `--ease-percent <number>` and `--output json|text`; the ease should default to 5, the output should default to text, and each option should only be allowed once.\n\nFor text output, please print exactly these two lines followed by a newline: `Fitted sheet: <width> x <length> cm` and `Flat sheet: <width> x <length> cm`. For JSON output, please pretty-print it with two-space indentation and include only the `fittedSheet` and `flatSheet` objects, with numeric `widthCm` and `lengthCm` fields in each one.\n\nFinally, running `node bedding-calculator.js --help` should print exactly `Usage: node bedding-calculator.js --width-cm <number> --length-cm <number> --thickness-cm <number> [--ease-percent <number>] [--output json|text]` followed by a newline. Thank you very much!"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_numeric_validation_and_required_arguments",
+      "id": "test_numeric_validation_and_required_arguments",
+      "quote": "Hi! Thanks so much for helping with this. Whenever you have time, could you please create a file named `bedding-calculator.js` and run it with `node bedding-calculator.js`? I\u2019d like it to be a small command-line calculator for mattress sheets using metric measurements, with an option for how much extra fabric to leave around the mattress.\n\nPlease require `--width-cm <number>`, `--length-cm <number>`, and `--thickness-cm <number>` for the mattress height. The optional settings should be `--ease-percent <number>` and `--output json|text`; the ease should default to 5, the output should default to text, and each option should only be allowed once.\n\nFor text output, please print exactly these two lines followed by a newline: `Fitted sheet: <width> x <length> cm` and `Flat sheet: <width> x <length> cm`. For JSON output, please pretty-print it with two-space indentation and include only the `fittedSheet` and `flatSheet` objects, with numeric `widthCm` and `lengthCm` fields in each one.\n\nFinally, running `node bedding-calculator.js --help` should print exactly `Usage: node bedding-calculator.js --width-cm <number> --length-cm <number> --thickness-cm <number> [--ease-percent <number>] [--output json|text]` followed by a newline. Thank you very much!"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "bedding-calculator.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "round(widthCm + 2 * thicknessCm + easeCm)",
+      "before": "round(widthCm + 2 * (thicknessCm + easeCm))",
+      "expected": "UNSOLVED",
+      "file": "bedding-calculator.js",
+      "id": "one-sided-fitted-allowance",
+      "kind": "replace",
+      "target": "test_formula_text_and_json"
+    },
+    {
+      "after": "value < 0 || value > 101",
+      "before": "value < 0 || value > 100",
+      "expected": "UNSOLVED",
+      "file": "bedding-calculator.js",
+      "id": "ease-101-accepted",
+      "kind": "replace",
+      "target": "test_numeric_validation_and_required_arguments"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 369,
+      "role": "evaluator",
+      "sha256": "cc0116e51ccb861e53239fa03e2c1ba44cbb7d0b2a19540369ed09b09f7d8129"
+    },
+    "evaluator/check.py": {
+      "bytes": 2778,
+      "role": "evaluator",
+      "sha256": "f295509fc5e08a15facb2b1a81b030f1e0375c41cbf71c6838b34107a1efec5f"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 4659,
+      "role": "evaluator",
+      "sha256": "7d766caeddc5c3cf28903e733f596abdeb1d5a6485128a5f85441dc816a05483"
+    },
+    "public/task.txt": {
+      "bytes": 4153,
+      "role": "instruction",
+      "sha256": "4d6ea22c9216bce1538fbf8fb8cd5f06f939af3dc18f962a6874922a45478833"
+    },
+    "reference/bedding-calculator.js": {
+      "bytes": 4878,
+      "role": "reference",
+      "sha256": "2760cf581c56eb3589b65179ae2bed0e7e742c72158b025825568a83ec56cbfb"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-b28c66e201fccc5891c0",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: bedding-calculator.js"
+}

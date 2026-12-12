@@ -1,0 +1,17 @@
+Sorry if this is a silly question, but I’m new to Python and trying to make a small homework planner. Could you help me create a Python file named `planner.py` that I can run like this: `python planner.py INPUT.csv [--today YYYY-MM-DD]`? I need INPUT.csv to be required, while `--today` is optional and should use my computer’s local date when I leave it out. The file should be UTF-8 CSV data with `title`, `due_date`, and `class` headers, and I’d like the results printed in date order as a JSON list showing whether each item is overdue, due today, or upcoming. Can you build that for me?
+
+--- Additional supplied source clarification 1 ---
+Sorry, I’m still learning Python, but I noticed a few things need changing. A blank `class` should also be rejected instead of being turned into an empty string. For any bad input, can you print a short error to stderr, make sure nothing is printed as JSON to stdout, and exit with status 2? Also, if a required value is blank, please include the actual CSV row number—the header counts as row 1. For example, the error for the second row should include both `row 2` and `must not be blank`. Could you update those checks and run the tests again?
+
+--- Additional supplied source clarification 2 ---
+That’s closer, thank you. Sorry if I’m being picky, but could you make the two error messages a little easier to check? For a CSV date that can’t exist, like `2025-02-30`, the message needs to include both `invalid due_date` and the exact value `2025-02-30`. For a bad `--today` value, the message needs to start with `argument --today:` and also include `YYYY-MM-DD`. Also, could a completely blank row after the header count as row 2 and be rejected with `must not be blank`, instead of being skipped? I’m still getting used to all these rules, so thank you for helping.
+
+--- Additional supplied source clarification 3 ---
+Sorry if I’m being picky, but I need the missing-column error to use this exact text: `missing required CSV column(s): class`. If `class` is missing, that exact wording needs to appear in the error.
+
+Could you also fix the sorting? When two items have the same due date, please compare their class names without regard to case first, and then compare the titles without regard to case. I don’t want the titles compared before the class names in that situation.
+
+One more thing: each JSON object should contain exactly `title`, `due_date`, `class`, `notes`, `status`, and `days_until_due`, in that order. If the optional `notes` column is missing, please put an empty string in the notes field. Thank you for helping!
+
+--- Additional supplied source clarification 4 ---
+Great, that all sounds much better! Sorry if this sounds like another small detail, but could you make the JSON array easier to read by printing it with two spaces for each indent level? Please also make sure there is a newline at the end of what’s printed. Unicode characters, like `Café`, should show up directly instead of appearing as `\u` escape sequences. And if the CSV only has the required headings, I think the output should be exactly `[]` followed by a newline. Could you check those things and let me know?

@@ -210,6 +210,21 @@ class DatasetPackageTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             Package(self.root)
 
+    def test_whitespace_equivalent_preserves_the_hashbang_position(self):
+        path = self.root / "reference" / "example.py"
+        raw = b"#!/usr/bin/env node\r\nmodule.exports = 42;\r\n"
+        path.write_bytes(raw)
+        self.manifest["files"]["reference/example.py"].update(
+            bytes=len(raw), sha256=byte_digest(raw)
+        )
+        self.save()
+        package = Package(self.root)
+        result = package.control_files(self.manifest["controls"][1])
+        self.assertEqual(
+            assets.bytes_of(result["example.py"]),
+            b"#!/usr/bin/env node\r\n\nmodule.exports = 42;\r\n",
+        )
+
     def test_shared_evaluator_and_aggregate_are_used(self):
         package = Package(self.root)
         submitted = {"example.py": assets.blob("def example():\n    return 43\n")}

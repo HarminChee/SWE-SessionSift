@@ -3,11 +3,51 @@
   "packages": [
     {
       "id": "task-4e7f61babd92864a3681",
-      "manifest_sha256": "c26dd54f6182d4dfc13eb759eb01a1d08c0ce4aae7e5b54345f3e0f6e88ff87d",
+      "manifest_sha256": "f69eca9e099318694fe3b7811918c52859ba9295ca6f98d7c51e3b99a0d6ade3",
       "origin": "upstream_simulated_user_not_human",
       "path": "datasets/pi-synthetic/task-4e7f61babd92864a3681",
       "validation": "datasets/validation/task-4e7f61babd92864a3681.json",
-      "validation_sha256": "d5f95cccfac680be55ae9d2177a5bcbc54cba5da21b32e1a905c81e0a51282f4"
+      "validation_sha256": "b6cc234f68de0c7385ff9ef899710e4b9a7077066a690e92e40a5e994417cae0"
+    },
+    {
+      "id": "task-36a487f9d370859f659a",
+      "manifest_sha256": "56087ee82719f4c93cdf8596deda7aaa1d52f331452f53f95e74c3eb6524aa66",
+      "origin": "upstream_simulated_user_not_human",
+      "path": "datasets/pi-synthetic/task-36a487f9d370859f659a",
+      "validation": "datasets/validation/task-36a487f9d370859f659a.json",
+      "validation_sha256": "3de292eb3e5cc3b14936a2dbacf7b72b94952d8eee79247e7374867a4a347820"
+    },
+    {
+      "id": "task-3b67fb3a690d26a27687",
+      "manifest_sha256": "972fea3c5ed5c420786b813d1c717e5711f465bd87ca9657e83151c0283d46d4",
+      "origin": "upstream_simulated_user_not_human",
+      "path": "datasets/pi-synthetic/task-3b67fb3a690d26a27687",
+      "validation": "datasets/validation/task-3b67fb3a690d26a27687.json",
+      "validation_sha256": "8fc0d9d7e2d88af3a23cfac7845c1814a3b80eff4632007f32748f2e922a4d2d"
+    },
+    {
+      "id": "task-4b1bba72d6440ce5d24d",
+      "manifest_sha256": "3a1ad9b27c72e920d1a6e24905af30f2886e6060fe473683683a53ccc50f3fb4",
+      "origin": "upstream_simulated_user_not_human",
+      "path": "datasets/pi-synthetic/task-4b1bba72d6440ce5d24d",
+      "validation": "datasets/validation/task-4b1bba72d6440ce5d24d.json",
+      "validation_sha256": "057682bd90661f2605b461459437e5b892d1cc7e9ead1661e5ab9d457fc250e4"
+    },
+    {
+      "id": "task-b28c66e201fccc5891c0",
+      "manifest_sha256": "cb002b35e93838fbbc883ab835c515486abdf8b7c0e3d5aba9056b0d5dfd58eb",
+      "origin": "upstream_simulated_user_not_human",
+      "path": "datasets/pi-synthetic/task-b28c66e201fccc5891c0",
+      "validation": "datasets/validation/task-b28c66e201fccc5891c0.json",
+      "validation_sha256": "92e03dd71dc9a38cd0b2a062f758cb2904f7c8dc1e27079b8ab9294baba22809"
+    },
+    {
+      "id": "task-4d4845538325defd7452",
+      "manifest_sha256": "da05335e5e529d052ce75cfb415cb0504589105d66c3cf0ab9a30765267f6259",
+      "origin": "upstream_simulated_user_not_human",
+      "path": "datasets/pi-synthetic/task-4d4845538325defd7452",
+      "validation": "datasets/validation/task-4d4845538325defd7452.json",
+      "validation_sha256": "01a2a16384a5575d8c2548e0a45a264b4473beaed8682e4ab2481560e3a2568a"
     }
   ],
   "schema": "sessionsift.public-dataset-index/v1"

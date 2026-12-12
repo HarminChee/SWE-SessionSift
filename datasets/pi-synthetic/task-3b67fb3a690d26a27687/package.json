@@ -1,0 +1,123 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_exact_markdown_defaults_and_record_count",
+      "id": "test_exact_markdown_defaults_and_record_count",
+      "quote": "make checklist.py run with python checklist.py INPUT.json only 1 arg stdlib only. load camping gear json. require nonempty string trip_name positive int nights nonempty items list. each item needs name optional category quantity packed. stdout exact packed vs unpacked markdown. expose load_checklist render_markdown main returns exit code. default text category other quantity 1 packed false. reject bad data quietly status 2"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_public_api_normalizes_without_sorting_or_mutation",
+      "id": "test_public_api_normalizes_without_sorting_or_mutation",
+      "quote": "make checklist.py run with python checklist.py INPUT.json only 1 arg stdlib only. load camping gear json. require nonempty string trip_name positive int nights nonempty items list. each item needs name optional category quantity packed. stdout exact packed vs unpacked markdown. expose load_checklist render_markdown main returns exit code. default text category other quantity 1 packed false. reject bad data quietly status 2"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_invalid_shapes_fields_and_explicit_nulls",
+      "id": "test_invalid_shapes_fields_and_explicit_nulls",
+      "quote": "make checklist.py run with python checklist.py INPUT.json only 1 arg stdlib only. load camping gear json. require nonempty string trip_name positive int nights nonempty items list. each item needs name optional category quantity packed. stdout exact packed vs unpacked markdown. expose load_checklist render_markdown main returns exit code. default text category other quantity 1 packed false. reject bad data quietly status 2"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_exact_arg_message_and_read_errors",
+      "id": "test_exact_arg_message_and_read_errors",
+      "quote": "make checklist.py run with python checklist.py INPUT.json only 1 arg stdlib only. load camping gear json. require nonempty string trip_name positive int nights nonempty items list. each item needs name optional category quantity packed. stdout exact packed vs unpacked markdown. expose load_checklist render_markdown main returns exit code. default text category other quantity 1 packed false. reject bad data quietly status 2"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "checklist.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "DEFAULT_CATEGORY = \"other\"",
+      "before": "DEFAULT_CATEGORY = \"Other\"",
+      "expected": "UNSOLVED",
+      "file": "checklist.py",
+      "id": "wrong-default-category",
+      "kind": "replace",
+      "target": "test_exact_markdown_defaults_and_record_count"
+    },
+    {
+      "after": "packed_count = sum(item[\"quantity\"] for item in items if item[\"packed\"])",
+      "before": "packed_count = sum(1 for item in items if item[\"packed\"])",
+      "expected": "UNSOLVED",
+      "file": "checklist.py",
+      "id": "quantity-counted-as-records",
+      "kind": "replace",
+      "target": "test_exact_markdown_defaults_and_record_count"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 341,
+      "role": "evaluator",
+      "sha256": "56a7b5edce432fb5aef22ceca346fbd7332dc319c8a107f5105dff37d3a2fdf2"
+    },
+    "evaluator/check.py": {
+      "bytes": 2474,
+      "role": "evaluator",
+      "sha256": "787f5e9771c77d723d1d6dca7975352c79a287719c492667b2e36847a829600c"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 4975,
+      "role": "evaluator",
+      "sha256": "fcddf98742335cf427e43000571a7a055679476a18db733dc0bdf077d8daab32"
+    },
+    "public/task.txt": {
+      "bytes": 1340,
+      "role": "instruction",
+      "sha256": "3554e635ba2b94586614007401e18c8906f56e770383b08c037e34201f60d6ba"
+    },
+    "reference/checklist.py": {
+      "bytes": 5131,
+      "role": "reference",
+      "sha256": "38c433c89f79163d32228e13b2de8ab4c3d9ec189056b64ba7d562306f17ed5d"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-3b67fb3a690d26a27687",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native Python task: checklist.py"
+}

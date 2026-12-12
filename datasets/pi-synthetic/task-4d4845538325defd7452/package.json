@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_csv_quotes_reordered_headers_and_stdin",
+      "id": "test_csv_quotes_reordered_headers_and_stdin",
+      "quote": "Hi! Sorry if this is a basic question\u2014I\u2019m still pretty new to coding. Could you make a Node.js program in a file named `insect-finder.js` that reads insect sightings from a CSV and finds the larger ones? I\u2019d like to be able to change the cutoff, and it should work with `node insect-finder.js <input.csv|-> [--min-mm NUMBER] [--format json|text]`. The input could be either a file or standard input. Please show the largest ones first, with an option to print the results as JSON or plain text."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_text_output_exact_cutoff_and_fraction",
+      "id": "test_text_output_exact_cutoff_and_fraction",
+      "quote": "Hi! Sorry if this is a basic question\u2014I\u2019m still pretty new to coding. Could you make a Node.js program in a file named `insect-finder.js` that reads insect sightings from a CSV and finds the larger ones? I\u2019d like to be able to change the cutoff, and it should work with `node insect-finder.js <input.csv|-> [--min-mm NUMBER] [--format json|text]`. The input could be either a file or standard input. Please show the largest ones first, with an option to print the results as JSON or plain text."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_exact_help_and_argument_failures",
+      "id": "test_exact_help_and_argument_failures",
+      "quote": "Hi! Sorry if this is a basic question\u2014I\u2019m still pretty new to coding. Could you make a Node.js program in a file named `insect-finder.js` that reads insect sightings from a CSV and finds the larger ones? I\u2019d like to be able to change the cutoff, and it should work with `node insect-finder.js <input.csv|-> [--min-mm NUMBER] [--format json|text]`. The input could be either a file or standard input. Please show the largest ones first, with an option to print the results as JSON or plain text."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_strict_csv_headers_and_malformed_quotes",
+      "id": "test_strict_csv_headers_and_malformed_quotes",
+      "quote": "Hi! Sorry if this is a basic question\u2014I\u2019m still pretty new to coding. Could you make a Node.js program in a file named `insect-finder.js` that reads insect sightings from a CSV and finds the larger ones? I\u2019d like to be able to change the cutoff, and it should work with `node insect-finder.js <input.csv|-> [--min-mm NUMBER] [--format json|text]`. The input could be either a file or standard input. Please show the largest ones first, with an option to print the results as JSON or plain text."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_each_record_validated_duplicates_and_decimal_lengths",
+      "id": "test_each_record_validated_duplicates_and_decimal_lengths",
+      "quote": "Hi! Sorry if this is a basic question\u2014I\u2019m still pretty new to coding. Could you make a Node.js program in a file named `insect-finder.js` that reads insect sightings from a CSV and finds the larger ones? I\u2019d like to be able to change the cutoff, and it should work with `node insect-finder.js <input.csv|-> [--min-mm NUMBER] [--format json|text]`. The input could be either a file or standard input. Please show the largest ones first, with an option to print the results as JSON or plain text."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "insect-finder.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": ".filter((record) => record.length_mm > minMm)",
+      "before": ".filter((record) => record.length_mm >= minMm)",
+      "expected": "UNSOLVED",
+      "file": "insect-finder.js",
+      "id": "cutoff-exclusive",
+      "kind": "replace",
+      "target": "test_text_output_exact_cutoff_and_fraction"
+    },
+    {
+      "after": "const cells = row.map((cell) => cell.trim().toLowerCase());",
+      "before": "const cells = row;",
+      "expected": "UNSOLVED",
+      "file": "insect-finder.js",
+      "id": "nonexact-header-accepted",
+      "kind": "replace",
+      "target": "test_strict_csv_headers_and_malformed_quotes"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 469,
+      "role": "evaluator",
+      "sha256": "a0848045f3a5589202365f07294de3ac14a7dfcf8e0bf106fec7a8cda89f68aa"
+    },
+    "evaluator/check.py": {
+      "bytes": 2778,
+      "role": "evaluator",
+      "sha256": "f295509fc5e08a15facb2b1a81b030f1e0375c41cbf71c6838b34107a1efec5f"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5921,
+      "role": "evaluator",
+      "sha256": "1011d8cc8ea1b0755d74e7f5ffea1b5818ec537bec0e114b41bb454570a28c2a"
+    },
+    "public/task.txt": {
+      "bytes": 7078,
+      "role": "instruction",
+      "sha256": "e65751c34b8a2f2b1edb39f3a141695fab5e3c2b9538426623acd6aa724d8a8a"
+    },
+    "reference/insect-finder.js": {
+      "bytes": 14171,
+      "role": "reference",
+      "sha256": "1a0934dd346a82c52455df17fa205bec1e2ab955f3ebf7b7fc59e32586f0ca74"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-4d4845538325defd7452",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: insect-finder.js"
+}

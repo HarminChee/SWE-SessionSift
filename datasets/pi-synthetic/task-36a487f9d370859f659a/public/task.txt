@@ -1,0 +1,6 @@
+could you make a little command line thing called `copyright.py`? i want to run it like `python copyright.py METADATA_JSON [--output OUTPUT_FILE]`. it should read a UTF-8 JSON thing where `title` and `author` are strings that aren't empty, and `year` is a whole number from 1 to 9999. it could also have a `contributors` list, and each one should have a non-empty `name` and `role` that are strings.
+
+normally it should print UTF-8 text with a newline at the end, exactly like this: `Copyright © YEAR AUTHOR. All rights reserved.` and then `Title: TITLE`. if there are contributors, add `Contributors:` and put each one on its own line like `- NAME — ROLE`, in the same order they came in. with `--output`, it should write the exact same text to the file and not print anything. if the metadata is bad, can't be read, or isn't there, it should exit with 2, say something on stderr starting with `Error:`, and print nothing to stdout.
+
+--- Additional supplied source clarification 1 ---
+yeah, that shouldn’t get through. can you block carriage returns and line feeds in the title, author, contributor names, and contributor roles so none of those fields can make extra lines show up? while you’re in there, `
