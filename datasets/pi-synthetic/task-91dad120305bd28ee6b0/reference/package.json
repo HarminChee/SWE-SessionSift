@@ -1,0 +1,6 @@
+{
+  "dependencies": {},
+  "scripts": {
+    "start": "node server.js"
+  }
+}

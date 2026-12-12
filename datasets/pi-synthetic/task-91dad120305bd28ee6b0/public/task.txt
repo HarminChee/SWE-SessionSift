@@ -1,0 +1,34 @@
+I need a dependency-free Node.js service built in the empty folder, with `package.json` and `server.js`. The start script must be exactly `node server.js`; bind to `127.0.0.1`, and take the port from `PORT`.
+
+Please add a JSON `GET /health` endpoint and a `GET /api/players` endpoint that returns the fixed eight-player catalog in the exact order and with the exact values I provide. I also need `POST /api/recommendations` to accept integer `availableIds`, an optional `balanced`, `safe`, or `upside` strategy, and an optional integer limit from 1 to 5. The response should be a deterministic ranked shortlist containing only eligible, undrafted players.
+
+I’ll send the precise catalog plus the response and error requirements next. Don’t invent or infer any of those details yet.
+
+--- Additional supplied source clarification 1 ---
+Those 404s are expected while the endpoint is still provisional. Don’t collapse a missing POST route into a generic 404 before it is wired up. Once routing is finalized, however, both unsupported methods and unknown routes must return JSON in exactly `{"error":{"code":"...","message":"..."}}`, with HTTP 404 and code `route_not_found`.
+
+For the recommendations endpoint, the contract is:
+- `availableIds` is required and must be an array containing only integers.
+- `strategy` is optional and must be exactly `balanced`, `safe`, or `upside`; the default is `balanced`.
+- `limit` is optional and must be an integer from 1 through 5 inclusive; the default is 3. Invalid or out-of-range values must be rejected, not clamped.
+- Process duplicate IDs once, silently ignore unknown integer IDs, and exclude drafted players.
+- Rank by descending strategy score, then ascending player ID to break ties.
+- Use these score formulas: `fantasyPoints` for balanced, `fantasyPoints + 2 * consistency` for safe, and `fantasyPoints + max(0, 25 - age)` for upside.
+- Return exactly `strategy`, `recommendations`, and `count`, with `count` equal to the array length. Every recommendation must contain exactly `id`, `name`, `position`, `team`, `fantasyPoints`, and `score`.
+- If no players are eligible, still return 200 with the selected strategy, an empty array, and count 0.
+
+Every response must have `Content-Type: application/json; charset=utf-8`. A non-object body, missing or invalid `availableIds`, unsupported strategy, or invalid limit must return 400 with code `invalid_request`. Malformed JSON must return 400 with `invalid_json`. Bodies over 65536 bytes must return 413 with `payload_too_large`. Every error message must be a nonempty, human-readable string.
+
+Here’s one useful invariant to verify: for IDs 1 through 7, the first five safe results must be `[1,96], [3,91], [2,90], [5,90], [4,88]`, while upside must be `[1,88], [2,85], [5,83], [7,83], [3,81]`. I’ll provide the exact player catalog and response examples next.
+
+--- Additional supplied source clarification 2 ---
+The empty catalog explains the missing results; there isn’t a ranking defect to patch until the data exists. Populate it with this catalog, preserving the order and fields exactly as given:
+
+`[{"id":1,"name":"Ava Brooks","position":"QB","team":"BRS","fantasyPoints":88,"consistency":4,"age":26,"drafted":false},{"id":2,"name":"Marco Ruiz","position":"WR","team":"RVR","fantasyPoints":84,"consistency":3,"age":24,"drafted":false},{"id":3,"name":"Jalen Reed","position":"RB","team":"JDS","fantasyPoints":81,"consistency":5,"age":27,"drafted":false},{"id":4,"name":"Theo Grant","position":"WR","team":"TGB","fantasyPoints":78,"consistency":5,"age":29,"drafted":false},{"id":5,"name":"Eli Stone","position":"QB","team":"EST","fantasyPoints":80,"consistency":5,"age":22,"drafted":false},{"id":6,"name":"Noah Kim","position":"WR","team":"NKM","fantasyPoints":77,"consistency":2,"age":30,"drafted":false},{"id":7,"name":"Luca Hayes","position":"RB","team":"LHY","fantasyPoints":79,"consistency":3,"age":21,"drafted":false},{"id":8,"name":"Zane Cole","position":"TE","team":"ZCT","fantasyPoints":68,"consistency":4,"age":25,"drafted":true}]`
+
+`GET /api/players` must return exactly `{"players":<that array in that order>,"count":8}`. `GET /health` is now final and must return exactly `{"status":"ok"}`.
+
+Please run checks beyond the two ranking invariants. For `availableIds: [2, 2, 8, 999, 3]`, the default balanced response should include only IDs 2 and 3, in the deterministic order defined by the contract, and the default limit of 3 should return both. Also check the case where the limit is greater than the number of eligible players: it should return every eligible player without padding or failing. I want these behaviors verified with actual checks, not inferred from reading the implementation.
+
+--- Additional supplied source clarification 3 ---
+A missing `dependencies` key isn’t the same as an explicitly empty dependency map, so don’t paper over that distinction. `package.json` needs `"dependencies": {}` exactly, while the start script must remain exactly `"start": "node server.js"`. Strip out the engine and any other provisional or optional metadata, then verify the resulting package configuration rather than assuming the shape is correct.

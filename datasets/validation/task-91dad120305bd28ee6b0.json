@@ -1,0 +1,652 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-invalid-requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-invalid-requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-invalid-requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-media-parameter-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-invalid-requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-media-parameter-case",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-invalid-requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-quoted-charset",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.js"
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.js"
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.js"
+        },
+        "players-invalid-requests": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.js"
+        },
+        "players-package-and-loopback": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.js"
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: server.js"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-invalid-requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 126, in rankings\n    eq([[r[\"id\"], r[\"score\"]] for r in got[\"recommendations\"]], expected)\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ([[1, 100], [3, 96], [5, 95], [2, 93], [4, 93]], [[1, 96], [3, 91], [2, 90], [5, 90], [4, 88]])\n"
+        }
+      },
+      "id": "wrong-safe-score",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 145, in eligible\n    eq(got[\"count\"], len(ids))\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (3, 2)\n"
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-invalid-requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "include-drafted",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 162, in sizes_routes\n    err(raw=raw, code=\"invalid_json\")\n  File \"/evaluator/native_tests.py\", line 87, in err\n    got_status, got = request(method, route, body, raw)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (None, 'utf-8')\n"
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 142, in eligible\n    status, got = request(\"POST\", \"/api/recommendations\", data)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (None, 'utf-8')\n"
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 113, in <lambda>\n    check(\"health-and-exact-catalog\", lambda: [eq(request(), (200, {\"status\": \"ok\"})),\n                                                  ^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (None, 'utf-8')\n"
+        },
+        "players-invalid-requests": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 153, in invalid\n    err(raw=json.dumps(value).encode())\n  File \"/evaluator/native_tests.py\", line 87, in err\n    got_status, got = request(method, route, body, raw)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (None, 'utf-8')\n"
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 122, in rankings\n    status, got = request(\"POST\", \"/api/recommendations\", {\"availableIds\": list(range(1, 8)), \"strategy\": strategy, \"limit\": 5})\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (None, 'utf-8')\n"
+        }
+      },
+      "id": "missing-required-charset",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 162, in sizes_routes\n    err(raw=raw, code=\"invalid_json\")\n  File \"/evaluator/native_tests.py\", line 87, in err\n    got_status, got = request(method, route, body, raw)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('iso-8859-1', 'utf-8')\n"
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 142, in eligible\n    status, got = request(\"POST\", \"/api/recommendations\", data)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('iso-8859-1', 'utf-8')\n"
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 113, in <lambda>\n    check(\"health-and-exact-catalog\", lambda: [eq(request(), (200, {\"status\": \"ok\"})),\n                                                  ^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('iso-8859-1', 'utf-8')\n"
+        },
+        "players-invalid-requests": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 153, in invalid\n    err(raw=json.dumps(value).encode())\n  File \"/evaluator/native_tests.py\", line 87, in err\n    got_status, got = request(method, route, body, raw)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('iso-8859-1', 'utf-8')\n"
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 122, in rankings\n    status, got = request(\"POST\", \"/api/recommendations\", {\"availableIds\": list(range(1, 8)), \"strategy\": strategy, \"limit\": 5})\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 81, in request\n    eq(media.get_content_charset(), \"utf-8\")\n  File \"/evaluator/native_tests.py\", line 30, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ('iso-8859-1', 'utf-8')\n"
+        }
+      },
+      "id": "wrong-required-charset",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "players-body-limit-and-routing": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-eligibility-defaults-and-empty": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-health-and-exact-catalog": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 37, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 114, in <lambda>\n    eq(request(route=\"/api/players\"), (200, {\"players\": PLAYERS, \"count\": 8}))])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 32, in eq\n    assert same_boolean_kinds(actual, expected), \"JSON booleans and numbers must remain distinct\"\nAssertionError: JSON booleans and numbers must remain distinct\n"
+        },
+        "players-invalid-requests": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-package-and-loopback": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "players-strategy-formulas-and-ties": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "numeric-zero-instead-of-catalog-boolean",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "439be596d4881e8e92cbd9b4506b2a5e8cc05afc35b067c6e531e09520016696",
+  "package_id": "task-91dad120305bd28ee6b0",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 38237,
+  "public_file_count": 10,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "Three actual old false rejections of equivalent media-type formatting remain preserved; the source JSON/UTF-8 requirements are now parsed semantically while missing/wrong charset negatives still fail. A separate actual negative exposed Python false == 0 coercion accepting the wrong catalogue field type. That false acceptance is preserved. The v3 checker retains ordinary numeric equality but distinguishes boolean kinds throughout compared JSON, with the exact wrong-type fixture added as a negative.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite functional checks on the fully supplied clarified input; no live sports-data authority, production-security, historical R5/R6 or independent reviewer qualification claim.",
+    "privacy": "Complete selected task, reference/configuration, tests, type helper, check plan and metadata were read. The supplied player names/team codes are fixed functional fixture data from an explicitly simulated-user task, not conversation participant identities or asserted real sports records. Native IDs, private host paths, source crosswalks and credentials are excluded.",
+    "runtime": "A dependency-free Node.js service and standard-library Python checker in the pinned official Node 22.23.3/Python 3.11.2 image. Actual tests launch the service, observe the loopback socket, exercise every supplied ranking invariant and the exact 65536-byte/65537-byte boundary, including a multibyte body. All eleven controls passed fresh native and installed-wheel cold reproduction; zero author-workspace reads and real write/hidden-host-file denial were observed.",
+    "source_resolution": "The complete original request and three actual user clarifications explicitly supply the eight-player fixture, exact package configuration, PORT/loopback service, health/catalogue responses, ranking formulas, ties, eligibility and duplicate handling, default/limit behavior, byte-size boundary, structured error shapes/codes and JSON UTF-8 content type. Original request, clarification roles/content digests and both complete reference files were replayed against their original bindings."
+  }
+}

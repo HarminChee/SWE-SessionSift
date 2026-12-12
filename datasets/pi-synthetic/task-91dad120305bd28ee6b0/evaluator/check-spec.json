@@ -1,0 +1,23 @@
+{
+  "check_ids": [
+    "players-package-and-loopback",
+    "players-health-and-exact-catalog",
+    "players-strategy-formulas-and-ties",
+    "players-eligibility-defaults-and-empty",
+    "players-invalid-requests",
+    "players-body-limit-and-routing"
+  ],
+  "checker": "players",
+  "dependencies": [],
+  "main": "server.js",
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "server.js"
+  ],
+  "test_class": "players"
+}

@@ -1,0 +1,194 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: players-package-and-loopback",
+      "id": "players-package-and-loopback",
+      "quote": "I need a dependency-free Node.js service built in the empty folder, with `package.json` and `server.js`. The start script must be exactly `node server.js`; bind to `127.0.0.1`, and take the port from `PORT`.\n\nPlease add a JSON `GET /health` endpoint and a `GET /api/players` endpoint that returns the fixed eight-player catalog in the exact order and with the exact values I provide. I also need `POST /api/recommendations` to accept integer `availableIds`, an optional `balanced`, `safe`, or `upside` strategy, and an optional integer limit from 1 to 5. The response should be a deterministic ranked shortlist containing only eligible, undrafted players.\n\nI\u2019ll send the precise catalog plus the response and error requirements next. Don\u2019t invent or infer any of those details yet."
+    },
+    {
+      "description": "Source-specific native behavioral group: players-health-and-exact-catalog",
+      "id": "players-health-and-exact-catalog",
+      "quote": "I need a dependency-free Node.js service built in the empty folder, with `package.json` and `server.js`. The start script must be exactly `node server.js`; bind to `127.0.0.1`, and take the port from `PORT`.\n\nPlease add a JSON `GET /health` endpoint and a `GET /api/players` endpoint that returns the fixed eight-player catalog in the exact order and with the exact values I provide. I also need `POST /api/recommendations` to accept integer `availableIds`, an optional `balanced`, `safe`, or `upside` strategy, and an optional integer limit from 1 to 5. The response should be a deterministic ranked shortlist containing only eligible, undrafted players.\n\nI\u2019ll send the precise catalog plus the response and error requirements next. Don\u2019t invent or infer any of those details yet."
+    },
+    {
+      "description": "Source-specific native behavioral group: players-strategy-formulas-and-ties",
+      "id": "players-strategy-formulas-and-ties",
+      "quote": "I need a dependency-free Node.js service built in the empty folder, with `package.json` and `server.js`. The start script must be exactly `node server.js`; bind to `127.0.0.1`, and take the port from `PORT`.\n\nPlease add a JSON `GET /health` endpoint and a `GET /api/players` endpoint that returns the fixed eight-player catalog in the exact order and with the exact values I provide. I also need `POST /api/recommendations` to accept integer `availableIds`, an optional `balanced`, `safe`, or `upside` strategy, and an optional integer limit from 1 to 5. The response should be a deterministic ranked shortlist containing only eligible, undrafted players.\n\nI\u2019ll send the precise catalog plus the response and error requirements next. Don\u2019t invent or infer any of those details yet."
+    },
+    {
+      "description": "Source-specific native behavioral group: players-eligibility-defaults-and-empty",
+      "id": "players-eligibility-defaults-and-empty",
+      "quote": "I need a dependency-free Node.js service built in the empty folder, with `package.json` and `server.js`. The start script must be exactly `node server.js`; bind to `127.0.0.1`, and take the port from `PORT`.\n\nPlease add a JSON `GET /health` endpoint and a `GET /api/players` endpoint that returns the fixed eight-player catalog in the exact order and with the exact values I provide. I also need `POST /api/recommendations` to accept integer `availableIds`, an optional `balanced`, `safe`, or `upside` strategy, and an optional integer limit from 1 to 5. The response should be a deterministic ranked shortlist containing only eligible, undrafted players.\n\nI\u2019ll send the precise catalog plus the response and error requirements next. Don\u2019t invent or infer any of those details yet."
+    },
+    {
+      "description": "Source-specific native behavioral group: players-invalid-requests",
+      "id": "players-invalid-requests",
+      "quote": "I need a dependency-free Node.js service built in the empty folder, with `package.json` and `server.js`. The start script must be exactly `node server.js`; bind to `127.0.0.1`, and take the port from `PORT`.\n\nPlease add a JSON `GET /health` endpoint and a `GET /api/players` endpoint that returns the fixed eight-player catalog in the exact order and with the exact values I provide. I also need `POST /api/recommendations` to accept integer `availableIds`, an optional `balanced`, `safe`, or `upside` strategy, and an optional integer limit from 1 to 5. The response should be a deterministic ranked shortlist containing only eligible, undrafted players.\n\nI\u2019ll send the precise catalog plus the response and error requirements next. Don\u2019t invent or infer any of those details yet."
+    },
+    {
+      "description": "Source-specific native behavioral group: players-body-limit-and-routing",
+      "id": "players-body-limit-and-routing",
+      "quote": "I need a dependency-free Node.js service built in the empty folder, with `package.json` and `server.js`. The start script must be exactly `node server.js`; bind to `127.0.0.1`, and take the port from `PORT`.\n\nPlease add a JSON `GET /health` endpoint and a `GET /api/players` endpoint that returns the fixed eight-player catalog in the exact order and with the exact values I provide. I also need `POST /api/recommendations` to accept integer `availableIds`, an optional `balanced`, `safe`, or `upside` strategy, and an optional integer limit from 1 to 5. The response should be a deterministic ranked shortlist containing only eligible, undrafted players.\n\nI\u2019ll send the precise catalog plus the response and error requirements next. Don\u2019t invent or infer any of those details yet."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "server.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "const CONTENT_TYPE = 'application/json;charset=utf-8';",
+      "before": "const CONTENT_TYPE = 'application/json; charset=utf-8';",
+      "expected": "SOLVED",
+      "file": "server.js",
+      "id": "equivalent-media-parameter-whitespace",
+      "kind": "equivalent"
+    },
+    {
+      "after": "const CONTENT_TYPE = 'Application/JSON; Charset=UTF-8';",
+      "before": "const CONTENT_TYPE = 'application/json; charset=utf-8';",
+      "expected": "SOLVED",
+      "file": "server.js",
+      "id": "equivalent-media-parameter-case",
+      "kind": "equivalent"
+    },
+    {
+      "after": "const CONTENT_TYPE = 'application/json; charset=\"utf-8\"';",
+      "before": "const CONTENT_TYPE = 'application/json; charset=utf-8';",
+      "expected": "SOLVED",
+      "file": "server.js",
+      "id": "equivalent-quoted-charset",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "player.fantasyPoints + 3 * player.consistency",
+      "before": "player.fantasyPoints + 2 * player.consistency",
+      "expected": "UNSOLVED",
+      "file": "server.js",
+      "id": "wrong-safe-score",
+      "kind": "replace",
+      "target": "players-strategy-formulas-and-ties"
+    },
+    {
+      "after": "requested.has(player.id)",
+      "before": "requested.has(player.id) && !player.drafted",
+      "expected": "UNSOLVED",
+      "file": "server.js",
+      "id": "include-drafted",
+      "kind": "replace",
+      "target": "players-eligibility-defaults-and-empty"
+    },
+    {
+      "after": "const CONTENT_TYPE = 'application/json';",
+      "before": "const CONTENT_TYPE = 'application/json; charset=utf-8';",
+      "expected": "UNSOLVED",
+      "file": "server.js",
+      "id": "missing-required-charset",
+      "kind": "replace",
+      "target": "players-health-and-exact-catalog"
+    },
+    {
+      "after": "const CONTENT_TYPE = 'application/json; charset=iso-8859-1';",
+      "before": "const CONTENT_TYPE = 'application/json; charset=utf-8';",
+      "expected": "UNSOLVED",
+      "file": "server.js",
+      "id": "wrong-required-charset",
+      "kind": "replace",
+      "target": "players-health-and-exact-catalog"
+    },
+    {
+      "after": "age: 26, drafted: 0",
+      "before": "age: 26, drafted: false",
+      "expected": "UNSOLVED",
+      "file": "server.js",
+      "id": "numeric-zero-instead-of-catalog-boolean",
+      "kind": "replace",
+      "target": "players-health-and-exact-catalog"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 477,
+      "role": "evaluator",
+      "sha256": "c529ea91d6e2981abf0e19c12ff9c5fb81501533896c5c0db967bed158b3ffe5"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/json_boolean_kinds.py": {
+      "bytes": 709,
+      "role": "evaluator",
+      "sha256": "5aa0747566e62704e9922e794bea4899e6757756a6037dbb1a444ae144d3b05c"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 9407,
+      "role": "evaluator",
+      "sha256": "782ead4982ed0e9e4a6517693eeee00a381cd99c932b08225acaf3a91fb8ea32"
+    },
+    "public/task.txt": {
+      "bytes": 5179,
+      "role": "instruction",
+      "sha256": "28833cd3778172d4a0a8cc668eba9addb9d0ff9ccdea1bfbae7111af493f0663"
+    },
+    "reference/package.json": {
+      "bytes": 75,
+      "role": "reference",
+      "sha256": "b2d070d77af78efb2a349c75f95b867932799d2a773e787bbcfc941b51a31c8d"
+    },
+    "reference/server.js": {
+      "bytes": 5727,
+      "role": "reference",
+      "sha256": "9290fb25a0200f4a7bd31e793977e724b678e6d820ade9b22251e7f4e912f148"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-91dad120305bd28ee6b0",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. The required application/json media type and UTF-8 charset are now parsed semantically rather than compared as an incidental whitespace/case string. All package, loopback, catalogue, ranking, tie, eligibility, body-size and error requirements remain. Actual old equivalent-header rejections are preserved; missing and wrong charsets are explicit negatives. A real negative replacing catalogue boolean false with numeric zero was incorrectly accepted by Python equality. The new checker retains ordinary numeric equality but separately verifies boolean kinds throughout compared JSON structures. The original false acceptance remains preserved, and the exact negative is now part of the required control matrix.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: server.js"
+}
