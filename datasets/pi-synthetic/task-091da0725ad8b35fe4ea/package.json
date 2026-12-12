@@ -1,0 +1,161 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: required-cli-and-silent-module",
+      "id": "required-cli-and-silent-module",
+      "quote": "could you make `weather.js`? it should read the forecast json files i already have and pick the nicest day for a place, so i don't have to look through everything myself"
+    },
+    {
+      "description": "Source-specific native behavioral group: normalized-match-original-record",
+      "id": "normalized-match-original-record",
+      "quote": "could you make `weather.js`? it should read the forecast json files i already have and pick the nicest day for a place, so i don't have to look through everything myself"
+    },
+    {
+      "description": "Source-specific native behavioral group: warmest-with-rain-filter",
+      "id": "warmest-with-rain-filter",
+      "quote": "could you make `weather.js`? it should read the forecast json files i already have and pick the nicest day for a place, so i don't have to look through everything myself"
+    },
+    {
+      "description": "Source-specific native behavioral group: complete-array-validation",
+      "id": "complete-array-validation",
+      "quote": "could you make `weather.js`? it should read the forecast json files i already have and pick the nicest day for a place, so i don't have to look through everything myself"
+    },
+    {
+      "description": "Source-specific native behavioral group: error-and-boundary-cli",
+      "id": "error-and-boundary-cli",
+      "quote": "could you make `weather.js`? it should read the forecast json files i already have and pick the nicest day for a place, so i don't have to look through everything myself"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "weather.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "module.exports = Object.defineProperty({}, 'bestForecast', {value: bestForecast});",
+      "before": "module.exports = {bestForecast};",
+      "expected": "SOLVED",
+      "file": "weather.js",
+      "id": "equivalent-nonenumerable-forecast-export",
+      "kind": "equivalent"
+    },
+    {
+      "after": "module.exports = {bestForecast, validDate};",
+      "before": "module.exports = {bestForecast};",
+      "expected": "SOLVED",
+      "file": "weather.js",
+      "id": "equivalent-additional-forecast-helper",
+      "kind": "equivalent"
+    },
+    {
+      "after": "forecasts.sort((a, b) => b.highC - a.highC);\n  const key = destination.trim().toLowerCase();",
+      "before": "const key = destination.trim().toLowerCase();",
+      "expected": "SOLVED",
+      "file": "weather.js",
+      "id": "equivalent-sort-forecast-array-in-place",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "",
+      "before": " && row.rainChance <= maxRainChance",
+      "expected": "UNSOLVED",
+      "file": "weather.js",
+      "id": "rain-limit-ignored",
+      "kind": "replace",
+      "target": "warmest-with-rain-filter"
+    },
+    {
+      "after": "const chosen = matching.reduce((best, row) => row.highC > best.highC ? row : best); return {...chosen, destination: chosen.destination.trim()};",
+      "before": "return matching.reduce((best, row) => row.highC > best.highC ? row : best);",
+      "expected": "UNSOLVED",
+      "file": "weather.js",
+      "id": "destination-trimmed",
+      "kind": "replace",
+      "target": "normalized-match-original-record"
+    },
+    {
+      "after": "module.exports = {};",
+      "before": "module.exports = {bestForecast};",
+      "expected": "UNSOLVED",
+      "file": "weather.js",
+      "id": "missing-required-forecast-function",
+      "kind": "replace",
+      "target": "required-cli-and-silent-module"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 835,
+      "role": "metadata",
+      "sha256": "cbcccf10ad1bbe8c9ac5df09fe7687d9b70c66e9ef7f98bd7c7e8546fcf4379c"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "e8fc9b968b53b47c6b41910fee65f3fbfaf59c01b5e04b7f82d66739956fe88a"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 394,
+      "role": "evaluator",
+      "sha256": "fe352030ca43b8919be6213ff8df2d0ceccc7546bd6cece8d34fcd02d758859c"
+    },
+    "evaluator/check.py": {
+      "bytes": 2905,
+      "role": "evaluator",
+      "sha256": "5e28fc37a8b474198d7a9c904cd24fcff320ee8f4401857e52600d3125399d5e"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 4754,
+      "role": "evaluator",
+      "sha256": "4dfc323aa04a6eac13f6fc0de4926b38960e1602b6a353a20e162e1805eee543"
+    },
+    "public/task.txt": {
+      "bytes": 1965,
+      "role": "instruction",
+      "sha256": "22d973ba3a459696768bf1e1ef4ba2e1035aa4b2b7e77ee90186cf3553e675b0"
+    },
+    "reference/weather.js": {
+      "bytes": 2701,
+      "role": "reference",
+      "sha256": "2ff97148b31c553e7daa5605e2b2ab82e2999976384b8cad7d13f761b7dc438f"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-091da0725ad8b35fe4ea",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound native checker are projected. Check identities follow the original helper's exact output convention. This selected input profile is not historical initial-only replay. This version restores the complete source-bound actual user clarifications omitted by an earlier consumer that recognized only a different carrier name. All text, native event identities, chronology and original wire hashes were reverified. Raw locators and private provenance remain host-only; no assistant answer or generated metadata is substituted for user requirements. The source requires bestForecast but no exclusive/enumerable export set. It requires the selected record's values to be preserved, not the input array order. Keep full-array validation, matching, warmest/rain selection, exact selected record values, CLI text, argument errors and status; accept harmless exports and array reordering without changing any forecast record. Expected forecast records are now cloned before invoking the submitted API. This prevents legitimate array reordering from changing the expected row, and also prevents submission mutations from contaminating the expected field values. The real v5 failure and all original source requirements and controls remain preserved.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: weather.js"
+}

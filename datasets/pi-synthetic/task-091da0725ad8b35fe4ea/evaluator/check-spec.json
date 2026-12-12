@@ -1,0 +1,21 @@
+{
+  "check_ids": [
+    "required-cli-and-silent-module",
+    "normalized-match-original-record",
+    "warmest-with-rain-filter",
+    "complete-array-validation",
+    "error-and-boundary-cli"
+  ],
+  "checker": "weather",
+  "dependencies": [],
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "weather.js"
+  ],
+  "test_class": "weather"
+}

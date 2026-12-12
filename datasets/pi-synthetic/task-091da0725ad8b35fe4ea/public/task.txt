@@ -1,0 +1,13 @@
+could you make `weather.js`? it should read the forecast json files i already have and pick the nicest day for a place, so i don't have to look through everything myself
+
+--- Additional supplied source clarification 1 ---
+don't go looking for real files or using other weather sources. make weather.js as a CommonJS module that exports `bestForecast(destination, forecasts, maxRainChance = 100)`, and run it with `node weather.js <forecast.json> <destination>`. the json should be an array with destination, date like 2025-01-31, highC, and rainChance from 0 to 100. just make the warmest day that fits win, because it wasn't getting that far before.
+
+--- Additional supplied source clarification 2 ---
+no, i meant the rain limit should be the optional `[--max-rain=<0-100>]` part. if the arguments are wrong, can it exit with status 1, print nothing to stdout, and put just one line in stderr starting with `Error: `? also please don't just ignore the bad forecast entries. check the whole array first, including whether the dates are real dates, `highC` is a finite number, and `rainChance` is from 0 through 100, before picking one.
+
+--- Additional supplied source clarification 3 ---
+yeah, status 1 for missing arguments is good, but the extra usage line isn't. stderr should be one line only and start with `Error: `. on success, don't print the explanation or the em-dash thing either, just exactly `Lisbon: 2025-02-01, high 21°C, rain 10%` followed by a newline. use the place spelling from the record that gets picked, but match destinations by trimming spaces and ignoring case. can you fix that too, and make sure a forecast with no destination gets rejected with an error that mentions `destination`?
+
+--- Additional supplied source clarification 4 ---
+almost there, the matching can ignore the spaces and case, but whatever day gets picked should come back exactly as it was. can you print its `destination` with all the original spaces and everything?

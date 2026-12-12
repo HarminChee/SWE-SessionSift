@@ -1,0 +1,507 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "error-and-boundary-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "normalized-match-original-record": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "required-cli-and-silent-module": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "warmest-with-rain-filter": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "error-and-boundary-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "normalized-match-original-record": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "required-cli-and-silent-module": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "warmest-with-rain-filter": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "error-and-boundary-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "normalized-match-original-record": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "required-cli-and-silent-module": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "warmest-with-rain-filter": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-nonenumerable-forecast-export",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "error-and-boundary-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "normalized-match-original-record": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "required-cli-and-silent-module": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "warmest-with-rain-filter": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-additional-forecast-helper",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "error-and-boundary-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "normalized-match-original-record": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "required-cli-and-silent-module": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "warmest-with-rain-filter": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-sort-forecast-array-in-place",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: weather.js"
+        },
+        "error-and-boundary-cli": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: weather.js"
+        },
+        "normalized-match-original-record": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: weather.js"
+        },
+        "required-cli-and-silent-module": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: weather.js"
+        },
+        "warmest-with-rain-filter": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: weather.js"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "error-and-boundary-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "normalized-match-original-record": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 73, in normalized\n    node(prefix + \"const before=JSON.stringify(rows);assert.deepEqual(m.bestForecast(' lisBON ',rows,10),expectedRows[0]);\")\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "required-cli-and-silent-module": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "warmest-with-rain-filter": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 77, in <lambda>\n    check(\"warmest-with-rain-filter\", lambda: node(prefix + \"\"\"\n                                              ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        }
+      },
+      "id": "rain-limit-ignored",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "error-and-boundary-cli": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "normalized-match-original-record": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 73, in normalized\n    node(prefix + \"const before=JSON.stringify(rows);assert.deepEqual(m.bestForecast(' lisBON ',rows,10),expectedRows[0]);\")\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "required-cli-and-silent-module": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "warmest-with-rain-filter": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 77, in <lambda>\n    check(\"warmest-with-rain-filter\", lambda: node(prefix + \"\"\"\n                                              ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        }
+      },
+      "id": "destination-trimmed",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "complete-array-validation": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 82, in <lambda>\n    check(\"complete-array-validation\", lambda: node(prefix + \"\"\"\n                                               ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "error-and-boundary-cli": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 107, in errors\n    node(prefix + \"assert.equal(m.bestForecast('Porto',rows,0).rainChance,0); assert.throws(()=>m.bestForecast('Lisbon',rows,Infinity));\")\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "normalized-match-original-record": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 73, in normalized\n    node(prefix + \"const before=JSON.stringify(rows);assert.deepEqual(m.bestForecast(' lisBON ',rows,10),expectedRows[0]);\")\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "required-cli-and-silent-module": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 70, in <lambda>\n    versions(\"node\"), eq(node(prefix + \"assert.equal(typeof m.bestForecast,'function');\"), \"\")))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        },
+        "warmest-with-rain-filter": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/native_tests.py\", line 24, in check\n    fn()\n  File \"/evaluator/native_tests.py\", line 77, in <lambda>\n    check(\"warmest-with-rain-filter\", lambda: node(prefix + \"\"\"\n                                              ^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 43, in node\n    return good(run([\"node\", \"-e\", \"const assert=require('node:assert/strict');\\n\" + code]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/evaluator/native_tests.py\", line 38, in good\n    eq(result.returncode, 0)\n  File \"/evaluator/native_tests.py\", line 20, in eq\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 0)\n"
+        }
+      },
+      "id": "missing-required-forecast-function",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "b60ffe44a701c15b839cbde480f4c98f5afdd00978e783f5fe05d41dd25d0d33",
+  "package_id": "task-091da0725ad8b35fe4ea",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 21881,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "acceptance_correction": "The source does not require exclusive/enumerable exports or an immutable forecast-array order. Three real false rejections were retained. The first correction exposed a second genuine problem: expected records were fetched from the same array after the submitted API could reorder it. That failed v5 matrix is also preserved. The v6 checker clones expected record values before invocation, allowing legitimate reordering without letting submitted mutations change the oracle.",
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite behavioral evaluation of explicitly supplied clarified input; no historical initial-only replay, formal R5/R6 results or independent reviewer approval is claimed.",
+    "privacy": "Complete selected task, reference, native test closure, check plan and metadata were read. City names, dates, forecast values and temporary filenames are authored fixtures, not participant identities; native source IDs, private mappings and personal paths are not included.",
+    "runtime": "Dependency-free Node.js and a standard-library Python checker in the pinned official Node 22.23.3/Python 3.11.2 image. All nine controls, including rain-limit, destination-preservation and missing-function negatives, passed fresh native and isolated installed-wheel cold reproduction with zero author-workspace reads and real write/hidden-host-read denial probes.",
+    "source_input_repair": "The original private consumer omitted a differently named bound clarification carrier. Its incomplete view and old native/cold captures remain preserved; all four original user messages are now supplied explicitly.",
+    "source_resolution": "The complete initial query and four actual user clarifications specify the CommonJS API, CSV-independent JSON-array inputs, no real historical file acquisition, warmest-day selection under a rain limit, whole-array validation, strict dates and finite numbers, normalized destination matching but unchanged selected-record values, exact CLI text and one-line error/status behavior. The initial and subsequent user messages were checked against their complete native roles, identities, text and original wire digests."
+  }
+}
