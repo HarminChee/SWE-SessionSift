@@ -1,20 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="208" viewBox="0 0 1080 208" role="img" aria-labelledby="title description">
-  <title id="title">SWE-SessionSift · Accepted at ICSE 2027</title>
+  <title id="title">SWE-SessionSift</title>
   <desc id="description">A pixel wordmark above the command $ swe-sessionsift --help.</desc>
   <style>
     .paper { fill: #f5f4ef }
     .type { fill: #20221f }
-    .comment { fill: #525b55 }
     .accent { fill: #d94d16 }
-    .prompt { font: 25px "SFMono-Regular", Consolas, "Liberation Mono", monospace }
+    .prompt { font: 26px "SFMono-Regular", Consolas, "Liberation Mono", monospace }
     @media (prefers-color-scheme: dark) {
       .paper { fill: #191b1e }
       .type { fill: #f2f1e9 }
-      .comment { fill: #b6bdb6 }
       .accent { fill: #ff844b }
     }
     @media (max-width: 540px) {
-      .prompt { font-size: 32px }
+      .prompt { font-size: 34px }
     }
   </style>
   <!-- Twelve-unit bitmap alphabet. Each outline is a whole glyph. -->
@@ -50,7 +48,6 @@
     <path class="accent" d="M149 3H155V12H149Z"/>
   </g>
   <g class="prompt">
-    <text class="type" x="44" y="169"><tspan class="accent" font-weight="bold">$</tspan> swe-sessionsift --help</text>
-    <text class="comment" x="1036" y="169" text-anchor="end"># Accepted at ICSE 2027</text>
+    <text class="type" x="540" y="169" text-anchor="middle"><tspan class="accent" font-weight="bold">$</tspan> swe-sessionsift --help</text>
   </g>
 </svg>

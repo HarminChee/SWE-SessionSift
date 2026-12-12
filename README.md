@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="#citation"><img width="100%" src="docs/assets/sessionsift.svg" alt="SWE-SessionSift · Accepted at ICSE 2027"></a>
+  <a href="#quickstart"><img width="100%" src="docs/assets/sessionsift-terminal.svg" alt="SWE-SessionSift"></a>
 </p>
 
 <p align="center">
