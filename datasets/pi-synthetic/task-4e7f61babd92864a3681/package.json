@@ -1,0 +1,143 @@
+{
+  "checks": [
+    {
+      "description": "A quiet CommonJS library exposes exactly the three callable functions.",
+      "id": "commonjs-library-exports",
+      "quote": "Please export exactly `generateKey`, `encryptText`, and `decryptText`."
+    },
+    {
+      "description": "Repeated calls produce independent, distinct 32-byte Buffers even when the non-cryptographic Math.random primitive is fixed.",
+      "id": "fresh-random-buffer-keys",
+      "quote": "`generateKey()` should create a new random 32-byte Buffer each time."
+    },
+    {
+      "description": "Empty, Unicode and longer strings round-trip and decrypt with native AES-256-GCM.",
+      "id": "aes-gcm-payload-and-roundtrip",
+      "quote": "Please use this exact format for the encrypted string: `v1.<iv>.<authTag>.<ciphertext>`, with each part encoded as unpadded base64url."
+    },
+    {
+      "description": "Independent native ciphertext is accepted; wrong keys and altered IV, tag or ciphertext are rejected.",
+      "id": "native-interoperability-and-authentication",
+      "quote": "The other two functions should securely encrypt a string and recover it using the usual AES-256-GCM method."
+    },
+    {
+      "description": "Repeated encryption avoids nonce reuse; module loading and calls do not require external packages.",
+      "id": "fresh-nonces-without-external-packages",
+      "quote": "I need it to be a library rather than something run from the command line, and it should not use any third-party packages."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "text-encryption.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "module.exports = {\n  generateKey,\n  encryptText,\n  decryptText,\n};\nfor (const key of Object.keys(module.exports)) {\n  Object.defineProperty(module.exports, key, { enumerable: false });\n}",
+      "before": "module.exports = {\n  generateKey,\n  encryptText,\n  decryptText,\n};",
+      "expected": "SOLVED",
+      "file": "text-encryption.js",
+      "id": "equivalent-non-enumerable-exports",
+      "kind": "equivalent"
+    },
+    {
+      "after": "module.exports = {\n  generateKey,\n  encryptText,\n  decryptText,\n};\nconst encrypt = module.exports.encryptText;\nconst decrypt = module.exports.decryptText;\nmodule.exports.encryptText = async (...args) => encrypt(...args);\nmodule.exports.decryptText = async (...args) => decrypt(...args);",
+      "before": "module.exports = {\n  generateKey,\n  encryptText,\n  decryptText,\n};",
+      "expected": "SOLVED",
+      "file": "text-encryption.js",
+      "id": "equivalent-async-encrypt-decrypt",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "return Buffer.alloc(KEY_BYTES, 7);",
+      "before": "return crypto.randomBytes(KEY_BYTES);",
+      "expected": "UNSOLVED",
+      "file": "text-encryption.js",
+      "id": "constant-keys",
+      "kind": "replace",
+      "target": "fresh-random-buffer-keys"
+    },
+    {
+      "after": "const VERSION = 'v2';",
+      "before": "const VERSION = 'v1';",
+      "expected": "UNSOLVED",
+      "file": "text-encryption.js",
+      "id": "wrong-payload-version",
+      "kind": "replace",
+      "target": "aes-gcm-payload-and-roundtrip"
+    },
+    {
+      "after": "return Buffer.from(Array.from({ length: KEY_BYTES }, () => Math.floor(Math.random() * 256)));",
+      "before": "return crypto.randomBytes(KEY_BYTES);",
+      "expected": "UNSOLVED",
+      "file": "text-encryption.js",
+      "id": "weak-math-random-keys",
+      "kind": "replace",
+      "target": "fresh-random-buffer-keys"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 808,
+      "role": "metadata",
+      "sha256": "a19865761c7a8dd8772e11abadcd8b099762415d60a227f024c43e839cedf727"
+    },
+    "README.md": {
+      "bytes": 1207,
+      "role": "metadata",
+      "sha256": "fd9fbc7da54f4af29ad744e0aff0943dd00063ab81cbe5a556c6f34211b58746"
+    },
+    "evaluator/check.js": {
+      "bytes": 6865,
+      "role": "evaluator",
+      "sha256": "2e699b2fa32a968161f38cb85b4186cae375798c5a15fcecd93b62d04d159e84"
+    },
+    "public/task.txt": {
+      "bytes": 844,
+      "role": "instruction",
+      "sha256": "7247a4c90a85882b23342294ca82087484537147e64daa1b6e1fa14b0690f1f6"
+    },
+    "reference/text-encryption.js": {
+      "bytes": 4370,
+      "role": "reference",
+      "sha256": "501536ace44e0926fa699fe3a6024f73780efb30c8b34e23b0d0e5fc1f542257"
+    }
+  },
+  "framework": {
+    "framework_sha256": "a5598c24d5fe6569d440b271f8328c29643bed3b3eb2d7aa92839a41dadc3f26",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-4e7f61babd92864a3681",
+  "runtime": {
+    "command": [
+      "node",
+      "/evaluator/check.js"
+    ],
+    "image": "docker.io/library/node@sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+    "platform": "linux/amd64",
+    "timeout": 90
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact initial request and one recovered source file; source identifiers and transcript metadata excluded; new evaluator and portable runtime profile.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Dependency-free AES-256-GCM text encryption library"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "sessionsift.dataset-runtime/v1",
+  "image": "docker.io/library/node@sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+  "platform": "linux/amd64",
+  "node": "v22.23.3",
+  "source": "https://hub.docker.com/v2/repositories/library/node/tags/22.23.3-bookworm-slim",
+  "setup_requires_network": true,
+  "evaluation_network": "none",
+  "third_party_packages": [],
+  "distribution": "The image is obtained from the official registry, not bundled or relicensed by this repository."
+}

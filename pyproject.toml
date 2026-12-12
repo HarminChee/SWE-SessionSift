@@ -36,6 +36,7 @@ include = [
   "/src", "/tests", "/examples", "/docs", "/.agents", "/.github",
   "/pyproject.toml", "/README.md", "/README.zh-CN.md", "/LICENSE", "/NOTICE",
   "/AGENTS.md", "/.gitignore", "/.gitattributes", "/.editorconfig",
+  "/datasets/README.md", "/datasets/runtime-profiles",
 ]
 
 [tool.ruff]

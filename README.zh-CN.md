@@ -6,6 +6,10 @@
 [English](README.md) · [协议与数据格式](docs/protocol.md) ·
 [Agent 接入](docs/agents.md) · [扩展接口](docs/extensions.md)
 
+独立整理的匿名任务包及可复现原生验收入口见 [datasets](datasets/README.md)。
+每包分别保留来源许可、完整输入、参考、验收和固定运行环境；不把框架示例、
+历史 R5/R6 或仅有题目的库存当作已通过发布核验的数据。
+
 ## 这是什么版本
 
 这是统一的公开 **0.3.0 框架**，不是旧 0.1 SDK，也不是旧 0.2 离线文本验证包。

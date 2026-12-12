@@ -35,6 +35,19 @@ The empty target repository is initialized with new source-only history.
 Removing a local path does not by itself grant rights to publish derived code
 or data. The repository license covers this release, not third-party inputs.
 
+## Separately curated dataset packages
+
+An individually cleared derivative may be distributed under `datasets` with
+its own complete input, reference, evaluator, immutable runtime, attribution
+and validation. This is not permission to copy a private archive or the
+restricted research engine. Original source identities and recovery receipts
+stay outside the repository. Internal product Cases are excluded.
+
+The [dataset package interface](../datasets/README.md) reuses the framework's
+asset and native-runtime components. Package checks do not invent independent
+review records, qualify an old study, or assert historical model results.
+Third-party licenses remain distinct from the framework's MIT license.
+
 ## Supported scope
 
 The framework supports answer tasks and regular-file snapshots, including binary

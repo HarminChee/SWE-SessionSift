@@ -7,6 +7,11 @@ and candidate MCP servers, and an installable Agent Skill.
 [中文说明](README.zh-CN.md) · [Protocol](docs/protocol.md) ·
 [Agent integration](docs/agents.md) · [Extensions](docs/extensions.md)
 
+Separately curated, anonymous task packages and their reproducible native
+checking interface are documented in [datasets](datasets/README.md).
+Their source licenses and validation are separate from framework examples
+and historical research results.
+
 ```text
 session + explicit provenance
   -> normalize -> select an episode -> recover requirements / evidence / criteria

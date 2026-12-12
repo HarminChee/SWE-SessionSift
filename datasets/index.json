@@ -1,0 +1,14 @@
+{
+  "internal_product_cases_included": 0,
+  "packages": [
+    {
+      "id": "task-4e7f61babd92864a3681",
+      "manifest_sha256": "c26dd54f6182d4dfc13eb759eb01a1d08c0ce4aae7e5b54345f3e0f6e88ff87d",
+      "origin": "upstream_simulated_user_not_human",
+      "path": "datasets/pi-synthetic/task-4e7f61babd92864a3681",
+      "validation": "datasets/validation/task-4e7f61babd92864a3681.json",
+      "validation_sha256": "d5f95cccfac680be55ae9d2177a5bcbc54cba5da21b32e1a905c81e0a51282f4"
+    }
+  ],
+  "schema": "sessionsift.public-dataset-index/v1"
+}
