@@ -1,0 +1,36 @@
+Clarified-input profile: the initial request and all later same-goal user messages follow in their first-occurrence chronology. Later corrections take precedence where wording conflicts. This is a new implementation from an empty workspace, not an initial-only replay.
+
+small node service report broken streetlights staff view filter resolve
+
+--- Additional supplied source clarification 1 ---
+root server.js run node server.js only health reports create list detail patch status endpoints exact json shapes and validation remove extra workflow and features
+
+--- Additional supplied source clarification 2 ---
+use light_id location description reported_at patch reports by id not status path health status ok errors error string
+
+--- Additional supplied source clarification 3 ---
+ids only R001 R002 status open reports patch status open or resolved unknown id stays 404
+
+--- Additional supplied source clarification 4 ---
+list reports in insert order status filter reject other query patch status only
+
+--- Additional supplied source clarification 5 ---
+list reports array exact no total health {"status":"ok"} trim limits required fields
+
+--- Additional supplied source clarification 6 ---
+reports key use `light_id` max 50 `description` max 1000
+
+--- Additional supplied source clarification 7 ---
+list reports use `reports` key `reported_at` exact strict calendar time fractional seconds optional z or numeric offset
+
+--- Additional supplied source clarification 8 ---
+reported_at keep exact supplied ending Z or offset reject missing zone malformed json arrays unknown fields 415 non json
+
+--- Additional supplied source clarification 9 ---
+reject invalid repeated unknown query and patch status whitespace missing extra body 405 allow exact methods
+
+--- Additional supplied source clarification 10 ---
+status exact no trim pending rejected
+
+--- Additional supplied source clarification 11 ---
+post add location header /reports/R001 check port env 127.0.0.1 default 3000

@@ -1,0 +1,30 @@
+Source requests: Specific Labs / Scaffold-Agent.
+Source: https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent
+Fixed source revision: ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b
+Source license: Creative Commons Attribution 4.0 International (CC-BY-4.0).
+License: https://creativecommons.org/licenses/by/4.0/
+These are upstream simulated-user requests, not independently verified human requests.
+Changes: the complete initial request and eleven complete later same-goal messages
+are supplied in first-occurrence chronology, without native/private identities.
+Repeated native replay occurrences are accounted for privately; generated compaction
+summaries, hidden reasoning and historical assistant solutions are not task input.
+The later reports-key instruction supersedes the earlier naked-array wording.
+No source wording is rewritten. Distinctive public text may still identify its source.
+New reference, evaluator and package metadata: Copyright (c) 2026 SWE-SessionSift contributors.
+New code is licensed under the MIT License:
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+The official Node image is obtained separately and is not redistributed here.
