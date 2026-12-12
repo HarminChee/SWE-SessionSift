@@ -1,0 +1,300 @@
+{
+  "controls": [
+    {
+      "criteria": {
+        "test_empty_and_io_protocol": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_grouping_order_and_shape": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_phone_boundaries_and_exact_error": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_phone_cleanup_priority_dedup": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_structural_validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reference",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_empty_and_io_protocol": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_grouping_order_and_shape": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_phone_boundaries_and_exact_error": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_phone_cleanup_priority_dedup": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_structural_validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "equivalent-leading-whitespace",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "SOLVED"
+    },
+    {
+      "criteria": {
+        "test_empty_and_io_protocol": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: emergency-contacts.js"
+        },
+        "test_grouping_order_and_shape": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: emergency-contacts.js"
+        },
+        "test_phone_boundaries_and_exact_error": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: emergency-contacts.js"
+        },
+        "test_phone_cleanup_priority_dedup": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: emergency-contacts.js"
+        },
+        "test_structural_validation": {
+          "decision": "violated",
+          "reason": "Required requested output is absent: emergency-contacts.js"
+        }
+      },
+      "id": "unchanged-empty-starter",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_empty_and_io_protocol": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_grouping_order_and_shape": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 77, in test_grouping_order_and_shape\n    assert result == json.dumps(expected, ensure_ascii=False, separators=(\",\", \":\")) + \"\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_phone_boundaries_and_exact_error": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_phone_cleanup_priority_dedup": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_structural_validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "case-sensitive-destination",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    },
+    {
+      "criteria": {
+        "test_empty_and_io_protocol": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_grouping_order_and_shape": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_phone_boundaries_and_exact_error": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        },
+        "test_phone_cleanup_priority_dedup": {
+          "decision": "violated",
+          "reason": "Traceback (most recent call last):\n  File \"/evaluator/check.py\", line 58, in <module>\n    getattr(test_class(), name)()\n  File \"/evaluator/native_tests.py\", line 92, in test_phone_cleanup_priority_dedup\n    assert [x[\"name\"] for x in actual] == [\"Kept\", \"a\", \"Z\", \"s\", \"f\", \"o\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "test_structural_validation": {
+          "decision": "satisfied",
+          "reason": "All native assertions passed."
+        }
+      },
+      "id": "reversed-contact-priority",
+      "isolation": {
+        "bind_readonly": {
+          "/evaluator": true,
+          "/submission": true
+        },
+        "cap_add": null,
+        "cap_drop": [
+          "ALL"
+        ],
+        "image_id": "sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+        "memory": 536870912,
+        "memory_swap": 536870912,
+        "nano_cpus": 1000000000,
+        "network": "none",
+        "pids_limit": 128,
+        "privileged": false,
+        "read_only_root": true,
+        "security_options": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,nosuid,nodev,size=128m"
+        },
+        "user": "65534:65534"
+      },
+      "outcome": "UNSOLVED"
+    }
+  ],
+  "formal_R5_R6_or_independent_reviewer_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "package_binding": "828a2170015f571f2a0f2abb17dc4f0c47c89ccfa456d415d634f6b7fd4a6442",
+  "package_id": "task-7483495edc1b5087a7ee",
+  "portability": {
+    "actual_candidate_write_verified": true,
+    "actual_hidden_host_file_read_denied": true,
+    "author_workspace_access_attempts": 0,
+    "installed_framework_outside_author_workspace": true,
+    "isolated_python_startup": true
+  },
+  "privacy_review": {
+    "complete_selected_text_files_reviewed": true,
+    "native_source_ids_and_personal_paths_removed": true,
+    "source_reference_and_evaluator_roles_separate": true,
+    "synthetic_test_person_names_are_not_source_participant_identities": true,
+    "upstream_legal_attribution_retained": true
+  },
+  "public_file_bytes": 28988,
+  "public_file_count": 8,
+  "schema": "sessionsift.dataset-package-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "historical_initial_only_replay_claimed": false,
+    "kind": "complete_initial_request_with_actual_user_clarifications_supplied",
+    "limits": "Finite native behavioral acceptance, not historical R5/R6 or independent reviewer qualification.",
+    "runtime": "Exact official Linux/amd64 runtime; no private image or unpublished helper is required.",
+    "source_resolution": "The original request and four complete actual user corrections define JSON shape, normalization, grouping, relationship priority, phone boundaries, deduplication and exact error protocol. The complete reference and tests were reviewed. Three example name/phone literals were changed only in a documentation comment; executable code is byte-identical after that comment. The final package was checked for all original example literals and revalidated natively and cold."
+  }
+}

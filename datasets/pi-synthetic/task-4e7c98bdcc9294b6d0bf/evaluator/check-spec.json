@@ -1,0 +1,19 @@
+{
+  "check_ids": [
+    "test_github_mapping_and_unknowns",
+    "test_google_mapping",
+    "test_result_dedup_order",
+    "test_empty_unicode_and_errors"
+  ],
+  "dependencies": [],
+  "node_version": null,
+  "python_version": [
+    3,
+    12,
+    10
+  ],
+  "required_outputs": [
+    "scope_mapper.py"
+  ],
+  "test_class": "TestScopes"
+}

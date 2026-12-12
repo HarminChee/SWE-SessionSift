@@ -1,0 +1,32 @@
+Sorry if this is a silly question, but could you help me create `scope_mapper.py`? I want to run it like this:
+
+`python scope_mapper.py [--provider github|google] INPUT_FILE`
+
+The input file should be UTF-8 text with one or more OAuth scopes separated by spaces. The output should be exactly one JSON array of strings. If I don’t choose a provider, please use GitHub.
+
+Could you also add a function named `map_scopes(scopes, provider="github")`? It should take the whitespace-separated string and return the same list. If the provider is invalid or the input file is missing, can it exit with status 2 and print a short explanation on standard error, without a Python traceback? Thank you!
+
+--- Additional supplied source clarification 1 ---
+Sorry, I think I misunderstood part of this. Yes, please make sure `gitlab` is rejected. If someone uses it on the command line, the program should exit with status 2 and mention `gitlab`, but not show a Python traceback.
+
+Please also update the GitHub mappings so:
+
+- `public_repo` becomes `repository:read`
+- `repo` becomes `repository:read-write`
+- `user:email` becomes `email:read`
+- `read:org` becomes `organization:read`
+- `gist` becomes `gist:read-write`
+
+An empty file, or one with only spaces, should also be okay. It should print `[]` and exit with status 0 instead of showing an error. Could you make those changes and run the GitHub examples again, please? Thank you!
+
+--- Additional supplied source clarification 2 ---
+Sorry, I think I misunderstood something. When I call `map_scopes(..., provider="gitlab")` directly in Python, it should raise a `ValueError` whose message is exactly `unsupported provider: gitlab`. That direct Python error can be different from the friendly command-line message, which should still mention the invalid provider and exit with status 2 without showing a Python traceback.
+
+Could you also add these Google mappings?
+
+- `https://www.googleapis.com/auth/drive.readonly` → `drive:read`
+- `https://www.googleapis.com/auth/drive` → `drive:read-write`
+- `https://www.googleapis.com/auth/userinfo.email` → `email:read`
+- `openid` → `identity:read`
+
+One more thing: after mapping the scopes, please remove duplicates while keeping the first result in its original order. This should also include repeated scopes that were not mapped—they should stay unchanged, but appear only once. For example, if `repo` and `public_repo` both become `repository:read`, please return that result only once. Thank you!

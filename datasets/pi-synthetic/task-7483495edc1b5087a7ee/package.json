@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_grouping_order_and_shape",
+      "id": "test_grouping_order_and_shape",
+      "quote": "Hi! Thanks so much for helping me with this. When you have a moment, could you please create a small command-line script named `emergency-contacts.js`? I\u2019ll run it as `node emergency-contacts.js <input.json>`, with only the input file provided as an argument. It should read the JSON and print a tidy emergency contact sheet grouped by destination so it\u2019s easy to read."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_phone_cleanup_priority_dedup",
+      "id": "test_phone_cleanup_priority_dedup",
+      "quote": "Hi! Thanks so much for helping me with this. When you have a moment, could you please create a small command-line script named `emergency-contacts.js`? I\u2019ll run it as `node emergency-contacts.js <input.json>`, with only the input file provided as an argument. It should read the JSON and print a tidy emergency contact sheet grouped by destination so it\u2019s easy to read."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_phone_boundaries_and_exact_error",
+      "id": "test_phone_boundaries_and_exact_error",
+      "quote": "Hi! Thanks so much for helping me with this. When you have a moment, could you please create a small command-line script named `emergency-contacts.js`? I\u2019ll run it as `node emergency-contacts.js <input.json>`, with only the input file provided as an argument. It should read the JSON and print a tidy emergency contact sheet grouped by destination so it\u2019s easy to read."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_structural_validation",
+      "id": "test_structural_validation",
+      "quote": "Hi! Thanks so much for helping me with this. When you have a moment, could you please create a small command-line script named `emergency-contacts.js`? I\u2019ll run it as `node emergency-contacts.js <input.json>`, with only the input file provided as an argument. It should read the JSON and print a tidy emergency contact sheet grouped by destination so it\u2019s easy to read."
+    },
+    {
+      "description": "Source-specific native behavioral group: test_empty_and_io_protocol",
+      "id": "test_empty_and_io_protocol",
+      "quote": "Hi! Thanks so much for helping me with this. When you have a moment, could you please create a small command-line script named `emergency-contacts.js`? I\u2019ll run it as `node emergency-contacts.js <input.json>`, with only the input file provided as an argument. It should read the JSON and print a tidy emergency contact sheet grouped by destination so it\u2019s easy to read."
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "emergency-contacts.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "const key = traveler.destination;",
+      "before": "const key = traveler.destination.toLowerCase();",
+      "expected": "UNSOLVED",
+      "file": "emergency-contacts.js",
+      "id": "case-sensitive-destination",
+      "kind": "replace",
+      "target": "test_grouping_order_and_shape"
+    },
+    {
+      "after": "if (!current || rank > current.rank)",
+      "before": "if (!current || rank < current.rank)",
+      "expected": "UNSOLVED",
+      "file": "emergency-contacts.js",
+      "id": "reversed-contact-priority",
+      "kind": "replace",
+      "target": "test_phone_cleanup_priority_dedup"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 404,
+      "role": "evaluator",
+      "sha256": "f19b1ab39007a770e61df53c749cb7a3885c32a01f647694de9fb59969d7f094"
+    },
+    "evaluator/check.py": {
+      "bytes": 2778,
+      "role": "evaluator",
+      "sha256": "f295509fc5e08a15facb2b1a81b030f1e0375c41cbf71c6838b34107a1efec5f"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 6124,
+      "role": "evaluator",
+      "sha256": "0d568008fece148964d90a3b34128273355013bd1ace1508b4a3f53b2d285fbb"
+    },
+    "public/task.txt": {
+      "bytes": 3627,
+      "role": "instruction",
+      "sha256": "a262e3e1205739771f31e55a93f3d87d35049d32dc52160e2e110f68ff61ee78"
+    },
+    "reference/emergency-contacts.js": {
+      "bytes": 7977,
+      "role": "reference",
+      "sha256": "4238da199269ec6ddcfe1c9740806e58d2ebe5d74cacb5b9a9ceb00f5b71dda0"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-7483495edc1b5087a7ee",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. Three documentation-only example identity literals are replaced with generic names and a reserved fictional telephone number; executable reference bytes after the comment are unchanged.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: emergency-contacts.js"
+}

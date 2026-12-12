@@ -1,0 +1,123 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_github_mapping_and_unknowns",
+      "id": "test_github_mapping_and_unknowns",
+      "quote": "Sorry if this is a silly question, but could you help me create `scope_mapper.py`? I want to run it like this:\n\n`python scope_mapper.py [--provider github|google] INPUT_FILE`\n\nThe input file should be UTF-8 text with one or more OAuth scopes separated by spaces. The output should be exactly one JSON array of strings. If I don\u2019t choose a provider, please use GitHub.\n\nCould you also add a function named `map_scopes(scopes, provider=\"github\")`? It should take the whitespace-separated string and return the same list. If the provider is invalid or the input file is missing, can it exit with status 2 and print a short explanation on standard error, without a Python traceback? Thank you!"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_google_mapping",
+      "id": "test_google_mapping",
+      "quote": "Sorry if this is a silly question, but could you help me create `scope_mapper.py`? I want to run it like this:\n\n`python scope_mapper.py [--provider github|google] INPUT_FILE`\n\nThe input file should be UTF-8 text with one or more OAuth scopes separated by spaces. The output should be exactly one JSON array of strings. If I don\u2019t choose a provider, please use GitHub.\n\nCould you also add a function named `map_scopes(scopes, provider=\"github\")`? It should take the whitespace-separated string and return the same list. If the provider is invalid or the input file is missing, can it exit with status 2 and print a short explanation on standard error, without a Python traceback? Thank you!"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_result_dedup_order",
+      "id": "test_result_dedup_order",
+      "quote": "Sorry if this is a silly question, but could you help me create `scope_mapper.py`? I want to run it like this:\n\n`python scope_mapper.py [--provider github|google] INPUT_FILE`\n\nThe input file should be UTF-8 text with one or more OAuth scopes separated by spaces. The output should be exactly one JSON array of strings. If I don\u2019t choose a provider, please use GitHub.\n\nCould you also add a function named `map_scopes(scopes, provider=\"github\")`? It should take the whitespace-separated string and return the same list. If the provider is invalid or the input file is missing, can it exit with status 2 and print a short explanation on standard error, without a Python traceback? Thank you!"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_empty_unicode_and_errors",
+      "id": "test_empty_unicode_and_errors",
+      "quote": "Sorry if this is a silly question, but could you help me create `scope_mapper.py`? I want to run it like this:\n\n`python scope_mapper.py [--provider github|google] INPUT_FILE`\n\nThe input file should be UTF-8 text with one or more OAuth scopes separated by spaces. The output should be exactly one JSON array of strings. If I don\u2019t choose a provider, please use GitHub.\n\nCould you also add a function named `map_scopes(scopes, provider=\"github\")`? It should take the whitespace-separated string and return the same list. If the provider is invalid or the input file is missing, can it exit with status 2 and print a short explanation on standard error, without a Python traceback? Thank you!"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "scope_mapper.py",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "\"repo\": \"repository:read\",",
+      "before": "\"repo\": \"repository:read-write\",",
+      "expected": "UNSOLVED",
+      "file": "scope_mapper.py",
+      "id": "repo-permission-downgrade",
+      "kind": "replace",
+      "target": "test_github_mapping_and_unknowns"
+    },
+    {
+      "after": "if True:",
+      "before": "if mapped not in seen:",
+      "expected": "UNSOLVED",
+      "file": "scope_mapper.py",
+      "id": "duplicate-results",
+      "kind": "replace",
+      "target": "test_result_dedup_order"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "8346f0c0468da0d36b5ffca063ae2fc874cb0d4198f85be34132eab94788c081"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 335,
+      "role": "evaluator",
+      "sha256": "1fe15816f7b8c4b26d5f13760bcb13edab6cd0dc6c22ae471cce5c19c834d46e"
+    },
+    "evaluator/check.py": {
+      "bytes": 2778,
+      "role": "evaluator",
+      "sha256": "f295509fc5e08a15facb2b1a81b030f1e0375c41cbf71c6838b34107a1efec5f"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 4376,
+      "role": "evaluator",
+      "sha256": "b7587991a80fd3aec0c73c20f51f41233ea64b015b354a8463ef00e950f9608a"
+    },
+    "public/task.txt": {
+      "bytes": 2495,
+      "role": "instruction",
+      "sha256": "d7e48069ca5a52b956450491506c7d17042370c2108ff206683bafbf9f6d4c3b"
+    },
+    "reference/scope_mapper.py": {
+      "bytes": 5564,
+      "role": "reference",
+      "sha256": "f4e202a8211b5777230727c6098e105acc29d51bd8fb1fdb4be8d3f63fd85ab5"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-4e7c98bdcc9294b6d0bf",
+  "runtime": {
+    "command": [
+      "python",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/python@sha256:97983fa8cc88343512862c62307159a82261c3528dc025f79e5a3f7af43e50b4",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. The sole exception-context test is prospectively adapted from pytest.raises to unittest.assertRaises, preserving the exception type and message assertions; unnecessary wheels are omitted.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native Python task: scope_mapper.py"
+}
