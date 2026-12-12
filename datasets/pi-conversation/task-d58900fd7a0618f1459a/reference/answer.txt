@@ -1,0 +1,7 @@
+By 'search path' in that proposal, I meant a small route for finding relevant notes, not the operating system's PATH variable or a list of executable directories.
+
+The idea is to use a keyword or regular-expression query to narrow down the notes worth reading, then inspect the relevant matches instead of opening many files without a lead.
+
+For example, in the proposed structure, notes/index.md could help route a lookup to a relevant daily note under notes/daily/ or to durable notes in notes/MEMORY.md. That is an illustration of the suggested organization, not a claim that I found those files or searched your actual notes.
+
+This was an optional 'adopt later' suggestion, not a statement that the helper is already implemented. The same proposal says to keep the initial approach deterministic and that embeddings are not needed initially. Your question asks for clarification, so I am not treating it as permission to install or change anything.

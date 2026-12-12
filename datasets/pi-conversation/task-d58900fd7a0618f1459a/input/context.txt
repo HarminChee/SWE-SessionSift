@@ -1,0 +1,28 @@
+Yes — a few **high-value, low-risk** things are worth adopting.
+
+### Adopt now (I’d do these)
+1. **Make memory contract explicit in prompt/docs**
+   - “Memory is file-backed; if it isn’t written, it isn’t remembered.”
+   - “If user says *remember this*, write it to notes.”
+
+2. **Two-tier notes structure (OpenClaw-style, lightweight)**
+   - `notes/daily/YYYY-MM-DD.md` for running capture
+   - `notes/MEMORY.md` for curated durable facts/preferences
+   - Keep `notes/index.md` as catalog/router.
+
+3. **Pre-compaction memory nudge**
+   - Before `/compact`, do a quick reminder/step: “persist durable decisions to notes first.”
+   - Could be user-visible first; later make it silent/automatic if desired.
+
+### Adopt later (optional)
+4. **Memory retrieval helper**
+   - Add a simple notes search path (keyword/regex) so we don’t read many files blindly.
+   - Keep it deterministic; no embeddings needed initially.
+
+### Skip for now
+5. **Full vector memory stack**
+   - Too much complexity/cost/privacy surface for current needs.
+   - You already get good value from file-based memory + scoped context injection.
+
+So net: **yes, adopt guidance; avoid heavy infra**.  
+If you want, I can turn this into a concrete mini-plan as `#178D/#178E` follow-ups.
