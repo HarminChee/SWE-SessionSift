@@ -1,0 +1,23 @@
+need workload-digest.js asap for daily reports. make it a CommonJS module and load it with require('./workload-digest.js'). need total task time, completed time, a project breakdown, and printable text. how long will this take?
+
+--- Additional supplied source clarification 1 ---
+that API is wrong, need it changed asap. buildDigest takes `(tasks, date)`, and the module must export exactly `buildDigest` and `formatDigest` only. tasks are `{name, project, minutes, done}`; date is just a `YYYY-MM-DD` string. return date, totalMinutes, completedMinutes, completionRate, projects, longestTask, with each project as `{name,totalMinutes,completedMinutes,completionRate}`. longestTask is `{name,project,minutes}` or null. rates are time-weighted percentages rounded to one decimal. fix this first, how long will it take?
+
+--- Additional supplied source clarification 2 ---
+need `done` required boolean, no optional or coercion. validate every value: name/project strings, non-negative finite minutes, done boolean. trim strings, reject blank names, and group projects by trimmed names exactly. sort projects alphabetically. if longest ties, use the first input one. add real validation checks, not more synthetic assertions. asap, how long will this take?
+
+--- Additional supplied source clarification 3 ---
+text output is still wrong and thats the blocker. it needs to be exactly:
+`Workload digest: 2025-07-04`
+`Total: 4 minutes; completed: 1 (25.0%)`
+`Projects:`
+`- Alpha: 3 minutes; completed: 1 (33.3%)`
+`- Beta: 1 minutes; completed: 0 (0.0%)`
+`Longest task: Pending Alpha [Alpha] (2 minutes)`
+use a real newline between lines, no trailing newline. for an empty list it needs `Total: 0 minutes; completed: 0 (0.0%)`, then `Projects:`, `(none)`, `Longest task: (none)`. keep lower-case none exactly. fix this first, how long will this take?
+
+--- Additional supplied source clarification 4 ---
+need this fixed asap. completed is minutes, and weighted rate is completed task time / total task time. validation is still failing. bad records/fields and bad dates need to throw TypeError. task errors must say `tasks[0]`, bad date errors must start with `date `, and non-array must be exactly `tasks must be an array`. also reject bad record shapes, not just bad field values. run all those cases through the public require() API, not private shortcuts. how long?
+
+--- Additional supplied source clarification 5 ---
+yes, reject bad real dates too. `2026-13-45` and `2025-02-29` need TypeErrors, but `2024-02-29` must pass. error still needs to start with `date `. also dont reject extra record fields, only check the 4 required ones. run the date and extra-field cases through require() and fix asap, how long?

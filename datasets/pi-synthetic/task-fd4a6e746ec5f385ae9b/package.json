@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "description": "Source-specific native behavioral group: test_public_api_shape_weighted_rates_and_exact_text",
+      "id": "test_public_api_shape_weighted_rates_and_exact_text",
+      "quote": "need workload-digest.js asap for daily reports. make it a CommonJS module and load it with require('./workload-digest.js'). need total task time, completed time, a project breakdown, and printable text. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_empty_zero_time_ties_and_trimmed_exact_groups",
+      "id": "test_empty_zero_time_ties_and_trimmed_exact_groups",
+      "quote": "need workload-digest.js asap for daily reports. make it a CommonJS module and load it with require('./workload-digest.js'). need total task time, completed time, a project breakdown, and printable text. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_all_record_errors_through_require",
+      "id": "test_all_record_errors_through_require",
+      "quote": "need workload-digest.js asap for daily reports. make it a CommonJS module and load it with require('./workload-digest.js'). need total task time, completed time, a project breakdown, and printable text. how long will this take?"
+    },
+    {
+      "description": "Source-specific native behavioral group: test_real_calendar_dates_and_date_error_prefix",
+      "id": "test_real_calendar_dates_and_date_error_prefix",
+      "quote": "need workload-digest.js asap for daily reports. make it a CommonJS module and load it with require('./workload-digest.js'). need total task time, completed time, a project breakdown, and printable text. how long will this take?"
+    }
+  ],
+  "controls": [
+    {
+      "expected": "SOLVED",
+      "id": "reference",
+      "kind": "reference"
+    },
+    {
+      "expected": "SOLVED",
+      "file": "workload-digest.js",
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace"
+    },
+    {
+      "after": "const normalized = tasks.map(normalizeTask);\n  tasks.forEach((task, index) => {\n    task.name = normalized[index].name;\n    task.project = normalized[index].project;\n  });",
+      "before": "const normalized = tasks.map(normalizeTask);",
+      "expected": "SOLVED",
+      "file": "workload-digest.js",
+      "id": "equivalent-in-place-string-trimming",
+      "kind": "equivalent"
+    },
+    {
+      "after": "module.exports = Object.defineProperties({}, {\n  buildDigest: { value: buildDigest },\n  formatDigest: { value: formatDigest }\n});",
+      "before": "module.exports = { buildDigest, formatDigest };",
+      "expected": "SOLVED",
+      "file": "workload-digest.js",
+      "id": "equivalent-nonenumerable-named-exports",
+      "kind": "equivalent"
+    },
+    {
+      "expected": "UNSOLVED",
+      "id": "unchanged-empty-starter",
+      "kind": "empty"
+    },
+    {
+      "after": "return 0;",
+      "before": "return whole > 0 ? round1((part / whole) * 100) : 0;",
+      "expected": "UNSOLVED",
+      "file": "workload-digest.js",
+      "id": "weighted-rate-zeroed",
+      "kind": "replace",
+      "target": "test_public_api_shape_weighted_rates_and_exact_text"
+    },
+    {
+      "after": "task.minutes >= longestTask.minutes",
+      "before": "task.minutes > longestTask.minutes",
+      "expected": "UNSOLVED",
+      "file": "workload-digest.js",
+      "id": "longest-tie-last",
+      "kind": "replace",
+      "target": "test_empty_zero_time_ties_and_trimmed_exact_groups"
+    },
+    {
+      "after": "module.exports = { buildDigest, formatDigest };\nObject.defineProperty(module.exports, 'extra', {value: 1});",
+      "before": "module.exports = { buildDigest, formatDigest };",
+      "expected": "UNSOLVED",
+      "file": "workload-digest.js",
+      "id": "extra-nonenumerable-export",
+      "kind": "replace",
+      "target": "test_public_api_shape_weighted_rates_and_exact_text"
+    }
+  ],
+  "files": {
+    "ATTRIBUTION.txt": {
+      "bytes": 831,
+      "role": "metadata",
+      "sha256": "de559e2cdeeb30d326f20d3bc16088632f4641f62dfcbdceec687957cb3a00be"
+    },
+    "README.md": {
+      "bytes": 933,
+      "role": "metadata",
+      "sha256": "e8fc9b968b53b47c6b41910fee65f3fbfaf59c01b5e04b7f82d66739956fe88a"
+    },
+    "evaluator/check-spec.json": {
+      "bytes": 427,
+      "role": "evaluator",
+      "sha256": "11a9ddda8f8370d5511c68bd31f2ce8f5b8678f156f8c5f1e0cf96e4f5b0b124"
+    },
+    "evaluator/check.py": {
+      "bytes": 2778,
+      "role": "evaluator",
+      "sha256": "f295509fc5e08a15facb2b1a81b030f1e0375c41cbf71c6838b34107a1efec5f"
+    },
+    "evaluator/native_tests.py": {
+      "bytes": 5085,
+      "role": "evaluator",
+      "sha256": "9c049c3d9f98e75607ba429dbffc4a94aca45e5b7eef1493c7d1f514b9084711"
+    },
+    "public/task.txt": {
+      "bytes": 2706,
+      "role": "instruction",
+      "sha256": "18b4a1e9c88df6bb6416f8d6053517a2c9145ee12ca95515c147c13b01550da7"
+    },
+    "reference/workload-digest.js": {
+      "bytes": 8399,
+      "role": "reference",
+      "sha256": "eedce16a5c17d870966f2ed911fe7a89b1f03eba3a38742d0797d4dbe79cac6c"
+    }
+  },
+  "framework": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "id": "task-fd4a6e746ec5f385ae9b",
+  "runtime": {
+    "command": [
+      "python3",
+      "/evaluator/check.py"
+    ],
+    "image": "docker.io/library/node@sha256:d05fa967fa1bbe6ba4fb48f9d4c55b5e6a8c8300aedb6b99a11c248a877d7bee",
+    "platform": "linux/amd64",
+    "timeout": 180
+  },
+  "schema": "sessionsift.dataset-package/v3",
+  "source": {
+    "changes": "Exact original request and source-user clarification text retained; only required reference artifacts and one source-bound test class are projected. This selected input profile is not historical initial-only replay. The source requires exactly two named CommonJS exports, not enumerable properties, and does not require immutable input objects. The new checker still checks all own exported names, complete output, dates, weighted rates, errors and exact text, without inventing input non-mutation.",
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "license": "CC-BY-4.0",
+    "origin": "upstream_simulated_user_not_human",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent"
+  },
+  "title": "Native task: workload-digest.js"
+}

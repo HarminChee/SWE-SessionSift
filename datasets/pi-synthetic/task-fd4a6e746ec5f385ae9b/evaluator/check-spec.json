@@ -1,0 +1,19 @@
+{
+  "check_ids": [
+    "test_public_api_shape_weighted_rates_and_exact_text",
+    "test_empty_zero_time_ties_and_trimmed_exact_groups",
+    "test_all_record_errors_through_require",
+    "test_real_calendar_dates_and_date_error_prefix"
+  ],
+  "dependencies": [],
+  "node_version": "v22.23.3",
+  "python_version": [
+    3,
+    11,
+    2
+  ],
+  "required_outputs": [
+    "workload-digest.js"
+  ],
+  "test_class": "TestWorkload"
+}
