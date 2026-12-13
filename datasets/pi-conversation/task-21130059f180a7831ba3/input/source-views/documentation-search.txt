@@ -1,0 +1,33 @@
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/extensions.md:686:  // event.source - "interactive" (typed), "rpc" (API), or "extension" (via sendUserMessage)
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/extensions.md:729:`false` in print mode (`-p`) and JSON mode. `true` in interactive and RPC mode. In RPC mode, dialog methods (`select`, `confirm`, `input`, `editor`) work via the extension UI sub-protocol, and fire-and-forget methods (`notify`, `setStatus`, `setWidget`, `setTitle`, `setEditorText`) emit requests to the client. Some TUI-specific methods are no-ops or return defaults (see [rpc.md](rpc.md#extension-ui-protocol)).
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/extensions.md:760:- **RPC mode:** Deferred until the next idle state (after completing the current command response, when waiting for the next command).
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/extensions.md:1124:The list matches the RPC `get_commands` ordering: extensions first, then templates, then skills.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/extensions.md:1966:| RPC (`--mode rpc`) | JSON protocol | Host handles UI, see [rpc.md](rpc.md) |
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:1:# RPC Mode
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:3:RPC mode enables headless operation of the coding agent via a JSON protocol over stdin/stdout. This is useful for embedding the agent in other applications, IDEs, or custom UIs.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:5:**Note for Node.js/TypeScript users**: If you're building a Node.js application, consider using `AgentSession` directly from `@mariozechner/pi-coding-agent` instead of spawning a subprocess. See [`src/core/agent-session.ts`](../src/core/agent-session.ts) for the API. For a subprocess-based TypeScript client, see [`src/modes/rpc/rpc-client.ts`](../src/modes/rpc/rpc-client.ts).
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:7:## Starting RPC Mode
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:10:pi --mode rpc [options]
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:29:RPC mode uses strict JSONL semantics with LF (`\n`) as the only record delimiter.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:36:In particular, Node `readline` is not protocol-compliant for RPC mode because it also splits on `U+2028` and `U+2029`, which are valid inside JSON strings.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:933:Extensions can request user interaction via `ctx.ui.select()`, `ctx.ui.confirm()`, etc. In RPC mode, these are translated into a request/response sub-protocol on top of the base command/event flow.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:942:Some `ExtensionUIContext` methods are not supported or degraded in RPC mode because they require direct TUI access:
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:952:Note: `ctx.hasUI` is `true` in RPC mode because the dialog and fire-and-forget methods are functional via the extension UI sub-protocol.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:1071:Send `widgetLines: undefined` (or omit it) to clear the widget. The `widgetPlacement` field is `"aboveEditor"` (default) or `"belowEditor"`. Only string arrays are supported in RPC mode; component factories are ignored.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:1153:- [`src/modes/rpc/rpc-types.ts`](../src/modes/rpc/rpc-types.ts) - RPC command/response types, extension UI request/response types
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:1232:Created by the `bash` RPC command (not by LLM tool calls):
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:1269:    ["pi", "--mode", "rpc", "--no-session"],
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:1300:See [`test/rpc-example.ts`](../test/rpc-example.ts) for a complete interactive example, or [`src/modes/rpc/rpc-client.ts`](../src/modes/rpc/rpc-client.ts) for a typed client implementation.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:1302:For a complete example of handling the extension UI protocol, see [`examples/rpc-extension-ui.ts`](../examples/rpc-extension-ui.ts) which pairs with the [`examples/extensions/rpc-demo.ts`](../examples/extensions/rpc-demo.ts) extension.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/rpc.md:1308:const agent = spawn("pi", ["--mode", "rpc", "--no-session"]);
+Binary file /Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/images/exy.png matches
+Binary file /Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/images/interactive-mode.png matches
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:887:### runRpcMode
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:889:JSON-RPC mode for subprocess integration:
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:892:import { createAgentSession, runRpcMode } from "@mariozechner/pi-coding-agent";
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:896:await runRpcMode(session);  // Reads JSON commands from stdin, writes to stdout
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:899:See [RPC documentation](rpc.md) for the JSON protocol.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:901:## RPC Mode Alternative
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:906:pi --mode rpc --no-session
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:909:See [RPC documentation](rpc.md) for the JSON protocol.
+/Users/source-user/.local/lib/node_modules/@mariozechner/pi-coding-agent/docs/sdk.md:917:RPC mode is preferred when:

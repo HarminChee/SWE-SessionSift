@@ -1,0 +1,1 @@
+what is 'rpc mode'? we use it in pi symphony but i don't know what rpc is or how it's differnt to just pi -p

@@ -1,0 +1,23 @@
+# pi-symphony
+
+Unattended issue orchestration for Pi. Polls a [REDACTED-INTERNAL] board for eligible issues, creates an isolated workspace per issue, launches a Pi worker in RPC mode, and manages the full lifecycle through to PR creation, self-review, and merge.
+
+## Install location
+
+When installed via `pi install git:github.com/tmustier/pi-symphony`, the repo lives at:
+
+```
+~/.pi/agent/git/github.com/tmustier/pi-symphony/
+```
+
+All paths in this skill are relative to that root unless otherwise noted.
+
+## Key concepts
+
+- **WORKFLOW.md** — a repo-owned config file (YAML frontmatter + optional prompt template) that defines tracker settings, workspace root, agent concurrency, Pi model/thinking, PR policy, and orchestration phases. Lives in the target repo.
+- **Orchestrator** — an Elixir/OTP daemon that polls [REDACTED-INTERNAL], manages state, spawns Pi workers, and serves a dashboard. Built from `orchestrator/elixir/`.
+- **Orchestration phases** — machine-facing execution state (implementing, reviewing, waiting_for_checks, waiting_for_human, rework, blocked, ready_to_merge, merging). Separate from human-facing [REDACTED-INTERNAL] states.
+- **Workpad** — a [REDACTED-INTERNAL] issue comment owned by symphony containing a YAML metadata block that tracks phase, branch, PR number, review state, and merge state.
+- **Worker extensions** — TypeScript Pi extensions loaded into each worker: `workspace-guard` (path safety), `proof` (artifact e[REDACTED-INTERNAL]rt), `linear-graphql` (tracker mutations).
+- **Proof artifacts** — session transcripts, event logs, summaries, and e[REDACTED-INTERNAL]rted HTML captured per run.
+
