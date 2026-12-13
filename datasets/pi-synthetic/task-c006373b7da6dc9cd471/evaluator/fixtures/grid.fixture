@@ -1,0 +1,129 @@
+{
+  "strikes": [
+    {
+      "latitude": -90,
+      "longitude": -180,
+      "intensity": 0
+    },
+    {
+      "latitude": -90,
+      "longitude": -127.125,
+      "intensity": 24.5
+    },
+    {
+      "latitude": -90,
+      "longitude": 0,
+      "intensity": 25
+    },
+    {
+      "latitude": -90,
+      "longitude": 43.875,
+      "intensity": 30
+    },
+    {
+      "latitude": -90,
+      "longitude": 180,
+      "intensity": 49
+    },
+    {
+      "latitude": -73.275,
+      "longitude": -180,
+      "intensity": 24.5
+    },
+    {
+      "latitude": -73.275,
+      "longitude": -127.125,
+      "intensity": 25
+    },
+    {
+      "latitude": -73.275,
+      "longitude": 0,
+      "intensity": 30
+    },
+    {
+      "latitude": -73.275,
+      "longitude": 43.875,
+      "intensity": 49
+    },
+    {
+      "latitude": -73.275,
+      "longitude": 180,
+      "intensity": 50
+    },
+    {
+      "latitude": 0,
+      "longitude": -180,
+      "intensity": 25
+    },
+    {
+      "latitude": 0,
+      "longitude": -127.125,
+      "intensity": 30
+    },
+    {
+      "latitude": 0,
+      "longitude": 0,
+      "intensity": 49
+    },
+    {
+      "latitude": 0,
+      "longitude": 43.875,
+      "intensity": 50
+    },
+    {
+      "latitude": 0,
+      "longitude": 180,
+      "intensity": 100
+    },
+    {
+      "latitude": 49.125,
+      "longitude": -180,
+      "intensity": 30
+    },
+    {
+      "latitude": 49.125,
+      "longitude": -127.125,
+      "intensity": 49
+    },
+    {
+      "latitude": 49.125,
+      "longitude": 0,
+      "intensity": 50
+    },
+    {
+      "latitude": 49.125,
+      "longitude": 43.875,
+      "intensity": 100
+    },
+    {
+      "latitude": 49.125,
+      "longitude": 180,
+      "intensity": 0
+    },
+    {
+      "latitude": 90,
+      "longitude": -180,
+      "intensity": 49
+    },
+    {
+      "latitude": 90,
+      "longitude": -127.125,
+      "intensity": 50
+    },
+    {
+      "latitude": 90,
+      "longitude": 0,
+      "intensity": 100
+    },
+    {
+      "latitude": 90,
+      "longitude": 43.875,
+      "intensity": 0
+    },
+    {
+      "latitude": 90,
+      "longitude": 180,
+      "intensity": 24.5
+    }
+  ]
+}

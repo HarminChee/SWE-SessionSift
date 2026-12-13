@@ -1,0 +1,12 @@
+{
+  "strikes": [
+    {
+      "latitude": 0,
+      "longitude": 0
+    },
+    {
+      "latitude": "bad",
+      "longitude": 4
+    }
+  ]
+}

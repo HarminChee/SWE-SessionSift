@@ -18,6 +18,15 @@ Original request text can contain meaningful Markdown line breaks, and
 source-bound test projections preserve separator lines. Their scoped Git
 whitespace rules do not alter the framework code's formatting checks.
 
+Large native validation certificates may use
+`sessionsift.dataset-package-validation/v2`. Their readable control summaries
+are accompanied by `complete_controls`: deterministic gzip/base64 of the entire
+canonical control array, with its uncompressed byte count and SHA-256. This is
+lossless transport only: original decisions, full reasons and isolation evidence
+remain present. Decode with the standard-library `base64`, `gzip` and `json`
+modules, verify size/hash, and compare the summaries before consuming the evidence.
+It does not change the task, evaluator, controls or their recorded outcomes.
+
 ## Obtain the published packages
 
 The current packages are on the publication branch, not necessarily on `main`:

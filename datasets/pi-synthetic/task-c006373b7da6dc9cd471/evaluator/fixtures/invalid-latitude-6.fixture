@@ -1,0 +1,9 @@
+{
+  "strikes": [
+    {
+      "latitude": -90.00000001,
+      "longitude": 0,
+      "intensity": 30
+    }
+  ]
+}

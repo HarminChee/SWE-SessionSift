@@ -1,0 +1,43 @@
+{
+  "strikes": [
+    {
+      "latitude": 0,
+      "longitude": 0,
+      "intensity": 1e-07
+    },
+    {
+      "latitude": 0,
+      "longitude": 0,
+      "intensity": 1.23e-08
+    },
+    {
+      "latitude": 0,
+      "longitude": 0,
+      "intensity": 5e-324
+    },
+    {
+      "latitude": 0,
+      "longitude": 0,
+      "intensity": 1e-06
+    },
+    {
+      "latitude": 0,
+      "longitude": 0,
+      "intensity": 24.5
+    },
+    {
+      "latitude": 0,
+      "longitude": 0,
+      "intensity": 100
+    },
+    {
+      "latitude": 0,
+      "longitude": 0
+    },
+    {
+      "latitude": 0,
+      "longitude": 0,
+      "intensity": 99.99999999999999
+    }
+  ]
+}

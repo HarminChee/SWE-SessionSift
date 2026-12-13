@@ -1,0 +1,1016 @@
+{
+  "node_version": "v22.23.3",
+  "python_version": "3.11.2",
+  "check_ids": [
+    "strike-projection-radius-opacity-colors",
+    "strike-half-up-and-two-decimal-output",
+    "strike-accessibility-namespace-direct-circles",
+    "strike-empty-input",
+    "strike-invalid-input-preserves-output",
+    "strike-exact-usage"
+  ],
+  "cases": [
+    {
+      "id": "projection-and-colors",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-projection-radius-opacity-colors",
+        "strike-accessibility-namespace-direct-circles"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/projection-and-colors.fixture",
+      "fixture_bytes": 753,
+      "fixture_sha256": "0fc3348879f47a773eaa836522786ac4a15fb113144db989761a4bc6d0884c1e"
+    },
+    {
+      "id": "half-up-ties",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-half-up-and-two-decimal-output",
+        "strike-accessibility-namespace-direct-circles"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/half-up-ties.fixture",
+      "fixture_bytes": 469,
+      "fixture_sha256": "5e5261b4ce2915186c3360140d6d0629caa6f9079a85a25353c6ccc3eead71a4"
+    },
+    {
+      "id": "just-below-half",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-half-up-and-two-decimal-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/just-below-half.fixture",
+      "fixture_bytes": 250,
+      "fixture_sha256": "74a42583c360229777277e12c1477630b8e9d8c098692d6f49558eeca2099241"
+    },
+    {
+      "id": "just-above-half",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-half-up-and-two-decimal-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/just-above-half.fixture",
+      "fixture_bytes": 250,
+      "fixture_sha256": "34e372b9fbc137486c639477fbef7c8334e2f7147935ff3908161f251c7dce3f"
+    },
+    {
+      "id": "ordinary-decimal-metadata",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-half-up-and-two-decimal-output",
+        "strike-accessibility-namespace-direct-circles"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/ordinary-decimal-metadata.fixture",
+      "fixture_bytes": 657,
+      "fixture_sha256": "40077317e59b1e09e4b766dc4f6d6b8e28cce86d66eee81366726e936901f4d3"
+    },
+    {
+      "id": "input-order-and-repeated-positions",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-projection-radius-opacity-colors",
+        "strike-accessibility-namespace-direct-circles"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/input-order-and-repeated-positions.fixture",
+      "fixture_bytes": 444,
+      "fixture_sha256": "132498f80e720d207bb8140b40cd1ffd415b235960a92a4132083c32a0618baf"
+    },
+    {
+      "id": "grid",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-projection-radius-opacity-colors"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/grid.fixture",
+      "fixture_bytes": 2133,
+      "fixture_sha256": "4b11eb62336beb74e6cdb4f8eb447fa1ef9e6a0ab25526fcc0f50c24a7db46f2"
+    },
+    {
+      "id": "unrestricted-root-metadata",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-projection-radius-opacity-colors",
+        "strike-accessibility-namespace-direct-circles"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/unrestricted-root-metadata.fixture",
+      "fixture_bytes": 114,
+      "fixture_sha256": "66f9b01434b1da2187c0d5141e1def2770a54dadce8b874ed16ba047384e239d"
+    },
+    {
+      "id": "empty-array",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-empty-input"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/empty-array.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "a6483cd1dd2089a99a5cf8db5be97670091cd0fc8ea5c77f2f82d31d4f264183"
+    },
+    {
+      "id": "empty-with-unrelated-root-metadata",
+      "input_kind": "file",
+      "expected": "success",
+      "checks": [
+        "strike-empty-input"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/empty-with-unrelated-root-metadata.fixture",
+      "fixture_bytes": 35,
+      "fixture_sha256": "8a5a4e7e6398d45911d84d79503a588d91ac82bca89fbfd4f1dbf384630e6589"
+    },
+    {
+      "id": "null-root",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/null-root.fixture",
+      "fixture_bytes": 5,
+      "fixture_sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "id": "array-root",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/array-root.fixture",
+      "fixture_bytes": 3,
+      "fixture_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "id": "numeric-root",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/numeric-root.fixture",
+      "fixture_bytes": 2,
+      "fixture_sha256": "10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58"
+    },
+    {
+      "id": "string-root",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/string-root.fixture",
+      "fixture_bytes": 10,
+      "fixture_sha256": "8ad2fe48e32635c0d22199e42f9ff7af6e9086b2b7d119525a6c99793c4bfdd8"
+    },
+    {
+      "id": "missing-strikes",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/missing-strikes.fixture",
+      "fixture_bytes": 3,
+      "fixture_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "id": "null-strikes",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/null-strikes.fixture",
+      "fixture_bytes": 22,
+      "fixture_sha256": "df269137ce0dd13b59142c5ca54f98d4448b3baf327c612954afef7a250cccdf"
+    },
+    {
+      "id": "object-strikes",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/object-strikes.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "fff4e63e3d674ca938182b65c950a227283af8701ba5cc808b06f0b44be9ae4a"
+    },
+    {
+      "id": "string-strikes",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/string-strikes.fixture",
+      "fixture_bytes": 22,
+      "fixture_sha256": "e7b365e99c0e4b8af27f1dbb348c19ed6f27d9c0a1563219d6ec9a0a24995114"
+    },
+    {
+      "id": "boolean-strikes",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/boolean-strikes.fixture",
+      "fixture_bytes": 23,
+      "fixture_sha256": "ba9471a11edf746a27134324265cd2fd1a52dfea03adf8e96d19aecf89a0cc82"
+    },
+    {
+      "id": "null-strike",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/null-strike.fixture",
+      "fixture_bytes": 32,
+      "fixture_sha256": "9333764cfd6b0ddc056e26f595c54f8e60f0330837fde32efb12c20f7ff6b1ef"
+    },
+    {
+      "id": "array-strike",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/array-strike.fixture",
+      "fixture_bytes": 30,
+      "fixture_sha256": "2cbfea2b57cdc09e7d6d34e89feef98684b22348c63e4631ca0cf189317df989"
+    },
+    {
+      "id": "string-strike",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/string-strike.fixture",
+      "fixture_bytes": 36,
+      "fixture_sha256": "a9330d1eed6666a9e70618ec3c35b7ed4e926de4e9836b6e4d2a81fcfa315d2d"
+    },
+    {
+      "id": "number-strike",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/number-strike.fixture",
+      "fixture_bytes": 29,
+      "fixture_sha256": "12fdfda5019f57338253b60f92ecfe6c449c0664b5067290592cb59f64a8a955"
+    },
+    {
+      "id": "boolean-strike",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/boolean-strike.fixture",
+      "fixture_bytes": 32,
+      "fixture_sha256": "80c69c9559838e1792a709f1a6836954f7b65fb7d52846de377c80fef30fcd0e"
+    },
+    {
+      "id": "empty-strike",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/empty-strike.fixture",
+      "fixture_bytes": 30,
+      "fixture_sha256": "57a0aa1a2968e5b9bd07683d9715ec1c1d0cb226bcac877fc3ccaddfc9c88ddb"
+    },
+    {
+      "id": "wrong-coordinate-names",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/wrong-coordinate-names.fixture",
+      "fixture_bytes": 66,
+      "fixture_sha256": "50273b043a1a003297c9b9a748c579e8f5aea08d69117ca53ec0e7030e771706"
+    },
+    {
+      "id": "missing-latitude",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/missing-latitude.fixture",
+      "fixture_bytes": 56,
+      "fixture_sha256": "c0de6a6be0f4d9507ae6e6549f35e296bce8354e0cbd09c942f1935fcc5a478f"
+    },
+    {
+      "id": "missing-longitude",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/missing-longitude.fixture",
+      "fixture_bytes": 55,
+      "fixture_sha256": "d440fc7685e21bea7fa4eb51d3f62ab9b256e2b45d92fa0396b334b48b2b7979"
+    },
+    {
+      "id": "extra-strike-field",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/extra-strike-field.fixture",
+      "fixture_bytes": 99,
+      "fixture_sha256": "771b6300c293c54017e0343ca5a6c3c201fc86d268227be17749d4b733b0727d"
+    },
+    {
+      "id": "valid-before-invalid",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/valid-before-invalid.fixture",
+      "fixture_bytes": 136,
+      "fixture_sha256": "33dd59f68c6f641a842b09086cc6b2725c0ad7c3468e153b10883c593d39d34d"
+    },
+    {
+      "id": "invalid-latitude-0",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-latitude-0.fixture",
+      "fixture_bytes": 102,
+      "fixture_sha256": "8a3c41525fb528a591ad63332f434b3c814edb2361e2aff309e6b49ee9fb2f34"
+    },
+    {
+      "id": "invalid-latitude-1",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-latitude-1.fixture",
+      "fixture_bytes": 104,
+      "fixture_sha256": "91ca53888eca4935f0da9f504aaca65d3b9b2c032c0256cf942dde80bb5048c6"
+    },
+    {
+      "id": "invalid-latitude-2",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-latitude-2.fixture",
+      "fixture_bytes": 103,
+      "fixture_sha256": "bfda6e91b0981f3907b49978514bfcbe6f9ed6d41aa6d7ffc7133eb8d849fe82"
+    },
+    {
+      "id": "invalid-latitude-3",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-latitude-3.fixture",
+      "fixture_bytes": 101,
+      "fixture_sha256": "a4ce2f67b79e3618ba5c329f561bf16421d965f8a1eeb0b760a4fcc780aeaf59"
+    },
+    {
+      "id": "invalid-latitude-4",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-latitude-4.fixture",
+      "fixture_bytes": 101,
+      "fixture_sha256": "8581282ad6ea41ca4f45d6e799a0c5c2e0bbabc49789ccb9430e95a9e0c3f8a1"
+    },
+    {
+      "id": "invalid-latitude-5",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-latitude-5.fixture",
+      "fixture_bytes": 110,
+      "fixture_sha256": "0415fa191c17d345985e90ee6291403743d2cde46436b58afd6a808325e2909d"
+    },
+    {
+      "id": "invalid-latitude-6",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-latitude-6.fixture",
+      "fixture_bytes": 111,
+      "fixture_sha256": "278038718433625e4ce81efa1da18bf791b8863c71082ae41f2d9f4e083c2e27"
+    },
+    {
+      "id": "invalid-longitude-0",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-longitude-0.fixture",
+      "fixture_bytes": 102,
+      "fixture_sha256": "f2faccaad8a617f105eb994dada66dd28182b3f4ce197c20006af1a64e486b79"
+    },
+    {
+      "id": "invalid-longitude-1",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-longitude-1.fixture",
+      "fixture_bytes": 103,
+      "fixture_sha256": "d50a79196a5b9ca9c7d4bcdf3936d71a04205b28f3e19425ea263878bceef58e"
+    },
+    {
+      "id": "invalid-longitude-2",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-longitude-2.fixture",
+      "fixture_bytes": 103,
+      "fixture_sha256": "0ae7e44274b30bec3d3a341914c675c25627ed00b4f4cf3f942d3e783e8e209e"
+    },
+    {
+      "id": "invalid-longitude-3",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-longitude-3.fixture",
+      "fixture_bytes": 101,
+      "fixture_sha256": "11adc9d8bcdfc863dee426af9fca924da9f2953fa2d4adc9501fbd4275e62fb6"
+    },
+    {
+      "id": "invalid-longitude-4",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-longitude-4.fixture",
+      "fixture_bytes": 101,
+      "fixture_sha256": "29b1dee81492b1aab24e69c70eb700a8a0b2b55ab12425c911ce0a7fa8ca5ceb"
+    },
+    {
+      "id": "invalid-longitude-5",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-longitude-5.fixture",
+      "fixture_bytes": 111,
+      "fixture_sha256": "3d7a65d8bc46ceefdeab6dd012ce241963dab93e88fe99273561e2eceafdfcd9"
+    },
+    {
+      "id": "invalid-longitude-6",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-longitude-6.fixture",
+      "fixture_bytes": 112,
+      "fixture_sha256": "7d141151779ab8735165c243581923c5e3175bec01ec9d71c213c945edf082d8"
+    },
+    {
+      "id": "invalid-intensity-0",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-intensity-0.fixture",
+      "fixture_bytes": 102,
+      "fixture_sha256": "7f9852e31b2bb1e75d4dfdc41ffa6dfb873e9b3ea68a761413cb74e163aca89b"
+    },
+    {
+      "id": "invalid-intensity-1",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-intensity-1.fixture",
+      "fixture_bytes": 103,
+      "fixture_sha256": "4606ff101144c53b94c802fba03dd75ffc62f7942a2bb7ea1b435949d5798fc8"
+    },
+    {
+      "id": "invalid-intensity-2",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-intensity-2.fixture",
+      "fixture_bytes": 102,
+      "fixture_sha256": "f4016f1f8c2d080d6a50bd42168def150e8a4b770768269ed750492bec1bad9c"
+    },
+    {
+      "id": "invalid-intensity-3",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-intensity-3.fixture",
+      "fixture_bytes": 100,
+      "fixture_sha256": "e92e277b5627878ecfb8019b6e2bc3c3e35a95aeab7a1f99227304a35868f03b"
+    },
+    {
+      "id": "invalid-intensity-4",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-intensity-4.fixture",
+      "fixture_bytes": 100,
+      "fixture_sha256": "37ab2a117eb90306bb3ef2f500402acb65640c4af1a42f424d2fd1e5ff08ff39"
+    },
+    {
+      "id": "invalid-intensity-5",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-intensity-5.fixture",
+      "fixture_bytes": 104,
+      "fixture_sha256": "c7e002fbed737ee375930a9ce3f75bcf22a63d54854d44b0f36c310ed82e74b8"
+    },
+    {
+      "id": "invalid-intensity-6",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/invalid-intensity-6.fixture",
+      "fixture_bytes": 110,
+      "fixture_sha256": "2b1514051f66b5c53c99ecbc37c325a6771a4d47931e22e571a0cfdb6ccd194c"
+    },
+    {
+      "id": "malformed-json",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/malformed-json.fixture",
+      "fixture_bytes": 12,
+      "fixture_sha256": "d0dddfd46d884cf31641dfa1078b04dc84e32011eabcaf21e57ae27abfbf27ea"
+    },
+    {
+      "id": "trailing-data",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/trailing-data.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "6ed4a198aab32cc0f216673b4dadd52ae19be8acea4ed2e607e07c55b8923c45"
+    },
+    {
+      "id": "non-json-nan",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/non-json-nan.fixture",
+      "fixture_bytes": 44,
+      "fixture_sha256": "5719c19da4bf5a79a1e3bf31eb15d1e285d9b8cb09ed6b865a71a84bf55b8717"
+    },
+    {
+      "id": "non-json-infinity",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/non-json-infinity.fixture",
+      "fixture_bytes": 49,
+      "fixture_sha256": "3e75881b9e9e0868581313dbc3e4411175a260c457c78635afafedd46f4e8189"
+    },
+    {
+      "id": "overflow-latitude",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/overflow-latitude.fixture",
+      "fixture_bytes": 46,
+      "fixture_sha256": "61b12952055591097e5714a9d104fd6228d56a24ec4b1ab57d8b2e82d244118a"
+    },
+    {
+      "id": "overflow-longitude",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/overflow-longitude.fixture",
+      "fixture_bytes": 47,
+      "fixture_sha256": "6b014fc5ec673cec33b017609589514934bc4621b62518d148f0af43a1b5825e"
+    },
+    {
+      "id": "overflow-intensity",
+      "input_kind": "file",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ],
+      "fixture": "fixtures/overflow-intensity.fixture",
+      "fixture_bytes": 60,
+      "fixture_sha256": "f4d55fe9d3a995264dd8591443a29973eb1ff10a71825bf94f16a60683199e8a"
+    },
+    {
+      "id": "unreadable-missing",
+      "input_kind": "missing",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ]
+    },
+    {
+      "id": "unreadable-directory",
+      "input_kind": "directory",
+      "expected": "error",
+      "checks": [
+        "strike-invalid-input-preserves-output"
+      ],
+      "argv": [
+        "{input}",
+        "{output}"
+      ]
+    },
+    {
+      "id": "no-arguments",
+      "input_kind": "file",
+      "expected": "usage",
+      "checks": [
+        "strike-exact-usage"
+      ],
+      "argv": [],
+      "fixture": "fixtures/no-arguments.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "a6483cd1dd2089a99a5cf8db5be97670091cd0fc8ea5c77f2f82d31d4f264183"
+    },
+    {
+      "id": "one-argument",
+      "input_kind": "file",
+      "expected": "usage",
+      "checks": [
+        "strike-exact-usage"
+      ],
+      "argv": [
+        "{input}"
+      ],
+      "fixture": "fixtures/one-argument.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "a6483cd1dd2089a99a5cf8db5be97670091cd0fc8ea5c77f2f82d31d4f264183"
+    },
+    {
+      "id": "three-arguments",
+      "input_kind": "file",
+      "expected": "usage",
+      "checks": [
+        "strike-exact-usage"
+      ],
+      "argv": [
+        "{input}",
+        "{output}",
+        "extra"
+      ],
+      "fixture": "fixtures/three-arguments.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "a6483cd1dd2089a99a5cf8db5be97670091cd0fc8ea5c77f2f82d31d4f264183"
+    },
+    {
+      "id": "four-arguments",
+      "input_kind": "file",
+      "expected": "usage",
+      "checks": [
+        "strike-exact-usage"
+      ],
+      "argv": [
+        "{input}",
+        "{output}",
+        "extra",
+        "again"
+      ],
+      "fixture": "fixtures/four-arguments.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "a6483cd1dd2089a99a5cf8db5be97670091cd0fc8ea5c77f2f82d31d4f264183"
+    },
+    {
+      "id": "single-help",
+      "input_kind": "file",
+      "expected": "usage",
+      "checks": [
+        "strike-exact-usage"
+      ],
+      "argv": [
+        "--help"
+      ],
+      "fixture": "fixtures/single-help.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "a6483cd1dd2089a99a5cf8db5be97670091cd0fc8ea5c77f2f82d31d4f264183"
+    },
+    {
+      "id": "help-input",
+      "input_kind": "file",
+      "expected": "usage",
+      "checks": [
+        "strike-exact-usage"
+      ],
+      "argv": [
+        "--help",
+        "{output}"
+      ],
+      "fixture": "fixtures/help-input.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "a6483cd1dd2089a99a5cf8db5be97670091cd0fc8ea5c77f2f82d31d4f264183"
+    },
+    {
+      "id": "help-output",
+      "input_kind": "file",
+      "expected": "usage",
+      "checks": [
+        "strike-exact-usage"
+      ],
+      "argv": [
+        "{input}",
+        "--help"
+      ],
+      "fixture": "fixtures/help-output.fixture",
+      "fixture_bytes": 20,
+      "fixture_sha256": "a6483cd1dd2089a99a5cf8db5be97670091cd0fc8ea5c77f2f82d31d4f264183"
+    }
+  ]
+}

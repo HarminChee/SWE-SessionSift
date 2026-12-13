@@ -1,0 +1,22 @@
+can you make a strike-map.js thing that puts the lightning spots from a JSON file onto an SVG world map? i want to run it with `node strike-map.js input.json output.svg`. the file has a `strikes` array with number values for latitude and longitude, and maybe intensity too, though that should just be 30 when it’s missing. could the map be 1000 by 600 and use the normal way of turning longitude and latitude into map positions? also, each strike should get a circle, with the stronger ones easier to see.
+
+--- Additional supplied source clarification 1 ---
+sorry, that’s not quite what i meant. don’t use other field names, numbers written as text, out-of-range values, skipped records, `--help`, or intensity values past 0–100. the input should be rejected unless it has exactly a finite number `latitude` from -90 to 90 and `longitude` from -180 to 180, plus an optional finite number `intensity` from 0 to 100. please use the `latitude` and `longitude` formulas i gave. round coordinate, radius, and opacity output to two decimals, with halfway cases going up. errors need to start with `Error:`, and if reading or checking the input fails, don’t touch or make the output file.
+
+--- Additional supplied source clarification 2 ---
+that part looks right now: x is `(longitude + 180) / 360 * 1000`, and y is `(90 - latitude) / 180 * 600`. can you also make the radius `4 + intensity / 20` and the opacity `0.35 + intensity / 200`? the colors should be blue `#4da6ff` when it’s below 25, yellow `#f2d024` from 25 up to but not including 50, and orange `#ff5733` at 50 or higher. and please make the map accessible somehow, with the title lightning-strike-map, a description that begins with `Strike count:` and has the exact count, plus a Low, Medium, High legend.
+
+--- Additional supplied source clarification 3 ---
+so i think the title needs to say exactly `Lightning strike map`. and the description should be exactly `Strike count: N`, with nothing after the number. the legend needs exactly `Low`, `Medium`, and `High`, each with its own rectangle color box. also, the strike circles should be right under the main SVG thing, not tucked inside another group, and they need to stay in the same order as the input. can you fix that?
+
+--- Additional supplied source clarification 4 ---
+the little color boxes still aren’t showing up in the file, so can you check what’s going on there? they need `data-legend-color` values `low`, `medium`, and `high`, with the matching fill colors as `#4da6ff`, `#f2d024`, and `#ff5733`. also, if the strikes list is empty, please keep the usual title and description in there. and for a bad command line, the only usage line should be exactly `Usage: node strike-map.js input.json output.svg`.
+
+--- Additional supplied source clarification 5 ---
+can you fix the wrong-arguments bit? when the count is off, it should print just `Usage: node strike-map.js input.json output.svg` and nothing else, then quit with code 1. also, while you’re in there, add `data-index` to each strike circle using its zero-based spot in the input, and `data-intensity` with the value it actually uses, so it should still be 30 when that part was left out.
+
+--- Additional supplied source clarification 6 ---
+yes, could you change the `data-intensity` values to normal decimal strings? the default one should be `30`, and values like 0, 24.5, and 100 should show as `0`, `24.5`, and `100`. the radius, opacity, and coordinates still need exactly two decimals though. also, when the array is empty, the SVG needs to have the text `No strike data` in it; the title and count description can stay too, but that empty-state bit needs to be there.
+
+--- Additional supplied source clarification 7 ---
+one last thing, can you make sure the main SVG and all the stuff inside it use the `http://www.w3.org/2000/svg` namespace? i don’t want the circles or legend bits ending up in the normal HTML one somehow. everything else seems okay now.

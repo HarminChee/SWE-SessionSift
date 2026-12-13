@@ -1,0 +1,43 @@
+Source requests: Specific Labs / Scaffold-Agent.
+https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent
+Fixed revision: ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b
+Source license: CC-BY-4.0.
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+The original user is explicitly simulated, not an independently verified human.
+Changes: the complete initial request and all seven distinct later user messages
+are supplied up front in first-occurrence order with separator headings. Repeated
+occurrences were verified, not promoted to new tasks. The later title correction
+supersedes the earlier title wording. This is a clarified-input evaluation,
+not a replay of the historical initial-only interaction or a historical score.
+No assistant answer, hidden reasoning, generated summary, raw transcript,
+opaque source identifier or personal host path is included.
+Distinctive licensed text may remain searchable after identifier removal.
+
+The Node reference, XML-based checker, synthetic fixtures and integration text
+are newly curator-authored under the MIT license below, not copied historical
+assistant output. This does not relicense the CC-BY source text.
+The official Node image supplies Python and is acquired separately by digest;
+no interpreter, operating-system image or dependency binary is bundled here.
+
+MIT License
+
+Copyright (c) 2026 SWE-SessionSift contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

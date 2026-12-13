@@ -1,0 +1,29 @@
+{
+  "strikes": [
+    {
+      "latitude": 4.25,
+      "longitude": -20.5,
+      "intensity": 50
+    },
+    {
+      "latitude": -5.75,
+      "longitude": 123.25,
+      "intensity": 0
+    },
+    {
+      "latitude": 4.25,
+      "longitude": -20.5,
+      "intensity": 0.1
+    },
+    {
+      "latitude": -90,
+      "longitude": -180,
+      "intensity": 100
+    },
+    {
+      "latitude": 90,
+      "longitude": 180,
+      "intensity": 30
+    }
+  ]
+}
