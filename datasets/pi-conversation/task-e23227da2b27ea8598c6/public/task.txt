@@ -1,0 +1,1 @@
+How does Pi render tables? Please can we investigate?

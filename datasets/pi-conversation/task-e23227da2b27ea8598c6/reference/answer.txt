@@ -1,0 +1,7 @@
+Pi's observed TUI table rendering lives in the Markdown component. render() computes contentWidth after horizontal padding, tokenizes the normalized Markdown with marked.lexer(), and dispatches a table token to renderTable(). It produces terminal text lines, not an HTML table.
+
+For n columns, the implementation reserves 3*n+1 cells for separators/padding and requires at least one content cell per column. Below that minimum it wraps token.raw as plain Markdown. Otherwise it measures rendered header and cell text with visibleWidth. It keeps natural widths if they fit; otherwise it allocates proportional floored widths with a minimum of one and distributes leftover cells from the first column onward.
+
+Each cell is passed through renderInlineTokens and wrapCellText, which delegates to wrapTextWithAnsi. A logical row expands to as many physical lines as its tallest wrapped cell; shorter cells receive empty segments and right-side spaces. The header is bold, and Unicode box-drawing characters form the borders and separator. Long-cell wrapping is covered by retained test cases, but those historical tests have not been rerun here.
+
+One limitation is worth separating from the supported wrapping: this renderTable body does not consume table alignment metadata. The shown rows append spaces after the text, so colon alignment markers should not be assumed to produce centered or right-aligned cell contents in this implementation.
