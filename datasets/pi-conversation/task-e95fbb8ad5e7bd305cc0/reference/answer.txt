@@ -1,0 +1,5 @@
+The interaction is usually called incremental search, live filtering, or filter-as-you-type: typing immediately narrows the existing picker list.
+
+The matching rule in this captured version is case-insensitive substring matching, not fuzzy matching. It lowercases the filter and searchable snippet text, then uses includes(lower). A match can occur anywhere in that text; it is not restricted to a prefix. It does not implement typo tolerance or matching separated letters as a fuzzy subsequence.
+
+So a useful description is “a snippet picker with live, case-insensitive substring filtering.” That separates the UI interaction from the search algorithm; a different picker could use the same type-to-search interaction with a genuinely fuzzy matcher.
