@@ -1,0 +1,5 @@
+That import is used by the Markdown test file's stripAnsi helper. The captured change makes the helper call stripSoftWrapMarkers(line) before removing the usual SGR/color escape sequences.
+
+The PR's utility encodes soft-wrap metadata in an escape sequence. Those bytes are not the visible Markdown text that the existing assertions intend to compare, so the helper removes them when normalizing rendered strings for tests. The import is therefore test-output normalization, not a switch that enables a production Markdown feature.
+
+This explains the code present at the question's cut. It does not require the later historical repair that replaced the helper with a more generic terminal-sequence stripper.

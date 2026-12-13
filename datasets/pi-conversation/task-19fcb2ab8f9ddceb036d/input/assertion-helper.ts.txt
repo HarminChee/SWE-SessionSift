@@ -1,0 +1,3 @@
+function stripAnsi(line: string): string {
+	return stripSoftWrapMarkers(line).replace(/\x1b\[[0-9;]*m/g, "");
+}
