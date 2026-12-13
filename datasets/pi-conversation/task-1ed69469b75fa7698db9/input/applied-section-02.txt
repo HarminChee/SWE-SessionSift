@@ -1,0 +1,11 @@
+function emptyTimeFilteredStats(): TimeFilteredStats {
+	return {
+		providers: new Map(),
+		totals: { sessions: 0, messages: 0, cost: 0, tokens: emptyTokens() },
+		insights: { basis: "cost", insights: [] },
+	};
+}
+
+function emptyPeriodRawData(): PeriodRawData {
+	return { messages: [], sessions: new Map() };
+}

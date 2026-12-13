@@ -1,0 +1,69 @@
+	render(width: number): string[] {
+		if (this.viewMode === "insights") {
+			return clampLines(
+				[
+					...this.renderTitle(),
+					...this.renderTabs(width, getTableLayout(width)),
+					...this.renderInsights(width),
+					...this.renderHelp(width),
+				],
+				width
+			);
+		}
+
+		const layout = getTableLayout(width);
+		return clampLines(
+			[
+				...this.renderTitle(),
+				...this.renderTabs(width, layout),
+				...this.renderHeader(layout),
+				...this.renderRows(layout),
+				...this.renderTotals(layout),
+				...this.renderFormulaNote(width),
+				...this.renderHelp(width),
+			],
+			width
+		);
+	}
+
+	private renderTitle(): string[] {
+		const th = this.theme;
+		const label = this.viewMode === "insights" ? "Usage Insights" : "Usage Statistics";
+		return [th.fg("accent", th.bold(label)), ""];
+	}
+
+	private renderInsights(width: number): string[] {
+		const th = this.theme;
+		const { insights, basis } = this.data[this.activeTab].insights;
+		const lines: string[] = [];
+
+		lines.push("What's contributing to your limits usage?");
+		lines.push(th.fg("dim", "Approximate, based on local sessions on this machine."));
+		lines.push("");
+		const periodNote = `${TAB_LABELS[this.activeTab]} · these are independent characteristics of your usage, not a breakdown`;
+		lines.push(th.fg("dim", periodNote));
+		const basisNote =
+			basis === "cost" ? "(weighted by cost)" : "(weighted by tokens — no cost data recorded for this period)";
+		lines.push(th.fg("dim", basisNote));
+		lines.push("");
+
+		if (insights.length === 0) {
+			lines.push(th.fg("dim", "  Not enough usage in this period to generate insights."));
+			lines.push("");
+			return lines;
+		}
+
+		const indent = "     ";
+		const adviceWidth = Math.max(width - indent.length, 30);
+
+		for (const insight of insights) {
+			const pct = th.fg("accent", th.bold(formatInsightPercent(insight.percent)));
+			lines.push(`${pct} ${insight.headline}`);
+			for (const wrapped of wrapTextWithAnsi(insight.advice, adviceWidth)) {
+				lines.push(`${indent}${th.fg("dim", wrapped)}`);
+			}
+			lines.push("");
+		}
+
+		return lines;
+	}

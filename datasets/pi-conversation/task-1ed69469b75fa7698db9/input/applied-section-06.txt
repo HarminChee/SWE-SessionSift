@@ -1,0 +1,10 @@
+class UsageComponent {
+	private activeTab: TabName = "allTime";
+	private viewMode: ViewMode = "table";
+	private data: UsageData;
+	private selectedIndex = 0;
+	private expanded = new Set<string>();
+	private providerOrder: string[] = [];
+	private theme: Theme;
+	private requestRender: () => void;
+	private done: () => void;

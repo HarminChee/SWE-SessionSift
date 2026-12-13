@@ -1,0 +1,3 @@
+also what is the unit for 'usage'? tokens? cost? other?
+
+why per period? I don;t use local models

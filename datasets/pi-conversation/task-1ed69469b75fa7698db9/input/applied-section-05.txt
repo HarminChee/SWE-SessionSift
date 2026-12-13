@@ -1,0 +1,158 @@
+	const data = emptyUsageData();
+	const rawByPeriod: Record<TabName, PeriodRawData> = {
+		today: emptyPeriodRawData(),
+		thisWeek: emptyPeriodRawData(),
+		lastWeek: emptyPeriodRawData(),
+		allTime: emptyPeriodRawData(),
+	};
+
+	const sessionFiles = await getAllSessionFiles(signal);
+	if (signal?.aborted) return null;
+	const seenHashes = new Set<string>();
+
+	for (const filePath of sessionFiles) {
+		if (signal?.aborted) return null;
+		const parsed = await parseSessionFile(filePath, seenHashes, signal);
+		if (signal?.aborted) return null;
+		if (!parsed) continue;
+
+		addMessagesToUsageData(data, parsed.sessionId, parsed.messages, todayMs, weekStartMs, lastWeekStartMs, rawByPeriod);
+
+		await new Promise<void>((resolve) => setImmediate(resolve));
+	}
+
+	for (const period of TAB_ORDER) {
+		data[period].insights = computeInsights(rawByPeriod[period]);
+	}
+
+	return data;
+}
+
+// =============================================================================
+// Insights
+// =============================================================================
+
+const PARALLEL_WINDOW_MINUTES = 2; // ±N minutes around each message
+const PARALLEL_SESSION_THRESHOLD = 4;
+const LARGE_CONTEXT_THRESHOLD = 150_000;
+const LARGE_CACHE_MISS_THRESHOLD = 100_000;
+const LONG_SESSION_MS = 8 * 60 * 60 * 1000;
+const TOP_SESSION_COUNT = 5;
+const MIN_MESSAGES_FOR_PARALLEL_INSIGHT = 10;
+const MIN_PERCENT_TO_SHOW = 1;
+
+function computeInsights(raw: PeriodRawData): PeriodInsights {
+	if (raw.messages.length === 0) {
+		return { basis: "cost", insights: [] };
+	}
+
+	const totalCost = raw.messages.reduce((sum, m) => sum + m.cost, 0);
+	const basis: "cost" | "tokens" = totalCost > 0 ? "cost" : "tokens";
+	const weightOf = (m: RawMessage): number => (basis === "cost" ? m.cost : m.tokens);
+	const sessionWeightOf = (s: SessionSummary): number => (basis === "cost" ? s.cost : s.tokens);
+
+	const total = raw.messages.reduce((sum, m) => sum + weightOf(m), 0);
+	if (total <= 0) {
+		return { basis, insights: [] };
+	}
+
+	const candidates: Insight[] = [];
+
+	// 1. Parallel sessions — ≥ N unique sessions active within ±W minutes.
+	if (raw.sessions.size >= PARALLEL_SESSION_THRESHOLD && raw.messages.length >= MIN_MESSAGES_FOR_PARALLEL_INSIGHT) {
+		const minuteBuckets = new Map<number, Set<string>>();
+		for (const m of raw.messages) {
+			const key = Math.floor(m.timestamp / 60_000);
+			let set = minuteBuckets.get(key);
+			if (!set) {
+				set = new Set();
+				minuteBuckets.set(key, set);
+			}
+			set.add(m.sessionId);
+		}
+		let parallelWeight = 0;
+		for (const m of raw.messages) {
+			const center = Math.floor(m.timestamp / 60_000);
+			const nearby = new Set<string>();
+			for (let k = center - PARALLEL_WINDOW_MINUTES; k <= center + PARALLEL_WINDOW_MINUTES; k++) {
+				const set = minuteBuckets.get(k);
+				if (set) for (const id of set) nearby.add(id);
+			}
+			if (nearby.size >= PARALLEL_SESSION_THRESHOLD) parallelWeight += weightOf(m);
+		}
+		candidates.push({
+			percent: (parallelWeight / total) * 100,
+			headline: `of your usage was while ${PARALLEL_SESSION_THRESHOLD}+ sessions ran in parallel`,
+			advice:
+				"All sessions share one rate limit. If you don't need them all at once, queueing uses capacity more evenly.",
+		});
+	}
+
+	// 2. Large context — input + cacheRead + cacheWrite > threshold.
+	const largeContextWeight = raw.messages
+		.filter((m) => m.input + m.cacheRead + m.cacheWrite > LARGE_CONTEXT_THRESHOLD)
+		.reduce((sum, m) => sum + weightOf(m), 0);
+	candidates.push({
+		percent: (largeContextWeight / total) * 100,
+		headline: `of your usage was at >${formatThresholdTokens(LARGE_CONTEXT_THRESHOLD)} context`,
+		advice:
+			"Longer sessions are more expensive even when cached. /compact mid-task, /clear when switching to new tasks.",
+	});
+
+	// 3. Cache miss — fresh (non-cached) input > threshold, per the v0.2.0 formula.
+	const cacheMissWeight = raw.messages
+		.filter((m) => m.input + m.cacheWrite > LARGE_CACHE_MISS_THRESHOLD)
+		.reduce((sum, m) => sum + weightOf(m), 0);
+	candidates.push({
+		percent: (cacheMissWeight / total) * 100,
+		headline: `of your usage hit a >${formatThresholdTokens(LARGE_CACHE_MISS_THRESHOLD)}-token cache miss`,
+		advice:
+			"Uncached input is expensive, and often happens when sending a message to a session that has gone idle. /compact before stepping away keeps the cold-start small.",
+	});
+
+	// 4. Long-running sessions — span ≥ 8h.
+	const longSessionIds = new Set<string>();
+	for (const [id, s] of raw.sessions) {
+		if (s.endMs - s.startMs >= LONG_SESSION_MS) longSessionIds.add(id);
+	}
+	if (longSessionIds.size > 0) {
+		const longWeight = raw.messages
+			.filter((m) => longSessionIds.has(m.sessionId))
+			.reduce((sum, m) => sum + weightOf(m), 0);
+		candidates.push({
+			percent: (longWeight / total) * 100,
+			headline: `of your usage came from sessions active for ${LONG_SESSION_MS / 3_600_000}+ hours`,
+			advice:
+				"These are often background/loop sessions. Continuous usage can add up quickly so make sure it is intentional.",
+		});
+	}
+
+	// 5. Top-N session concentration.
+	if (raw.sessions.size > TOP_SESSION_COUNT) {
+		const sortedSessions = Array.from(raw.sessions.values())
+			.map((s) => sessionWeightOf(s))
+			.sort((a, b) => b - a);
+		const topN = Math.min(TOP_SESSION_COUNT, sortedSessions.length);
+		const topWeight = sortedSessions.slice(0, topN).reduce((sum, w) => sum + w, 0);
+		candidates.push({
+			percent: (topWeight / total) * 100,
+			headline: `of your usage came from your top ${topN} session${topN === 1 ? "" : "s"}`,
+			advice:
+				"A small number of sessions drives most of your spend. The table view can help pinpoint which ones.",
+		});
+	}
+
+	const insights = candidates.filter((i) => i.percent >= MIN_PERCENT_TO_SHOW).sort((a, b) => b.percent - a.percent);
+	return { basis, insights };
+}
+
+function formatThresholdTokens(n: number): string {
+	if (n >= 1_000_000) return `${n / 1_000_000}M`;
+	if (n >= 1_000) return `${n / 1_000}k`;
+	return String(n);
+}
+
+function formatInsightPercent(p: number): string {
+	if (p >= 10) return `${Math.round(p)}%`;
+	return `${Math.round(p * 10) / 10}%`;
+}

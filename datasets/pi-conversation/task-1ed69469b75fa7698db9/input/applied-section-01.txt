@@ -1,0 +1,48 @@
+interface Insight {
+	percent: number; // 0-100
+	headline: string;
+	advice: string;
+}
+
+interface PeriodInsights {
+	basis: "cost" | "tokens";
+	insights: Insight[];
+}
+
+interface RawMessage {
+	sessionId: string;
+	timestamp: number;
+	cost: number;
+	tokens: number; // input + output + cacheWrite (matches Tokens column as of v0.2.0)
+	input: number;
+	cacheRead: number;
+	cacheWrite: number;
+}
+
+interface SessionSummary {
+	startMs: number;
+	endMs: number;
+	cost: number;
+	tokens: number;
+}
+
+interface PeriodRawData {
+	messages: RawMessage[];
+	sessions: Map<string, SessionSummary>;
+}
+
+interface TimeFilteredStats {
+	providers: Map<string, ProviderStats>;
+	totals: TotalStats;
+	insights: PeriodInsights;
+}
+
+interface UsageData {
+	today: TimeFilteredStats;
+	thisWeek: TimeFilteredStats;
+	lastWeek: TimeFilteredStats;
+	allTime: TimeFilteredStats;
+}
+
+type TabName = "today" | "thisWeek" | "lastWeek" | "allTime";
+type ViewMode = "table" | "insights";

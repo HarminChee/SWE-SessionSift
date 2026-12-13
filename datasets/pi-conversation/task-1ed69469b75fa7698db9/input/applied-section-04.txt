@@ -1,0 +1,27 @@
+			accumulateStats(stats.totals, msg.cost, tokens);
+			sessionContributed[period] = true;
+
+			const raw = rawByPeriod[period];
+			raw.messages.push({
+				sessionId,
+				timestamp: msg.timestamp,
+				cost: msg.cost,
+				tokens: tokens.total,
+				input: msg.input,
+				cacheRead: msg.cacheRead,
+				cacheWrite: msg.cacheWrite,
+			});
+			let summary = raw.sessions.get(sessionId);
+			if (!summary) {
+				summary = { startMs: msg.timestamp, endMs: msg.timestamp, cost: 0, tokens: 0 };
+				raw.sessions.set(sessionId, summary);
+			} else {
+				if (msg.timestamp < summary.startMs) summary.startMs = msg.timestamp;
+				if (msg.timestamp > summary.endMs) summary.endMs = msg.timestamp;
+			}
+			summary.cost += msg.cost;
+			summary.tokens += tokens.total;
+		}
+	}
+
+	if (sessionContributed.today) data.today.totals.sessions++;

@@ -1,0 +1,44 @@
+	handleInput(data: string): void {
+		if (matchesKey(data, "escape") || matchesKey(data, "q")) {
+			this.done();
+			return;
+		}
+
+		if (matchesKey(data, "v")) {
+			this.viewMode = this.viewMode === "table" ? "insights" : "table";
+			this.requestRender();
+			return;
+		}
+
+		if (matchesKey(data, "tab") || matchesKey(data, "right")) {
+			const idx = TAB_ORDER.indexOf(this.activeTab);
+			this.activeTab = TAB_ORDER[(idx + 1) % TAB_ORDER.length]!;
+			this.updateProviderOrder();
+			this.requestRender();
+		} else if (matchesKey(data, "shift+tab") || matchesKey(data, "left")) {
+			const idx = TAB_ORDER.indexOf(this.activeTab);
+			this.activeTab = TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length]!;
+			this.updateProviderOrder();
+			this.requestRender();
+		} else if (this.viewMode === "table" && matchesKey(data, "up")) {
+			if (this.selectedIndex > 0) {
+				this.selectedIndex--;
+				this.requestRender();
+			}
+		} else if (this.viewMode === "table" && matchesKey(data, "down")) {
+			if (this.selectedIndex < this.providerOrder.length - 1) {
+				this.selectedIndex++;
+				this.requestRender();
+			}
+		} else if (this.viewMode === "table" && (matchesKey(data, "enter") || matchesKey(data, "space"))) {
+			const provider = this.providerOrder[this.selectedIndex];
+			if (provider) {
+				if (this.expanded.has(provider)) {
+					this.expanded.delete(provider);
+				} else {
+					this.expanded.add(provider);
+				}
+				this.requestRender();
+			}
+		}
+	}

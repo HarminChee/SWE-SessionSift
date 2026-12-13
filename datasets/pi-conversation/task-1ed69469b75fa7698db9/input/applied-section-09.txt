@@ -1,0 +1,20 @@
+	private renderHelp(width: number): string[] {
+		const variants =
+			this.viewMode === "insights"
+				? [
+						"[Tab/←→] period  [v] table view  [q] close",
+						"[Tab] period  [v] table  [q] close",
+						"[v] table  [q] close",
+						"[q] close",
+				  ]
+				: [
+						"[Tab/←→] period  [↑↓] select  [Enter] expand  [v] insights  [q] close",
+						"[Tab] period  [↑↓] select  [Enter] expand  [v] insights  [q] close",
+						"[↑↓] select  [Enter] expand  [v] insights  [q] close",
+						"[↑↓] select  [v] insights  [q] close",
+						"[↑↓] select  [q] close",
+						"[q] close",
+				  ];
+		const line = pickFittingText(width, variants);
+		return [this.theme.fg("dim", line)];
+	}
