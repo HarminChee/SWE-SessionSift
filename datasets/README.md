@@ -174,6 +174,11 @@ than inventing a keyword grader or new model evaluations.
 - Repository MIT licensing does not relicense third-party data or references.
   Follow each package's attribution and license. Do not remove legally
   required upstream notices in the name of anonymization.
+- Conversation-source families retain separate package directories and source
+  identities. The selected DataClaw/MFEM question has MIT request data and
+  separately BSD-3-Clause code, with both MFEM LICENSE and NOTICE retained.
+  That case-specific clearance does not extend to other DataClaw records or
+  raw transcripts; a primary request-data license never relicenses source code.
 - Anonymous local IDs and removal of personal paths do not guarantee that
   distinctive public source content cannot be matched to its original source.
 - Raw transcripts, native session IDs, private crosswalks, provider captures,
