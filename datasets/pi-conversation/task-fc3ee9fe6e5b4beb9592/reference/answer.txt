@@ -1,0 +1,5 @@
+I meant “type some filter text,” with type used as a verb—not a separate feature called a type filter. You enter a search query into the snippet picker, and the list narrows while you type.
+
+The current picker code keeps a filter string, appends printable input, removes a character on Backspace, and rebuilds the displayed results with rankedFilterItems. You can then navigate/select a result. For example, a relevant word can narrow the list without changing the saved snippet.
+
+The c/i/r action shortcuts in the preceding message were proposed interaction options. That wording does not establish that they are already implemented; the supplied input handler treats ordinary printable letters as search input.
