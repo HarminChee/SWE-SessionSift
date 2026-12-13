@@ -1,0 +1,20 @@
+{
+  "assistant_entries_before_question": [
+    {
+      "cacheRead": 0,
+      "ordinal": 1
+    },
+    {
+      "cacheRead": 1934,
+      "ordinal": 2
+    },
+    {
+      "cacheRead": 9695,
+      "ordinal": 3
+    },
+    {
+      "cacheRead": 12382,
+      "ordinal": 4
+    }
+  ]
+}
