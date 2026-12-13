@@ -1,0 +1,5 @@
+The captured code treats these as two local services, not tmux as the Python execution engine. The Python/LibreOffice bridge exposes Python-run and conversion endpoints; the terminal bridge exposes /v1/tmux for persistent terminal sessions and operations such as creating sessions, sending keys and capturing output.
+
+They share bridge infrastructure and are reported together as local services, which can make them look like one feature. But probeLocalServices resolves and fetches their health URLs independently and returns separate Python and Terminal (tmux) entries. Their default ports are 3340 and 3341 respectively, subject to configuration.
+
+The purpose of the tmux side is terminal/session control; it is not evidence that Python itself needs tmux. The source also distinguishes simulation from real backends: the tmux server has a stub mode and a real tmux mode. Merely having a bridge process present does not prove a real tmux backend or Python binary is available.

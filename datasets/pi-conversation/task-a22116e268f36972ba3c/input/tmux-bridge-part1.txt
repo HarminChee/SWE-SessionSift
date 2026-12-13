@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+
+/**
+ * Local tmux bridge for Pi for Excel.
+ *
+ * Modes:
+ * - stub (default): in-memory session simulator for local development/testing.
+ * - tmux: real tmux subprocess backend (guarded; no shell interpolation).
+ *
+ * Endpoints:
+ * - GET  /health
+ * - POST /v1/tmux
+ */
+
+import http from "node:http";
+import https from "node:https";
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { spawn, spawnSync } from "node:child_process";
+import { randomUUID, timingSafeEqual } from "node:crypto";
+import { setTimeout as delay } from "node:timers/promises";
+
+const args = new Set(process.argv.slice(2));
+const useHttps = args.has("--https") || process.env.HTTPS === "1" || process.env.HTTPS === "true";
+const useHttp = args.has("--http");
+
+if (useHttps && useHttp) {
+  console.error("[pi-for-excel] Invalid args: can't use both --https and --http");
+  process.exit(1);
+}
+
+const HOST = process.env.HOST || (useHttps ? "localhost" : "127.0.0.1");
+const PORT = Number.parseInt(process.env.PORT || "3341", 10);
+
+const MODE_RAW = (process.env.TMUX_BRIDGE_MODE || "stub").trim().toLowerCase();
+const MODE = MODE_RAW === "tmux" ? "tmux" : MODE_RAW === "stub" ? "stub" : null;
+if (!MODE) {
+  console.error(`[pi-for-excel] Invalid TMUX_BRIDGE_MODE: ${MODE_RAW}. Use "stub" or "tmux".`);
+  process.exit(1);
+}
+
+function resolveOptionalEnvPath(name) {
+  const raw = process.env[name];
+  if (typeof raw !== "string") return null;
+
+  const trimmed = raw.trim();
+  if (trimmed.length === 0) return null;
+
+  return path.resolve(trimmed);
+}
+
+const certDir = resolveOptionalEnvPath("PI_FOR_EXCEL_CERT_DIR") ?? path.resolve(process.cwd());
+const keyPath = resolveOptionalEnvPath("PI_FOR_EXCEL_KEY_PATH") ?? path.join(certDir, "key.pem");
+const certPath = resolveOptionalEnvPath("PI_FOR_EXCEL_CERT_PATH") ?? path.join(certDir, "cert.pem");
+
+const DEFAULT_ALLOWED_ORIGINS = new Set([
+  "https://localhost:3000",
+  "https://pi-for-excel.vercel.app",
+]);
+
+const MAX_JSON_BODY_BYTES = 256 * 1024;
+const MAX_TEXT_LENGTH = 8000;
+const MAX_WAIT_FOR_LENGTH = 256;
+const MAX_KEY_TOKEN_LENGTH = 48;
+const DEFAULT_CAPTURE_LINES = 200;
+const DEFAULT_WAIT_TIMEOUT_MS = 5000;
+const MIN_CAPTURE_LINES = 1;
+const MAX_CAPTURE_LINES = 5000;
+const MIN_WAIT_TIMEOUT_MS = 100;
+const MAX_WAIT_TIMEOUT_MS = 120_000;
+const MIN_CAPTURE_WAIT_MS = 0;
+const MAX_CAPTURE_WAIT_MS = 120_000;
+const STUB_WAIT_FOR_POLL_INTERVAL_MS = 100;
+const REAL_WAIT_FOR_POLL_INTERVAL_MS = 120;
+
+const SESSION_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/;
+const KEY_TOKEN_PATTERN = /^[A-Za-z0-9._:+-]{1,48}$/;
+
+const TMUX_ACTIONS = [
+  "list_sessions",
+  "create_session",
+  "send_keys",
+  "capture_pane",
+  "send_and_capture",
+  "kill_session",
+];
+const TMUX_ACTION_SET = new Set(TMUX_ACTIONS);
+
+const allowedOrigins = (() => {
+  const raw = process.env.ALLOWED_ORIGINS;
+  if (!raw) return DEFAULT_ALLOWED_ORIGINS;
+
+  const custom = new Set(
+    raw
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean),
+  );
+
+  return custom.size > 0 ? custom : DEFAULT_ALLOWED_ORIGINS;
+})();
+
+const authToken = (() => {
+  const raw = process.env.TMUX_BRIDGE_TOKEN;
+  if (typeof raw !== "string") return "";
+  return raw.trim();
+})();
+
+const tmuxCommandTimeoutMs = (() => {
+  const raw = Number.parseInt(process.env.TMUX_BRIDGE_COMMAND_TIMEOUT_MS || "10000", 10);
+  if (!Number.isFinite(raw) || raw < 500) return 10_000;
+  return Math.min(raw, 120_000);
+})();
+
+const socketDir = path.resolve(
+  process.env.TMUX_BRIDGE_SOCKET_DIR || path.join(os.tmpdir(), "pi-for-excel-tmux-bridge"),
+);
+const socketPath = path.resolve(
+  process.env.TMUX_BRIDGE_SOCKET_PATH || path.join(socketDir, "tmux.sock"),
+
+[886 more lines in file. Use offset=121 to continue.]
