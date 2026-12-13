@@ -1,0 +1,5 @@
+Pinning Node means choosing a controlled version or version line instead of silently using whatever Node happens to be installed. An exact release such as a full major.minor.patch version is a tighter pin than just a major line.
+
+The captured Pi CI workflow explicitly asks actions/setup-node for node-version: 22. So yes, its CI chooses the Node 22 major line. That is not an exact patch-level pin and does not by itself set the Node version in everyone's local terminal.
+
+Separately, Pi's captured package manifest says engines.node >=20.0.0. That is a minimum compatibility requirement, not a pin to Node 20. A dependency lockfile and @types/node version also should not be confused with selecting the runtime executable.
