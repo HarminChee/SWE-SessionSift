@@ -500,6 +500,15 @@
       "path": "datasets/dataclaw-conversation/task-da497b243922abeb9d56",
       "validation": "datasets/validation/task-da497b243922abeb9d56.json",
       "validation_sha256": "154ce4df0a7bbf313a8e4b7d9337f48dfa4aa3a21dd72e07d474c4f98b15b775"
+    },
+    {
+      "evaluation_mode": "operator_semantic_review",
+      "id": "task-9e656ec8825b6b736f30",
+      "manifest_sha256": "0abc60ca39abbc023eec1830f347796e0d2d193b89da29421bd784718b93668d",
+      "origin": "conversation_request",
+      "path": "datasets/pi-conversation/task-9e656ec8825b6b736f30",
+      "validation": "datasets/validation/task-9e656ec8825b6b736f30.json",
+      "validation_sha256": "e6d1af16ce851d94edc5a219de77625fb8f4ed9ab8eb1790b698c8d96aed59c4"
     }
   ],
   "schema": "sessionsift.public-dataset-index/v1"

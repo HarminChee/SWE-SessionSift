@@ -1,0 +1,3 @@
+So wait do we need an agents.md inside the templates then? we're saying we don't load it?
+
+Right but why is it inside our templates? Doesn't it already exist in pi core (i.e. won't user already have this set up for themselves
