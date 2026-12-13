@@ -1,0 +1,5 @@
+The editor change adds bookkeeping so copy/selection code can tell a visual soft wrap from a real line break. LayoutLine gains an optional softWrapSeparator. For a non-final wrapped chunk, layout records the trailing ASCII spaces (or an empty separator); the final chunk has no soft-wrap separator.
+
+During rendering, the editor uses addSoftWrapMarker on a rendered line when it has a separator and another visible continuation follows. The utility encodes the separator length in metadata, allowing downstream copy logic to rejoin wrapped text without inventing a hard newline or losing those spaces. The change also consolidates two layoutLine construction branches while preserving cursor information.
+
+It is not loaded only when copying: addSoftWrapMarker is a normal static import, and the new work occurs in layout/rendering. Emitting a marker is conditional on a soft-wrapped continuation, so this does not mean every line always gets one.

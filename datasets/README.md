@@ -18,9 +18,11 @@ repository revision accompanying the package; changing the implementation
 requires an explicit new package validation, not editing an old expected hash.
 Git preserves dataset file bytes without line-ending conversion. Do not
 normalize a package's text after calibration: its hashes bind the exact bytes.
-Original request text can contain meaningful Markdown line breaks, and
-source-bound test projections preserve separator lines. Their scoped Git
-whitespace rules do not alter the framework code's formatting checks.
+Original request text can contain meaningful Markdown line breaks, and captured
+source inputs include code, patches and diff context whose whitespace is part
+of the frozen evidence. Source-bound test projections also preserve separator
+lines. Their scoped Git whitespace rules do not alter the framework or evaluator
+code's formatting checks, or normalize any captured payload bytes.
 
 Large native validation certificates may use
 `sessionsift.dataset-package-validation/v2`. Their readable control summaries

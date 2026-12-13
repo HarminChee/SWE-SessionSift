@@ -428,6 +428,15 @@
       "path": "datasets/pi-conversation/task-ee7699c50ac9d794be7d",
       "validation": "datasets/validation/task-ee7699c50ac9d794be7d.json",
       "validation_sha256": "52478faf0630376bc3fe649399f18266de3e51f090d5a841653d34099805b133"
+    },
+    {
+      "evaluation_mode": "operator_semantic_review",
+      "id": "task-a5d3f854bf26eb6b3419",
+      "manifest_sha256": "de6dc74aae21517f3390a959b5be24b81aaa4868fce3e3e45388674ebdc7b4da",
+      "origin": "conversation_request",
+      "path": "datasets/pi-conversation/task-a5d3f854bf26eb6b3419",
+      "validation": "datasets/validation/task-a5d3f854bf26eb6b3419.json",
+      "validation_sha256": "6c1fd9a782a49a25f329ccc0a8de056e0ab6049c7fb76fd0f6ff8025338eab35"
     }
   ],
   "schema": "sessionsift.public-dataset-index/v1"

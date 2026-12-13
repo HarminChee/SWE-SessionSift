@@ -1,0 +1,3 @@
+Ok and please explain what the changes to packages/tui/src/components/editor.ts are doing
+
+Ok. and do we load this all the time or only when copying?
