@@ -1,0 +1,1 @@
+in the Hub package, how can i run a dev version of the CLI?

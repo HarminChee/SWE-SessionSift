@@ -1,0 +1,5 @@
+From the monorepo's packages/hub directory, run pnpm run build, then invoke node dist/cli.js --help (or pass the CLI arguments you want). Rebuild after source edits. This is a local development build; it does not require publishing @huggingface/hub or installing a different global hfjs first.
+
+The reason is visible in tsup.config.ts: the Node configuration extends the base index.ts entry with ./cli.ts and writes to dist; the browser configuration keeps the base entry and writes to dist/browser. package.json maps hfjs to ./dist/cli.js. Thus the CLI artifact is the Node output, not the browser library bundle.
+
+Use the repository's pnpm workspace setup, with dependencies available before building; this package declares pnpm@10.10.0 and Node >=18, and depends on other workspace packages. The build also emits TypeScript declarations. These are invocation instructions derived from the files, not a claim that I have installed dependencies, exercised Hub network commands or verified credentials.
