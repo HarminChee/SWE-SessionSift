@@ -1,0 +1,5 @@
+R is the cache-read input-token counter. R24k means roughly 24,000 input tokens were reported as read/reused from the model's prompt cache—not 24 KB of memory, output text, or a file size.
+
+The captured footer sums usage.cacheRead over recorded assistant entries and renders R followed by formatTokens(totalCacheRead). It is cumulative usage, not the size of the current prompt or the number of unique tokens permanently stored in a cache. Reusing the same cached input on later calls can contribute again.
+
+The actual pre-question cacheRead records supplied here are 0, 1,934, 9,695 and 12,382, totaling 24,011. The formatter rounds that range to thousands, which produces 24k. Current-context percentage is computed separately in the footer.

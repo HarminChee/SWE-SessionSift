@@ -1,0 +1,73 @@
+	const indexWidth = String(snippets.length).length;
+	const timeWidth = Math.max(...snippets.map((snippet) => snippet.sourceLabel.length));
+	const items: SelectItem[] = snippets.map((snippet, idx) => ({
+		value: String(idx),
+		label: buildSnippetLabel(snippet, idx, indexWidth, timeWidth),
+		description: "",
+	}));
+	const searchTexts = snippets.map((snippet) => {
+		const preview = getSnippetPreview(snippet).toLowerCase();
+		const type = snippet.type;
+		const lang = snippet.language ?? "";
+		return `${preview} ${type} ${lang} ${snippet.sourceLabel}`.toLowerCase();
+	});
+
+	const selectedIndex = await ctx.ui.custom<string | null>((tui, theme, _kb, done) => {
+		const container = new Container();
+
+		container.addChild(new DynamicBorder((s: string) => theme.fg("accent", s)));
+		const title = new Text(theme.fg("accent", theme.bold("Select Code Snippet")), 1, 0);
+		container.addChild(title);
+
+		const list = new SelectList(items, Math.min(items.length, 12), {
+			selectedPrefix: (t) => theme.fg("accent", t),
+			selectedText: (t) => theme.fg("accent", t),
+			description: (t) => theme.fg("muted", t),
+			scrollInfo: (t) => theme.fg("dim", t),
+			noMatch: (t) => theme.fg("warning", t),
+		});
+
+		list.onSelect = (item) => done(item.value);
+		list.onCancel = () => done(null);
+		container.addChild(list);
+
+		const help = new Text(theme.fg("dim", "Filter: (none)   Up/Down navigate   Enter select   Esc cancel"), 1, 0);
+		container.addChild(help);
+		container.addChild(new DynamicBorder((s: string) => theme.fg("accent", s)));
+
+		let filter = "";
+		const updateFilter = (next: string) => {
+			filter = next;
+			const lower = filter.toLowerCase();
+			const listAny = list as unknown as { filteredItems: SelectItem[]; selectedIndex: number };
+			listAny.filteredItems = items.filter((_item, idx) => searchTexts[idx].includes(lower));
+			listAny.selectedIndex = 0;
+			help.setText(
+				theme.fg(
+					"dim",
+					`Filter: ${filter.length > 0 ? filter : "(none)"}   Up/Down navigate   Enter select   Esc cancel`,
+					),
+				);
+			list.invalidate();
+			tui.requestRender();
+		};
+
+		return {
+			render: (width: number) => container.render(width),
+			invalidate: () => container.invalidate(),
+			handleInput: (data: string) => {
+				if (matchesKey(data, "backspace")) {
+					if (filter.length > 0) updateFilter(filter.slice(0, -1));
+					return;
+				}
+
+				if (data.length === 1 && data >= " " && data <= "~") {
+					updateFilter(filter + data);
+					return;
+				}
+
+				list.handleInput?.(data);
+				tui.requestRender();
+			},
+		};
+	});

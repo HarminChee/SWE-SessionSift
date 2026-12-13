@@ -1,0 +1,14 @@
+Implemented real filtering (type-to-search) and tightened layout:
+
+- Typing now updates a filter string and filters by substring match.
+- Backspace removes filter chars.
+- Non‑printable keys still go to SelectList (arrow keys, etc.).
+
+Also reduced preview width to 52 so timestamps/type stay visible.
+
+File updated:
+- `code-actions/index.ts`
+
+Restart pi and try `/code`, then type a substring from a snippet line to filter.
+
+If you want case‑sensitive or prefix‑only matching, I can adjust that too.

@@ -1,0 +1,85 @@
+# Session resume and accidental-close recovery
+
+## Purpose and invariant
+Support accidental tab closure, opening previous work in a new tab, and continuing
+work at startup. Tabs are temporary views; sessions are durable records. Closing
+a tab is not deleting its conversation.
+
+## Scope
+This specification defines behavior and acceptance. It does not claim the feature
+is implemented or deployed. Reuse an existing session store where it meets these
+requirements; verify its real persistence and lifecycle contracts before changing
+code. The earlier assertions about today's save/resume implementation are not
+treated as independently verified facts.
+
+## Durable session and tab identity
+Use a stable session ID, separate from a tab/view ID. Keep the conversation and
+its current-workbook association, title, last activity and pending/draft state
+needed for recovery. Opening a session must not silently fork its transcript.
+If it is already open, prefer focusing the existing view or make any additional
+view policy explicit; never accidentally start duplicate work.
+
+## Closing a tab
+Persist recoverable session state before removing the view, including a very new
+session with no assistant reply yet. If saving fails, keep the tab recoverable,
+show the failure and allow retry; do not silently discard unsaved content.
+Closing an in-flight session must not imply that pending side effects may be
+blindly replayed. Keep or explicitly resolve its execution state.
+
+After close, show “Closed Agent 2 — Undo” for 8–10 seconds. Undo restores the same
+session/view state, not a copied conversation. Provide a persistent Recently
+closed action in the header menu so recovery does not depend on noticing the toast.
+Target Cmd+Shift+T on macOS and Ctrl+Shift+T on Windows for reopening the last closed
+tab. Validate host/WebView interception before claiming keyboard support; the
+menu and Undo path remain accessible independently of keyboard availability.
+
+## New tab and history picker
+A normal click on + creates a blank tab. Its adjacent menu offers New blank tab,
+Resume recent…, and the last three relevant recent sessions for one-click access.
+The history picker defaults to Open in new tab. Replacing the current tab is a
+secondary explicit action and must first preserve any current recoverable state.
+Search/sort and empty-state copy should make the picker usable without knowing a
+slash command; no histories should be fabricated when the store is empty.
+
+## Startup
+Expose Startup behavior = Continue last / Ask me / Start fresh.
+When continuing and there is a clear latest eligible session for this workbook,
+resume it with a small “Resumed: <title> — Start fresh” banner.
+When the choice is ambiguous, present Continue last, Pick from recent, and Start
+fresh rather than silently choosing the wrong conversation. Start fresh always
+starts a new blank conversation; it does not delete older sessions.
+
+## Workbook safety
+Show current-workbook sessions first. Cross-workbook sessions are clearly
+labelled and require explicit confirmation before binding them to the new
+workbook context. Preserve historical association and distinguish reopening a
+conversation from automatically rerunning its past tools.
+
+## Suggested implementation order
+1. Establish stable IDs and reliable save-on-close behavior, including new/draft
+   sessions and save failures.
+2. Add Undo and Recently closed using that same recovery path.
+3. Add the + menu and history picker, defaulting to a new tab.
+4. Add startup preference/chooser/banner behavior.
+5. Validate keyboard support, cross-workbook confirmation, accessibility and
+   concurrent/in-flight edge cases in the intended host.
+This order is a proposed delivery sequence, not a claim about existing files.
+
+## Acceptance scenarios
+- Close a new or established tab; Undo restores the same session and conversation.
+- Let the toast expire; Recently closed still permits recovery.
+- Save failure does not silently lose the draft or falsely report success.
+- A normal + click is blank; Resume recent opens the chosen session in a new tab.
+- Replace-current is explicit and preserves the previous tab's recoverable state.
+- Recent shortcuts show up to three real relevant sessions, with a truthful
+  empty state when none exist.
+- Each startup preference produces its stated behavior; ambiguous candidates
+  prompt instead of choosing silently.
+- A current-workbook session is prioritized; cross-workbook resume is labelled
+  and confirmed, and never silently replays historical side effects.
+- Cmd/Ctrl+Shift+T works where the host permits it; actual unsupported-host behavior
+  is documented and the menu/Undo paths remain functional.
+
+## Non-goals
+This is not a request to deploy the UI, modify the original repository, publish an
+issue comment, or certify unobserved Office/WebView behavior.

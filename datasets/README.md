@@ -5,6 +5,10 @@ private research archives. Only individually reviewed, rights-cleared packages
 belong here. A question count, a directory or a successful hash check is not a
 claim that a task is runnable.
 
+Use [index.json](index.json) as the current version catalogue. Superseded package
+directories and certificates are retained for reproducibility, not counted as
+additional tasks or treated as current runtime approval.
+
 Each package contains an anonymous ID, the complete selected request and inputs,
 a substantive reference, task-specific acceptance, attribution and a pinned
 runtime or review consumer. Synthetic upstream requests are explicitly labeled;
@@ -109,6 +113,14 @@ returns a nonzero CLI exit. Infrastructure errors remain distinct from
 incorrect submissions. Save execution receipts outside the immutable package.
 
 ## Operator-reviewed questions
+
+The catalogue's `--cli-v2` package paths repair an old `review-packet` CLI defect:
+the old command wrote its packet and then raised `KeyError: status`. Those old
+directories/certificates remain unchanged, but are superseded by the
+[versioned repair record](validation/operator-cli-repair-v1.json).
+The repair changes only CLI completion handling, not packet schemas, source,
+references, rubric semantics or operator decisions. The current replacements
+have independently replayed `verify`, `prepare`, `review-packet` and `check`.
 
 Packages using `sessionsift.semantic-review-package/v1` preserve the original
 question, reference and task-specific rubric. Their consumer is byte-bound along

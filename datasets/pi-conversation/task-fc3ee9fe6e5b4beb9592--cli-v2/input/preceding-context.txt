@@ -1,0 +1,12 @@
+Yes — we can make this one‑step without risking accidental runs by adding **action hotkeys in the picker** and keeping Run behind a confirm. That keeps search intact.
+
+Options:
+1) **Single selection + default action**  
+   - Enter = Insert (or Copy), no action prompt  
+   - `c` = Copy, `i` = Insert, `r` = Run (still confirm)
+2) **Two‑key chord**  
+   - Type filter, then press `c/i/r` to apply to selected item immediately
+3) **Action in command**  
+   - `/code copy` or `/code insert` becomes default; Enter just performs that action
+
+Which default do you want (Copy or Insert), and do you want `c/i/r` hotkeys in the picker?

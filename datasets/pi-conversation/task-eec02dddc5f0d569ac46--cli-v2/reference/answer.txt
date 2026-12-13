@@ -1,0 +1,5 @@
+It was a P2 comment titled 'Restrict frontmatter stripping to actual YAML metadata', attached to src/ui/tool-renderers.ts at line 114. The earlier description of it as having no actionable feedback was not accurate: the captured comment points to a specific behavior in stripYamlFrontmatter().
+
+The comment says the new regex strips any leading --- ... --- block, including ordinary Markdown rather than YAML. Its example is a tool result that begins with a thematic break and later has another horizontal-rule divider: the content through the second divider would be removed before rendering. That is the data-loss concern the reviewer was raising.
+
+That is what the comment alleges; answering your question does not require silently editing or merging the PR. I would treat it as actionable feedback to investigate, not as proof that a fix has already been tested or shipped. The supplied object establishes the reviewer's words, not a new execution result.

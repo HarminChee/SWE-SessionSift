@@ -1,0 +1,6 @@
+Issue closed. The extension **does** auto-discover correctly - no settings.json needed. The original issue was likely a stale session.
+
+Verified working:
+- Symlink to `~/.pi/agent/extensions/ralph-wiggum/` ✓
+- Auto-discovery of `*/index.ts` pattern ✓
+- `/ralph` command works ✓
