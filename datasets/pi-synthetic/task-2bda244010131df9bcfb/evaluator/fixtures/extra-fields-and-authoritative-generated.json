@@ -1,0 +1,1 @@
+{"batches":[{"__proto__":{"x":1},"batch_number":123,"constructor":["unchanged"],"date":"arbitrary source date","jars":4,"sealed":"preserved extra","sealed_jars":3,"status":"old","temperature_f":212}],"expected_jars":20,"ignored":"top-level extra","notes":"not a requested top-level field","recipe":"  Synthetic recipe  "}

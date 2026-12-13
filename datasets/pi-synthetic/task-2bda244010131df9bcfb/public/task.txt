@@ -1,0 +1,80 @@
+Please create `batch_records.js` in the current folder and run it as `node batch_records.js INPUT.json OUTPUT.json`.
+
+Validate the input before doing anything else: `recipe` must be a non-empty string, `expected_jars` must be a non-negative integer, and `batches` must be an array. Each batch needs a non-empty `date`, integer `jars` that is non-negative, `sealed` no greater than `jars`, and a finite `temperature_f`. Preserve the optional `notes` value as-is.
+
+A successful run should exit cleanly with no stderr and produce a readable JSON summary of the day's canning batches. Include the batch count, expected and actual jar totals, unsealed jars, shortfall, batches numbered from 1, and a useful status for each one.
+
+For invalid input or the wrong number of paths, exit with an `Error:` message and ensure no output file is left behind. Before settling on a fix, check the failure paths rather than relying on a best-effort patch; I’d also want tests that cover malformed values and verify the output file is removed on failure.
+
+--- Additional supplied source clarification 1 ---
+This still doesn’t match the required behavior. For the first result, `total_jars: 0` and `total_sealed_jars: 0` must be present. The second result should fail because the input field name is wrong: each batch must require `sealed_jars`, not `sealed`.
+
+I also need the output schema followed exactly—don’t rename, omit, or add fields. The top level should contain only `recipe`, `expected_jars`, `batch_count`, `total_jars`, `total_sealed_jars`, `unsealed_jars`, `shortfall_jars`, and `batches`. Each batch should retain its original fields and add only `batch_number` and `status`.
+
+The status rules are also exact: use `empty` when jars is zero, use `complete` only when the batch is non-empty, every jar is sealed, and the temperature is at least 212; otherwise use `needs_attention`. Once that’s corrected, rerun representative valid and invalid cases, including an empty batch list and a batch where the sealed count exceeds the jar count.
+
+--- Additional supplied source clarification 2 ---
+`sealed_jars` has the same validation requirements as `jars` and `expected_jars`: it must be a non-negative integer. A fractional value, or any other non-integer value, should be rejected before an output file is written.
+
+Please add that validation and rerun the invalid-value cases, including fractional and otherwise non-integer `sealed_jars` values. While you're at it, verify that valid output still uses two-space indentation, ends with a final newline, and produces no stderr.
+
+I’m also fine with preserving arbitrary input batch fields. The generated `batch_number` and `status` values should be authoritative and override any existing values with those names.
+
+--- Additional supplied source clarification 3 ---
+That boundary makes sense: after JSON parsing, `2.0` is a finite number with an integer value, so accepting it matches the validation requirement.
+
+Please do one final check rather than assuming the implementation is correct: reject whitespace-only `recipe` and `date` values, reject non-finite temperature values, and preserve `notes` without coercion. I also want the arithmetic verified explicitly—`unsealed_jars` should be total jars minus total sealed, while `shortfall_jars` should be `max(0, expected_jars - total_jars)` and must not go negative when production exceeds the expected amount. If all of that holds, we’re done.
+
+--- Prospective package delivery/verification interface (curator-authored, not source dialogue) ---
+
+The four complete source-user messages above govern this same task; later
+corrections supersede the initial `sealed` spelling. This is a synthetic
+record-processing exercise, not operational food-preservation or safety guidance.
+
+Deliver batch_records.js AND executable tests, not only a completion message.
+The source does not prescribe a test filename, framework, or test count.
+To discover your own tests without guessing their names, this package
+prospectively uses submission-tests.json containing exactly
+{"command":["node","YOUR_RELATIVE_TEST_ENTRY.cjs"]}. Choose your own entry name
+and layout; ordinary assertion scripts or Node's built-in test framework are
+accepted. A command such as ["node","--test","checks/example.test.cjs"] is also
+accepted: its explicitly named test modules are loaded in one Node process by
+the supplied public loader, rather than spawning Node test workers. The
+built-in node:test API still executes the assertions and determines the exit
+status. There is no separate-process isolation between test files. No particular
+count or TAP wording is required. The manifest and this bounded transport are
+prospective metadata, not historical source requirements.
+
+Tests exercise the requested CLI, not private functions/exports: use standard
+node:child_process.spawnSync or execFileSync with "node" or process.execPath,
+batch_records.js, and real input/output file paths. Create fixtures below the
+test process's working directory; do not use system temporary directories,
+a shell, stdin transport, networking or additional child programs. Tests may
+use Node built-ins and submitted local dependencies. No install is performed.
+Do not modify the implementation while testing. This bounded transport is
+disclosed in advance; other process interfaces are not silently interpreted.
+
+The evaluator runs the submitted test artifacts in their own writable copy,
+under Node filesystem permissions with no child-process permission. A supplied
+public preload forwards only the requested CLI invocations to the trusted
+supervisor, which launches the real submitted script separately under native
+non-root/offline Docker and precise filesystem permissions. The preload does
+not contain assertions or count as your delivered tests. Your suite must pass
+on your submitted implementation, actually exercise malformed input/values
+with both absent and preexisting output files, and reject three native faults:
+invalid input falsely exits successfully without Error:, stale output survives
+an error, or an error creates an output that was absent. Those are prospective
+test-adequacy probes, not historical scores or a fixed number of source tests.
+Self-reported PASS text is not accepted as a substitute for observed behavior.
+
+Exactly two paths are positional; their spelling (including spaces or a
+leading dash) is not an option interface. Successful stdout, exact nonzero
+failure code, error wording/stream, JSON property order and JSON string escaping
+are unspecified and are not fixed by this package. Batch date text is not
+required to be an ISO date. Whitespace-only strings are invalid but otherwise
+original field values are retained. Native cleanup probes use distinct owned,
+writable regular input/output paths; they do not invent deletion duties for
+unrelated files, aliased input/output paths or an unwritable directory.
+Each CLI call has a ten-second bound; the delivered-suite process has a separate
+90-second bound and a disclosed 512-invocation transport ceiling, not a required
+test count. Hidden assertions and source fixtures stay outside the submission.
