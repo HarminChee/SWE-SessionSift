@@ -1,0 +1,56 @@
+Great question. I’d make **resume a first-class concept** with one simple rule:
+
+> **Tabs are temporary. Sessions are durable.**  
+> Closing a tab should never feel risky.
+
+For your 3 scenarios, here’s the best UX pattern:
+
+### 1) “I closed a tab by mistake” → instant undo
+- When closing a tab, show toast: **“Closed Agent 2 — Undo”** (8–10s).
+- Add shortcut: **⌘⇧T / Ctrl+Shift+T** = reopen last closed tab.
+- Keep a “Recently closed” item in header menu too.
+
+This should be near-zero friction recovery.
+
+---
+
+### 2) “I want a new tab that resumes old work” → resume from `+`
+Turn `+` into a split action:
+- **Click `+`**: new blank tab (fast path)
+- **`+` menu**:
+  - New blank tab
+  - Resume recent…
+  - Last 3 recent sessions (one-click)
+
+And in the resume picker:
+- Default action: **Open in new tab**
+- Secondary action: Replace current tab
+
+(Important: today `/resume` replaces active tab; that should not be the default.)
+
+---
+
+### 3) “At startup, I want to continue previous work” → lightweight start chooser
+At initial load:
+- If there’s a clear latest session for this workbook: auto-resume, but show a small banner:
+  - **“Resumed: Budget Cleanup — Start fresh”**
+- If ambiguous / multiple relevant sessions: show compact chooser:
+  - Continue last
+  - Pick from recent
+  - Start fresh
+
+Also add setting:
+- **Startup behavior**: Continue last / Ask me / Start fresh
+
+---
+
+## Two important details to make this trustworthy
+1. **Workbook-safe by default**  
+   Show current-workbook sessions first; cross-workbook resumes are explicit and confirmed.
+
+2. **Save on close, always**  
+   Even if the session is very new. (Right now saves are tied to assistant replies, which can make accidental-close recovery weaker.)
+
+---
+
+If you want, I can propose a concrete v1 implementation sequence (smallest/highest-impact first) and map it to the existing files.
