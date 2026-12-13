@@ -1,0 +1,27 @@
+[Source assistant] Applying the same intent repository-wide leads to this policy:
+
+> The normal test command must be deterministic and must not contact external services. Tests that intentionally use real services must be explicitly selected.
+
+That does **not** necessarily mean setting `PI_OFFLINE` everywhere or blocking every network API.
+
+### By package
+
+- **coding-agent:** keep the current design. `PI_OFFLINE=1` prevents incidental startup operations; selected tests clear it for mocked or local behaviour.
+- **ai:** separate mocked tests from credential-backed live provider tests. `npm test` should run mocked tests only; something like `npm run test:live` should run provider/e2e tests explicitly.
+- **agent:** already uses the faux provider, so little would change.
+- **tui:** no meaningful external-network surface.
+- **evals:** inherently live/model-backed and already conceptually separate from unit tests.
+
+### Repository-wide outcome
+
+The important generalisation is test-suite structure:
+
+```text
+npm test            → hermetic tests only
+npm run test:live   → intentional external provider tests
+npm run eval        → model-backed evaluations
+```
+
+The root `./test.sh` already moves in this direction by removing credentials and isolating the home directory. The main gap is that `packages/ai` mixes credential-gated live tests into its ordinary Vitest suite, meaning a direct package test can become live merely because credentials are present.
+
+So, applied broadly, the intent leads primarily to **separating live tests from default tests**, not to spreading `PI_OFFLINE` or the coding-agent helper throughout the repository. The current helper remains a coding-agent implementation detail of that wider policy.
