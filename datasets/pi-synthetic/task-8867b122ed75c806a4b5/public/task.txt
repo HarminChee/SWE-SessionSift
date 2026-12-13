@@ -1,0 +1,19 @@
+so can you make a little wristband thing? it should read the JSON list of people, give each person a number based on what kind of ticket they have, and write the results out. i need it to run from a folder with just Node, without installing anything. call the file `wristband-assign.js`, and run it with `node wristband-assign.js INPUT.json`. maybe also let me put `--start N` after the input file so i can choose where each type starts counting, not sure if that makes sense. the result should be one JSON object with an `assignments` array, and each item needs `name`, `ticketType`, and `wristband`. VIP gets `V-`, STUDENT gets `S-`, and GENERAL gets `G-`. the numbers need at least four digits with zeros in front, and should start at 1 unless `--start` says a different number. sort the people by name and ignore whether there are capitals. if anything is bad, print `Error: message` to stderr, print nothing to stdout, and exit with 1.
+
+--- Additional supplied source clarification 1 ---
+yeah, the really big starting number is the bit that was breaking for me, so it still isn’t quite right. it needs to accept a non-negative safe integer and keep counting correctly even past `Number.MAX_SAFE_INTEGER`, with at least the first four people getting wristbands. can you fix that? also, `--start=5000` shouldn’t work—the start thing can only be after the input file and has to be two separate words. and the ticket kinds need to match exactly, so no spaces around them or different-capitals versions.
+
+--- Additional supplied source clarification 2 ---
+hmm, the structure still looks a bit off. the file should be a JSON object with an `attendees` array inside, not just an array on its own. something like `{"attendees":[]}` should be valid too and should still accept the really big starting number. names should have the spaces around them removed, but everything else needs to stay exactly how it was typed. if two names are the same after trimming, that should fail as a duplicate, except capitalization can be different.
+
+--- Additional supplied source clarification 3 ---
+hmm, I think I said the sorting bit wrong. names that are only different by caps should still be different people, and a duplicate should only happen when the trimmed names are exactly the same. please change that. also, if `--start 1` shows up more than once, that should fail because I only want one start value. and can you make the sorting use exactly JavaScript’s lowercase comparison in UTF-16 order? if two names compare the same, leave them in the order they came in.
+
+--- Additional supplied source clarification 4 ---
+also, the `--start` bit should only be normal number digits, nothing like `+1`, `1.0`, `1e2`, or spaces around it. and please don’t add `--help` as a thing that works, it should fail like any other bad option. when it runs okay, nothing should come out on stderr either.
+
+--- Additional supplied source clarification 5 ---
+one more thing, can you make sure the output only has the stuff we asked for, even if each person has other extra bits in there? also, if somebody doesn't have `name` or `ticketType`, or that bit isn't the right kind of value, could the error say which field it is? not sure if that made sense.
+
+--- Additional supplied source clarification 6 ---
+hmm, can you do one more bad-input pass? if `attendees` is missing or isn't an array, the error should mention `attendees`; if something in that array isn't an object, it should mention `attendee`; and if the trimmed name is exactly the same as another one, it should mention `duplicate`. also, if there’s a second file name after the input, that should fail instead of just being ignored. maybe make those messages clearer if they need it.

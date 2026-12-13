@@ -1,0 +1,20 @@
+{
+  "attendees": [
+    {
+      "name": "echo",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "ECHO",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "Echo",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "EcHo",
+      "ticketType": "VIP"
+    }
+  ]
+}

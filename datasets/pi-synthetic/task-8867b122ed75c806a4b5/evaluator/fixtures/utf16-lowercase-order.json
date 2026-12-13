@@ -1,0 +1,60 @@
+{
+  "attendees": [
+    {
+      "name": "zed",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "Alpha",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "alpha",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "ALPHA",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "éclair",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "éclair",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "İris",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "iris",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "IRIS",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "𐀀",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "a  b",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "Åke",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "Åke",
+      "ticketType": "GENERAL"
+    }
+  ]
+}

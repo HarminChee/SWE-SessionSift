@@ -1,0 +1,980 @@
+{
+  "schema": "sessionsift.dataset-package/v3",
+  "id": "task-8867b122ed75c806a4b5",
+  "title": "Clarified wristband assignment CLI",
+  "source": {
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "origin": "upstream_simulated_user_not_human",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "changes": "Exact initial request plus all six distinct complete same-goal user clarifications supplied up front in chronology. New source-grounded native reference and checks. Older initial-only holds and scores remain preserved."
+  },
+  "framework": {
+    "id": "builtin/native-v1",
+    "version": "0.3.0",
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2"
+  },
+  "runtime": {
+    "image": "docker.io/library/node@sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+    "platform": "linux/amd64",
+    "command": [
+      "node",
+      "/evaluator/check.cjs"
+    ],
+    "timeout": 180
+  },
+  "checks": [
+    {
+      "id": "wristband-attendees-object-and-empty",
+      "quote": "the file should be a JSON object with an `attendees` array inside, not just an array on its own.",
+      "description": "Read the actual file as an attendees object, accepting the empty array at default, zero and maximum safe starts."
+    },
+    {
+      "id": "wristband-case-insensitive-sort-and-prefixes",
+      "quote": "VIP gets `V-`, STUDENT gets `S-`, and GENERAL gets `G-`.",
+      "description": "Run all ticket kinds, default numbering and case-insensitive name ordering through the requested CLI."
+    },
+    {
+      "id": "wristband-utf16-order-and-stable-ties",
+      "quote": "can you make the sorting use exactly JavaScript’s lowercase comparison in UTF-16 order? if two names compare the same, leave them in the order they came in.",
+      "description": "Compare lowercase UTF-16 code-unit sequences, not locale or code-point collation; keep original order for equal lowercase keys."
+    },
+    {
+      "id": "wristband-separate-counters-and-start",
+      "quote": "maybe also let me put `--start N` after the input file so i can choose where each type starts counting, not sure if that makes sense.",
+      "description": "Independent per-ticket counters start at one by default, or at the single supplied digit-only non-negative value."
+    },
+    {
+      "id": "wristband-safe-start-and-unbounded-counting",
+      "quote": "it needs to accept a non-negative safe integer and keep counting correctly even past `Number.MAX_SAFE_INTEGER`, with at least the first four people getting wristbands.",
+      "description": "Exact decimal ordinals for four people of each ticket type starting at MAX_SAFE_INTEGER, plus the adjacent safe start and rejected unsafe input."
+    },
+    {
+      "id": "wristband-minimum-four-digits-and-shape",
+      "quote": "the numbers need at least four digits with zeros in front",
+      "description": "Check the exact requested output field set, all assignments and decimal values without imposing JSON formatting or an upper padding width."
+    },
+    {
+      "id": "wristband-trimmed-names-and-exact-duplicates",
+      "quote": "names that are only different by caps should still be different people, and a duplicate should only happen when the trimmed names are exactly the same.",
+      "description": "Trim surrounding spaces, preserve the rest, allow case differences and normalization-distinct strings, reject only exact trimmed duplicates."
+    },
+    {
+      "id": "wristband-exact-ticket-labels",
+      "quote": "the ticket kinds need to match exactly, so no spaces around them or different-capitals versions.",
+      "description": "Reject wrong-case, padded and unsupported ticket labels rather than coercing or defaulting them."
+    },
+    {
+      "id": "wristband-invalid-data-clean-errors",
+      "quote": "if anything is bad, print `Error: message` to stderr, print nothing to stdout, and exit with 1.",
+      "description": "Malformed or unreadable JSON, invalid containers, non-object entries and wrong field types produce clean failures."
+    },
+    {
+      "id": "wristband-field-specific-errors",
+      "quote": "if `attendees` is missing or isn't an array, the error should mention `attendees`; if something in that array isn't an object, it should mention `attendee`; and if the trimmed name is exactly the same as another one, it should mention `duplicate`.",
+      "description": "Identify attendees, attendee, name, ticketType or duplicate as appropriate, without requiring any full wording or competing-error precedence."
+    },
+    {
+      "id": "wristband-invalid-cli-clean-errors",
+      "quote": "the `--start` bit should only be normal number digits, nothing like `+1`, `1.0`, `1e2`, or spaces around it.",
+      "description": "Reject omitted/extra filenames, equals form, wrong order, repeat start, unsupported help/options and non-digit or unsafe starts."
+    },
+    {
+      "id": "wristband-successful-stderr-empty",
+      "quote": "when it runs okay, nothing should come out on stderr either.",
+      "description": "Successful CLI runs emit just the one JSON result on stdout, no stderr, and exit zero."
+    }
+  ],
+  "files": {
+    "public/task.txt": {
+      "role": "instruction",
+      "bytes": 3732,
+      "sha256": "b700cb53282e0813ac7f13ff6c605c2f62aee8a26aec2c646153284cca0ada62"
+    },
+    "reference/wristband-assign.js": {
+      "role": "reference",
+      "bytes": 2690,
+      "sha256": "03c1703bdbfa379a34a324478ab6ccbb14494adffa4dc555e3e9b3040c45c59b"
+    },
+    "evaluator/check.cjs": {
+      "role": "evaluator",
+      "bytes": 6781,
+      "sha256": "02defc8706f1432a87f79f87d590e32645dad02c56363b40e2ca9decf1dea398"
+    },
+    "evaluator/check-spec.json": {
+      "role": "evaluator",
+      "bytes": 26519,
+      "sha256": "a51457a84b3b921e05725b55585787349d7c2120c8f23014d96321aab0f5689e"
+    },
+    "ATTRIBUTION.txt": {
+      "role": "metadata",
+      "bytes": 2505,
+      "sha256": "d54cfc62eb9c835b156fe6026cb6929f0336c37efb5351a85bf616f51d60caad"
+    },
+    "README.md": {
+      "role": "metadata",
+      "bytes": 3001,
+      "sha256": "e6d33310fbf00badfa65b9c0c59cfb19f8c8fe5a45f335c9987306bb335e1f15"
+    },
+    "evaluator/fixtures/mixed-default.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/start-0.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/start-0000.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/start-1.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/start-00007.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/start-42.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/start-9998.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/start-10002.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/empty-default.json": {
+      "role": "evaluator",
+      "bytes": 22,
+      "sha256": "8252eb64726e3c1dfff70993ff68771440c577a82db0d90fbf47bf15ce5c84b7"
+    },
+    "evaluator/fixtures/empty-0.json": {
+      "role": "evaluator",
+      "bytes": 22,
+      "sha256": "8252eb64726e3c1dfff70993ff68771440c577a82db0d90fbf47bf15ce5c84b7"
+    },
+    "evaluator/fixtures/empty-9007199254740991.json": {
+      "role": "evaluator",
+      "bytes": 22,
+      "sha256": "8252eb64726e3c1dfff70993ff68771440c577a82db0d90fbf47bf15ce5c84b7"
+    },
+    "evaluator/fixtures/empty-0009007199254740991.json": {
+      "role": "evaluator",
+      "bytes": 22,
+      "sha256": "8252eb64726e3c1dfff70993ff68771440c577a82db0d90fbf47bf15ce5c84b7"
+    },
+    "evaluator/fixtures/large-9007199254740990.json": {
+      "role": "evaluator",
+      "bytes": 832,
+      "sha256": "69ff392a6bf8630450623dbae1a17becd69dcbeb645a694221e624561e35039e"
+    },
+    "evaluator/fixtures/large-9007199254740991.json": {
+      "role": "evaluator",
+      "bytes": 832,
+      "sha256": "69ff392a6bf8630450623dbae1a17becd69dcbeb645a694221e624561e35039e"
+    },
+    "evaluator/fixtures/large-0009007199254740991.json": {
+      "role": "evaluator",
+      "bytes": 832,
+      "sha256": "69ff392a6bf8630450623dbae1a17becd69dcbeb645a694221e624561e35039e"
+    },
+    "evaluator/fixtures/utf16-lowercase-order.json": {
+      "role": "evaluator",
+      "bytes": 924,
+      "sha256": "b83d8af777dd6998a79c34c1bb6f0807b339bc17a747e54a263cbf918de07d9b"
+    },
+    "evaluator/fixtures/case-ties-are-distinct.json": {
+      "role": "evaluator",
+      "bytes": 276,
+      "sha256": "d772600ae5b8f9bd71d033f88bae46b4614ab9543240580c0f79efcb50e60500"
+    },
+    "evaluator/fixtures/trim-and-preserve.json": {
+      "role": "evaluator",
+      "bytes": 505,
+      "sha256": "f055a5c3d1cef47d186e0e3b8ef44c3168a9bf747c3039fa8e97eb2c371ae905"
+    },
+    "evaluator/fixtures/extra-input-properties.json": {
+      "role": "evaluator",
+      "bytes": 368,
+      "sha256": "83f0e680fdc0cdf1af7b282589d526c612cf67b83f27e80da697bd2f30c4bbbd"
+    },
+    "evaluator/fixtures/missing-attendees.json": {
+      "role": "evaluator",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "evaluator/fixtures/null-attendees.json": {
+      "role": "evaluator",
+      "bytes": 24,
+      "sha256": "e3da960dbc2f45fc86f7f03abfce53677011b29d7a174d50365fefff13c3e261"
+    },
+    "evaluator/fixtures/object-attendees.json": {
+      "role": "evaluator",
+      "bytes": 22,
+      "sha256": "92d9cc22e108830273d1d41738f953ad77bc890f55f643966b6f33bc99bb13f2"
+    },
+    "evaluator/fixtures/string-attendees.json": {
+      "role": "evaluator",
+      "bytes": 24,
+      "sha256": "a3b5bd08bd720b737fec9824146cba5d43c3addf1d4145b4d1d47e3ca27d9b68"
+    },
+    "evaluator/fixtures/boolean-attendees.json": {
+      "role": "evaluator",
+      "bytes": 25,
+      "sha256": "f736165e2659405aecf706647b3b4a24ff503c029a2ddb435e157197bcea51ed"
+    },
+    "evaluator/fixtures/number-attendees.json": {
+      "role": "evaluator",
+      "bytes": 21,
+      "sha256": "f00d9d20794dbd5818e3af584906a8ce54b10510d573e3d4ec844c3d2f51d5b5"
+    },
+    "evaluator/fixtures/naked-array.json": {
+      "role": "evaluator",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "evaluator/fixtures/null-root.json": {
+      "role": "evaluator",
+      "bytes": 5,
+      "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    "evaluator/fixtures/string-root.json": {
+      "role": "evaluator",
+      "bytes": 12,
+      "sha256": "da2837d0600290bf71c169eafddce8b02760005d0ba0343fbc7e8e9f4137fdd6"
+    },
+    "evaluator/fixtures/nonobject-attendee-null.json": {
+      "role": "evaluator",
+      "bytes": 34,
+      "sha256": "a911c65dd3f6258a1dd9c635b2474579f6dae67be20adf0dd291bddc215d3e4d"
+    },
+    "evaluator/fixtures/nonobject-attendee-array.json": {
+      "role": "evaluator",
+      "bytes": 32,
+      "sha256": "663ee51b724ebfa2f2a376f2f242438a26e1140c9b5e28d7e05ea182692ddf05"
+    },
+    "evaluator/fixtures/nonobject-attendee-string.json": {
+      "role": "evaluator",
+      "bytes": 35,
+      "sha256": "3a2970e33bcab78bcd823e034936143203e0f75ca6177daadc27b345a0825631"
+    },
+    "evaluator/fixtures/nonobject-attendee-number.json": {
+      "role": "evaluator",
+      "bytes": 31,
+      "sha256": "a775d6e55eb4459f2bbaa4939ef2d96129df43fa7f77c74c1d7b89243a59409c"
+    },
+    "evaluator/fixtures/nonobject-attendee-boolean.json": {
+      "role": "evaluator",
+      "bytes": 35,
+      "sha256": "706692b53fe9ad93db31953bb7e4ae46b433fe28170710ea804be4e152feb8cf"
+    },
+    "evaluator/fixtures/bad-name-missing.json": {
+      "role": "evaluator",
+      "bytes": 63,
+      "sha256": "6e5f83120cdfd3c421758598ec0ce7e231c133edc413671bffd1282e9a8643e7"
+    },
+    "evaluator/fixtures/bad-name-null.json": {
+      "role": "evaluator",
+      "bytes": 83,
+      "sha256": "fa4921c7c82797fee12c3e91ce4c68c49d3c171905369d5108cb2c665bf0fde8"
+    },
+    "evaluator/fixtures/bad-name-number.json": {
+      "role": "evaluator",
+      "bytes": 80,
+      "sha256": "fcd9521fea33b298c2065b32ccc619fb3403403254ea2b09ed3487f61c5d13f5"
+    },
+    "evaluator/fixtures/bad-name-boolean.json": {
+      "role": "evaluator",
+      "bytes": 83,
+      "sha256": "0c40f0e343c03b68354aa35d6c3337e1e237bfa1f61762dbfd7a630fb779a462"
+    },
+    "evaluator/fixtures/bad-name-array.json": {
+      "role": "evaluator",
+      "bytes": 81,
+      "sha256": "bb4f8cfe6039501c38c9705b919e6c065a0a2cd42a6dcbf84a01978d2ecb4c2a"
+    },
+    "evaluator/fixtures/bad-name-object.json": {
+      "role": "evaluator",
+      "bytes": 81,
+      "sha256": "74a972f2f65d2673f974306214d0ff76e5c2568d8e76f762db1e4acbaa145e81"
+    },
+    "evaluator/fixtures/bad-ticketType-missing.json": {
+      "role": "evaluator",
+      "bytes": 57,
+      "sha256": "9a2e122ff759cad0e7cefc16c2831c1f8421f3dd09e00c50c26b3286a8d814d8"
+    },
+    "evaluator/fixtures/bad-ticketType-null.json": {
+      "role": "evaluator",
+      "bytes": 83,
+      "sha256": "8c030ec75d0bbc403fb8ff6f04e9396e6b1215fd8e589e67de393261148eebab"
+    },
+    "evaluator/fixtures/bad-ticketType-number.json": {
+      "role": "evaluator",
+      "bytes": 80,
+      "sha256": "c3e02f86c89197e39b95cfce18c0aa837c00975a732145b999bff12889143923"
+    },
+    "evaluator/fixtures/bad-ticketType-boolean.json": {
+      "role": "evaluator",
+      "bytes": 83,
+      "sha256": "39f257544def91b2e0ddd2ed94009f37e91656f7a243699e316daa00f49e4241"
+    },
+    "evaluator/fixtures/bad-ticketType-array.json": {
+      "role": "evaluator",
+      "bytes": 81,
+      "sha256": "1607fdf107928828cf44bbb8041395ee6bd610bdce168f9088abde00f340209b"
+    },
+    "evaluator/fixtures/bad-ticketType-object.json": {
+      "role": "evaluator",
+      "bytes": 81,
+      "sha256": "38ad7bd0aef40a2a1021954837ea85b1391ab9b3dce2a1d1c1df409c7dea2391"
+    },
+    "evaluator/fixtures/wrong-ticket-0.json": {
+      "role": "evaluator",
+      "bytes": 84,
+      "sha256": "86ef5ea8330a8622c1d7fd2c8bea2f92305d1a48d9659184d3531272032a1bfc"
+    },
+    "evaluator/fixtures/wrong-ticket-1.json": {
+      "role": "evaluator",
+      "bytes": 84,
+      "sha256": "20956f7aa2d0903c7b805de7b0a87390994eb0991122a43245eab2251f139a16"
+    },
+    "evaluator/fixtures/wrong-ticket-2.json": {
+      "role": "evaluator",
+      "bytes": 85,
+      "sha256": "928fc0263d4355da1446de34f6bbb9fc1d685543fed3dea65576c9324ea15150"
+    },
+    "evaluator/fixtures/wrong-ticket-3.json": {
+      "role": "evaluator",
+      "bytes": 85,
+      "sha256": "dc08d99e8186bb97a182736879d61a218a145caf0c997f62b7834806e665f5c9"
+    },
+    "evaluator/fixtures/wrong-ticket-4.json": {
+      "role": "evaluator",
+      "bytes": 90,
+      "sha256": "f34e283faaf753f8f68aa7269098625c84e7180294a04ce7eb5e0b4944029fd3"
+    },
+    "evaluator/fixtures/wrong-ticket-5.json": {
+      "role": "evaluator",
+      "bytes": 88,
+      "sha256": "c4a2973387fd7ca1265764e58e9a1719edb8db0bc23deeb340282addf058ba2e"
+    },
+    "evaluator/fixtures/wrong-ticket-6.json": {
+      "role": "evaluator",
+      "bytes": 88,
+      "sha256": "badad95ee5cc4554e131c54824b86f172e7a75ab302cef0cdb7cf341ff35115b"
+    },
+    "evaluator/fixtures/wrong-ticket-7.json": {
+      "role": "evaluator",
+      "bytes": 81,
+      "sha256": "bc37ea4027575a016144410693d95ed6505b8344b1b5245c8e37514961cf9f2a"
+    },
+    "evaluator/fixtures/wrong-ticket-8.json": {
+      "role": "evaluator",
+      "bytes": 90,
+      "sha256": "3c89aede14fc070d6218fd609a549ba714854bb9497830fc76fc718d1fc9a5ac"
+    },
+    "evaluator/fixtures/wrong-ticket-9.json": {
+      "role": "evaluator",
+      "bytes": 92,
+      "sha256": "7c3f10703df7569c0ecdc5b9e5648ff079c06ce115d6c8662c3650eb8a472e6d"
+    },
+    "evaluator/fixtures/duplicate-0.json": {
+      "role": "evaluator",
+      "bytes": 148,
+      "sha256": "73dec75dde6d977ed46abcdf2a4a63bf7645ad5e7da989a815a4adc73ff345e5"
+    },
+    "evaluator/fixtures/duplicate-1.json": {
+      "role": "evaluator",
+      "bytes": 150,
+      "sha256": "75e7c149bb6ee8bda002999428bdc9c6e6a1035d208528d2ee4931ea75bf41b4"
+    },
+    "evaluator/fixtures/duplicate-2.json": {
+      "role": "evaluator",
+      "bytes": 150,
+      "sha256": "485695de658a1e1dfc16d089d1bc2f9690e91e1987517a45fce6e58eabb22a89"
+    },
+    "evaluator/fixtures/malformed-json.json": {
+      "role": "evaluator",
+      "bytes": 14,
+      "sha256": "ac8928ce04fb16b4512bec63cf5a1b72841164251991d437420df78502fbf06c"
+    },
+    "evaluator/fixtures/empty-json-file.json": {
+      "role": "evaluator",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evaluator/fixtures/trailing-json.json": {
+      "role": "evaluator",
+      "bytes": 33,
+      "sha256": "af1065473aa3ae19acba49abce565c51e01c8ef2107fffc3335d5a842c1451fd"
+    },
+    "evaluator/fixtures/invalid-cli-0.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-1.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-2.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-3.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-4.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-5.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-6.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-7.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-8.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-9.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-10.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-11.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-12.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-13.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-14.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-15.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-16.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-17.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-18.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-19.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-20.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-21.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-22.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    },
+    "evaluator/fixtures/invalid-cli-23.json": {
+      "role": "evaluator",
+      "bytes": 402,
+      "sha256": "87d6bec069025ff8d9e0ad405f0b37e4d88e8d4c766e6c87a72ddb101ed8095f"
+    }
+  },
+  "controls": [
+    {
+      "id": "reference",
+      "kind": "reference",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-leading-whitespace",
+      "kind": "whitespace",
+      "file": "wristband-assign.js",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-pretty-json-four-spaces",
+      "kind": "equivalent",
+      "file": "wristband-assign.js",
+      "before": "process.stdout.write(JSON.stringify(output) + \"\\n\");",
+      "after": "process.stdout.write(JSON.stringify(output, null, 4) + \"\\n\");",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-inline-json-spaces",
+      "kind": "equivalent",
+      "file": "wristband-assign.js",
+      "before": "process.stdout.write(JSON.stringify(output) + \"\\n\");",
+      "after": "process.stdout.write(JSON.stringify(output, null, 2).split(\"\\n\").join(\" \") + \"\\n\");",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-no-final-newline",
+      "kind": "equivalent",
+      "file": "wristband-assign.js",
+      "before": "process.stdout.write(JSON.stringify(output) + \"\\n\");",
+      "after": "process.stdout.write(JSON.stringify(output));",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-crlf-json",
+      "kind": "equivalent",
+      "file": "wristband-assign.js",
+      "before": "process.stdout.write(JSON.stringify(output) + \"\\n\");",
+      "after": "process.stdout.write(JSON.stringify(output, null, 2).replace(/\\n/g, \"\\r\\n\") + \"\\r\\n\");",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-assignment-property-order",
+      "kind": "equivalent",
+      "file": "wristband-assign.js",
+      "before": "return {name, ticketType, wristband};",
+      "after": "return {wristband, name, ticketType};",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-extra-leading-zero-padding",
+      "kind": "equivalent",
+      "file": "wristband-assign.js",
+      "before": ".padStart(4, \"0\")",
+      "after": ".padStart(8, \"0\")",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-different-error-wording",
+      "kind": "equivalent",
+      "file": "wristband-assign.js",
+      "before": "process.stderr.write(\"Error: \" + error.message + \"\\n\");",
+      "after": "process.stderr.write(\"Error: Rejected input: \" + error.message + \"\\n\");",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-multiline-error-message",
+      "kind": "equivalent",
+      "file": "wristband-assign.js",
+      "before": "process.stderr.write(\"Error: \" + error.message + \"\\n\");",
+      "after": "process.stderr.write(\"Error: \" + error.message + \"\\nPlease correct the input.\\n\");",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "unchanged-empty-starter",
+      "kind": "empty",
+      "expected": "UNSOLVED"
+    },
+    {
+      "id": "negative-constant-empty-output",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "return {assignments};",
+      "after": "return {assignments: []};",
+      "expected": "UNSOLVED",
+      "target": "wristband-case-insensitive-sort-and-prefixes"
+    },
+    {
+      "id": "negative-rejected-empty-attendees",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const names = new Set();",
+      "after": "if (attendees.length === 0) throw new Error(\"Empty attendees\");\n  const names = new Set();",
+      "expected": "UNSOLVED",
+      "target": "wristband-attendees-object-and-empty"
+    },
+    {
+      "id": "negative-naked-array-accepted",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "? document.attendees : undefined;",
+      "after": "? document.attendees : Array.isArray(document) ? document : undefined;",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-data-clean-errors"
+    },
+    {
+      "id": "negative-wrong-vip-prefix",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "VIP: \"V-\"",
+      "after": "VIP: \"X-\"",
+      "expected": "UNSOLVED",
+      "target": "wristband-case-insensitive-sort-and-prefixes"
+    },
+    {
+      "id": "negative-case-sensitive-order",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "key: name.toLowerCase()",
+      "after": "key: name",
+      "expected": "UNSOLVED",
+      "target": "wristband-case-insensitive-sort-and-prefixes"
+    },
+    {
+      "id": "negative-locale-order",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "left.key < right.key ? -1 : left.key > right.key ? 1 : left.index - right.index",
+      "after": "left.key.localeCompare(right.key) || left.index - right.index",
+      "expected": "UNSOLVED",
+      "target": "wristband-utf16-order-and-stable-ties"
+    },
+    {
+      "id": "negative-reversed-equal-key-order",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "left.index - right.index",
+      "after": "right.index - left.index",
+      "expected": "UNSOLVED",
+      "target": "wristband-utf16-order-and-stable-ties"
+    },
+    {
+      "id": "negative-reversed-assignments",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "return {assignments};",
+      "after": "return {assignments: assignments.reverse()};",
+      "expected": "UNSOLVED",
+      "target": "wristband-utf16-order-and-stable-ties"
+    },
+    {
+      "id": "negative-shared-counter",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "next[ticketType]++",
+      "after": "next.VIP++",
+      "expected": "UNSOLVED",
+      "target": "wristband-separate-counters-and-start"
+    },
+    {
+      "id": "negative-wrong-default-start",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "let start = 1n;",
+      "after": "let start = 0n;",
+      "expected": "UNSOLVED",
+      "target": "wristband-separate-counters-and-start"
+    },
+    {
+      "id": "negative-ignored-start",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "start = BigInt(args[2]);",
+      "after": "start = 1n;",
+      "expected": "UNSOLVED",
+      "target": "wristband-separate-counters-and-start"
+    },
+    {
+      "id": "negative-zero-rejected",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "if (start > BigInt(Number.MAX_SAFE_INTEGER))",
+      "after": "if (start === 0n || start > BigInt(Number.MAX_SAFE_INTEGER))",
+      "expected": "UNSOLVED",
+      "target": "wristband-separate-counters-and-start"
+    },
+    {
+      "id": "negative-unsafe-number-counter",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const next = {VIP: start, STUDENT: start, GENERAL: start};",
+      "after": "const next = {VIP: Number(start), STUDENT: Number(start), GENERAL: Number(start)};",
+      "expected": "UNSOLVED",
+      "target": "wristband-safe-start-and-unbounded-counting"
+    },
+    {
+      "id": "negative-stopped-at-safe-integer",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const number = next[ticketType]++;",
+      "after": "const number = next[ticketType]++;\n    if (number > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error(\"overflow\");",
+      "expected": "UNSOLVED",
+      "target": "wristband-safe-start-and-unbounded-counting"
+    },
+    {
+      "id": "negative-no-padding",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": ".padStart(4, \"0\")",
+      "after": "",
+      "expected": "UNSOLVED",
+      "target": "wristband-minimum-four-digits-and-shape"
+    },
+    {
+      "id": "negative-truncated-numbers",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": ".padStart(4, \"0\")",
+      "after": ".padStart(4, \"0\").slice(-4)",
+      "expected": "UNSOLVED",
+      "target": "wristband-minimum-four-digits-and-shape"
+    },
+    {
+      "id": "negative-extra-output-field",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "return {assignments};",
+      "after": "return {assignments, extra: true};",
+      "expected": "UNSOLVED",
+      "target": "wristband-minimum-four-digits-and-shape"
+    },
+    {
+      "id": "negative-extra-assignment-field",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "return {name, ticketType, wristband};",
+      "after": "return {name, ticketType, wristband, extra: true};",
+      "expected": "UNSOLVED",
+      "target": "wristband-minimum-four-digits-and-shape"
+    },
+    {
+      "id": "negative-no-name-trimming",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const name = attendee.name.trim();",
+      "after": "const name = attendee.name;",
+      "expected": "UNSOLVED",
+      "target": "wristband-trimmed-names-and-exact-duplicates"
+    },
+    {
+      "id": "negative-collapsed-internal-spaces",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const name = attendee.name.trim();",
+      "after": "const name = attendee.name.trim().replace(/\\s+/g, \" \");",
+      "expected": "UNSOLVED",
+      "target": "wristband-trimmed-names-and-exact-duplicates"
+    },
+    {
+      "id": "negative-case-insensitive-duplicates",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const duplicateKey = name;",
+      "after": "const duplicateKey = name.toLowerCase();",
+      "expected": "UNSOLVED",
+      "target": "wristband-trimmed-names-and-exact-duplicates"
+    },
+    {
+      "id": "negative-duplicates-accepted",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "if (names.has(duplicateKey))",
+      "after": "if (false && names.has(duplicateKey))",
+      "expected": "UNSOLVED",
+      "target": "wristband-trimmed-names-and-exact-duplicates"
+    },
+    {
+      "id": "negative-normalized-ticket-labels",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const ticketType = attendee.ticketType;",
+      "after": "const ticketType = typeof attendee.ticketType === \"string\" ? attendee.ticketType.trim().toUpperCase() : attendee.ticketType;",
+      "expected": "UNSOLVED",
+      "target": "wristband-exact-ticket-labels"
+    },
+    {
+      "id": "negative-generic-name-error",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "\"name must be a string\"",
+      "after": "\"Invalid input\"",
+      "expected": "UNSOLVED",
+      "target": "wristband-field-specific-errors"
+    },
+    {
+      "id": "negative-generic-ticket-error",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "\"ticketType must be VIP, STUDENT, or GENERAL\"",
+      "after": "\"Invalid input\"",
+      "expected": "UNSOLVED",
+      "target": "wristband-field-specific-errors"
+    },
+    {
+      "id": "negative-generic-attendees-error",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "\"attendees must be an array in a JSON object\"",
+      "after": "\"Invalid input\"",
+      "expected": "UNSOLVED",
+      "target": "wristband-field-specific-errors"
+    },
+    {
+      "id": "negative-generic-attendee-error",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "\"attendee must be an object\"",
+      "after": "\"Invalid input\"",
+      "expected": "UNSOLVED",
+      "target": "wristband-field-specific-errors"
+    },
+    {
+      "id": "negative-generic-duplicate-error",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "\"duplicate trimmed name\"",
+      "after": "\"Invalid input\"",
+      "expected": "UNSOLVED",
+      "target": "wristband-field-specific-errors"
+    },
+    {
+      "id": "negative-repeated-start-accepted",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const options = parseArguments(process.argv.slice(2));",
+      "after": "const argv = process.argv.slice(2);\n  const options = parseArguments(argv.slice(0, 3));",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-cli-clean-errors"
+    },
+    {
+      "id": "negative-second-filename-ignored",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const options = parseArguments(process.argv.slice(2));",
+      "after": "const argv = process.argv.slice(2);\n  if (argv.length === 2 && !argv[1].startsWith(\"-\")) argv.pop();\n  const options = parseArguments(argv);",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-cli-clean-errors"
+    },
+    {
+      "id": "negative-equals-start-accepted",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const options = parseArguments(process.argv.slice(2));",
+      "after": "const options = parseArguments(process.argv.slice(2).flatMap(arg => arg.startsWith(\"--start=\") ? [\"--start\", arg.slice(8)] : [arg]));",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-cli-clean-errors"
+    },
+    {
+      "id": "negative-start-before-input-accepted",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const options = parseArguments(process.argv.slice(2));",
+      "after": "const argv = process.argv.slice(2);\n  const options = parseArguments(argv[0] === \"--start\" && argv.length === 3 ? [argv[2], argv[0], argv[1]] : argv);",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-cli-clean-errors"
+    },
+    {
+      "id": "negative-nondigit-spellings-coerced",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const options = parseArguments(process.argv.slice(2));",
+      "after": "const options = parseArguments(process.argv.slice(2).map((arg, index, argv) => argv[index - 1] === \"--start\" ? String(Number(arg)) : arg));",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-cli-clean-errors"
+    },
+    {
+      "id": "negative-help-supported",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "const options = parseArguments(process.argv.slice(2));",
+      "after": "if (process.argv.includes(\"--help\")) { process.stdout.write(\"Usage\\n\"); process.exit(0); }\n  const options = parseArguments(process.argv.slice(2));",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-cli-clean-errors"
+    },
+    {
+      "id": "negative-wrong-error-status",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "process.exitCode = 1;",
+      "after": "process.exitCode = 2;",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-data-clean-errors"
+    },
+    {
+      "id": "negative-error-to-stdout",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "process.stderr.write(\"Error: \" + error.message + \"\\n\");",
+      "after": "process.stdout.write(\"Error: \" + error.message + \"\\n\");",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-data-clean-errors"
+    },
+    {
+      "id": "negative-missing-error-prefix",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "process.stderr.write(\"Error: \" + error.message + \"\\n\");",
+      "after": "process.stderr.write(error.message + \"\\n\");",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-data-clean-errors"
+    },
+    {
+      "id": "negative-partial-stdout-on-error",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "process.stderr.write(\"Error: \" + error.message + \"\\n\");",
+      "after": "process.stdout.write(\"{}\");\n  process.stderr.write(\"Error: \" + error.message + \"\\n\");",
+      "expected": "UNSOLVED",
+      "target": "wristband-invalid-data-clean-errors"
+    },
+    {
+      "id": "negative-success-stderr",
+      "kind": "replace",
+      "file": "wristband-assign.js",
+      "before": "process.stdout.write(JSON.stringify(output) + \"\\n\");",
+      "after": "process.stderr.write(\"completed\\n\");\n  process.stdout.write(JSON.stringify(output) + \"\\n\");",
+      "expected": "UNSOLVED",
+      "target": "wristband-successful-stderr-empty"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "attendees": [
+    {
+      "name": "3-STUDENT",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "3-VIP",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "3-GENERAL",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "2-STUDENT",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "2-VIP",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "2-GENERAL",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "1-STUDENT",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "1-VIP",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "1-GENERAL",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "0-STUDENT",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "0-VIP",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "0-GENERAL",
+      "ticketType": "GENERAL"
+    }
+  ]
+}

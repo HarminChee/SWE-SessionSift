@@ -1,0 +1,44 @@
+Source requests: Specific Labs / Scaffold-Agent.
+Source: https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent
+Fixed revision: ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b
+Source license: CC-BY-4.0.
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+The upstream user is explicitly simulated, not an independently verified human.
+Changes: supply the exact initial request and all six complete distinct same-goal
+user clarifications up front, in first-occurrence chronology, with curator separator
+headings. Repeated complete source-user text is shown once. The later corrections
+supersede earlier ambiguous wording, but no request text is rewritten or omitted.
+This clarified-input profile is not the historical initial-only interaction.
+No historical assistant answer, hidden reasoning, generated compaction summary, tool
+transcript, source session identity, private mapping or personal path is included.
+The source text remains distinctive and may be searchable; anonymous IDs do not
+imply source unlinkability.
+
+The reference, synthetic fixtures and task-specific checker are newly curator-authored
+from those requests, not historical assistant output or historical approval.
+The following MIT license applies to that new code and integration documentation;
+it does not relicense the source request. The official Node image is acquired by
+immutable digest separately and is not bundled or relicensed here.
+
+MIT License
+
+Copyright (c) 2026 SWE-SessionSift contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

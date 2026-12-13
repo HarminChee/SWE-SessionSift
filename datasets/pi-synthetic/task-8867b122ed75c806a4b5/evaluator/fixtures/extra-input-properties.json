@@ -1,0 +1,23 @@
+{
+  "attendees": [
+    {
+      "name": "Beta",
+      "ticketType": "STUDENT",
+      "wristband": "incorrect supplied value",
+      "index": 900,
+      "nameLower": "not the sort key",
+      "metadata": {
+        "ignored": true
+      }
+    },
+    {
+      "name": "alpha",
+      "ticketType": "VIP",
+      "extra": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

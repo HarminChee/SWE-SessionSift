@@ -1,0 +1,32 @@
+{
+  "attendees": [
+    {
+      "name": "  a  b  ",
+      "ticketType": "GENERAL",
+      "email": "synthetic fixture",
+      "ignored": {
+        "a": 1
+      }
+    },
+    {
+      "name": "  Élodie  ",
+      "ticketType": "VIP"
+    },
+    {
+      "name": " ALpha ",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "alpha",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "Åke",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "Åke",
+      "ticketType": "GENERAL"
+    }
+  ]
+}

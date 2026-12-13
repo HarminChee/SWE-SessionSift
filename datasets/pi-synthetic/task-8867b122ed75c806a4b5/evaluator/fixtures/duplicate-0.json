@@ -1,0 +1,12 @@
+{
+  "attendees": [
+    {
+      "name": "Sam",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "Sam",
+      "ticketType": "GENERAL"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "attendees": [
+    {
+      "name": "zoe",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "BEN",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "Ada",
+      "ticketType": "STUDENT"
+    },
+    {
+      "name": "dora",
+      "ticketType": "VIP"
+    },
+    {
+      "name": "cato",
+      "ticketType": "GENERAL"
+    },
+    {
+      "name": "Eli",
+      "ticketType": "STUDENT"
+    }
+  ]
+}

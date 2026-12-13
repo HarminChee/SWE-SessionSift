@@ -1,0 +1,1172 @@
+{
+  "node_version": "v22.23.3",
+  "check_ids": [
+    "wristband-attendees-object-and-empty",
+    "wristband-case-insensitive-sort-and-prefixes",
+    "wristband-utf16-order-and-stable-ties",
+    "wristband-separate-counters-and-start",
+    "wristband-safe-start-and-unbounded-counting",
+    "wristband-minimum-four-digits-and-shape",
+    "wristband-trimmed-names-and-exact-duplicates",
+    "wristband-exact-ticket-labels",
+    "wristband-invalid-data-clean-errors",
+    "wristband-field-specific-errors",
+    "wristband-invalid-cli-clean-errors",
+    "wristband-successful-stderr-empty"
+  ],
+  "cases": [
+    {
+      "id": "mixed-default",
+      "file": "mixed-default.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-case-insensitive-sort-and-prefixes",
+        "wristband-separate-counters-and-start",
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "1"
+    },
+    {
+      "id": "start-0",
+      "file": "start-0.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "0"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-separate-counters-and-start",
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "0"
+    },
+    {
+      "id": "start-0000",
+      "file": "start-0000.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "0000"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-separate-counters-and-start",
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "0"
+    },
+    {
+      "id": "start-1",
+      "file": "start-1.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "1"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-separate-counters-and-start",
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "1"
+    },
+    {
+      "id": "start-00007",
+      "file": "start-00007.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "00007"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-separate-counters-and-start",
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "7"
+    },
+    {
+      "id": "start-42",
+      "file": "start-42.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "42"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-separate-counters-and-start",
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "42"
+    },
+    {
+      "id": "start-9998",
+      "file": "start-9998.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "9998"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-separate-counters-and-start",
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "9998"
+    },
+    {
+      "id": "start-10002",
+      "file": "start-10002.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "10002"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-separate-counters-and-start",
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "10002"
+    },
+    {
+      "id": "empty-default",
+      "file": "empty-default.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-attendees-object-and-empty",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "1"
+    },
+    {
+      "id": "empty-0",
+      "file": "empty-0.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "0"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-attendees-object-and-empty",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "0"
+    },
+    {
+      "id": "empty-9007199254740991",
+      "file": "empty-9007199254740991.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "9007199254740991"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-attendees-object-and-empty",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "9007199254740991"
+    },
+    {
+      "id": "empty-0009007199254740991",
+      "file": "empty-0009007199254740991.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "0009007199254740991"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-attendees-object-and-empty",
+        "wristband-successful-stderr-empty"
+      ],
+      "start": "9007199254740991"
+    },
+    {
+      "id": "large-9007199254740990",
+      "file": "large-9007199254740990.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "9007199254740990"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-safe-start-and-unbounded-counting",
+        "wristband-separate-counters-and-start"
+      ],
+      "start": "9007199254740990"
+    },
+    {
+      "id": "large-9007199254740991",
+      "file": "large-9007199254740991.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "9007199254740991"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-safe-start-and-unbounded-counting",
+        "wristband-separate-counters-and-start"
+      ],
+      "start": "9007199254740991",
+      "demonstrate": true
+    },
+    {
+      "id": "large-0009007199254740991",
+      "file": "large-0009007199254740991.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "0009007199254740991"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-safe-start-and-unbounded-counting",
+        "wristband-separate-counters-and-start"
+      ],
+      "start": "9007199254740991"
+    },
+    {
+      "id": "utf16-lowercase-order",
+      "file": "utf16-lowercase-order.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-utf16-order-and-stable-ties",
+        "wristband-case-insensitive-sort-and-prefixes"
+      ],
+      "start": "1"
+    },
+    {
+      "id": "case-ties-are-distinct",
+      "file": "case-ties-are-distinct.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-utf16-order-and-stable-ties",
+        "wristband-trimmed-names-and-exact-duplicates"
+      ],
+      "start": "1"
+    },
+    {
+      "id": "trim-and-preserve",
+      "file": "trim-and-preserve.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-trimmed-names-and-exact-duplicates",
+        "wristband-minimum-four-digits-and-shape"
+      ],
+      "start": "1"
+    },
+    {
+      "id": "extra-input-properties",
+      "file": "extra-input-properties.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "success",
+      "checks": [
+        "wristband-minimum-four-digits-and-shape",
+        "wristband-case-insensitive-sort-and-prefixes"
+      ],
+      "start": "1"
+    },
+    {
+      "id": "missing-attendees",
+      "file": "missing-attendees.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "null-attendees",
+      "file": "null-attendees.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "object-attendees",
+      "file": "object-attendees.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "string-attendees",
+      "file": "string-attendees.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "boolean-attendees",
+      "file": "boolean-attendees.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "number-attendees",
+      "file": "number-attendees.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "naked-array",
+      "file": "naked-array.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "null-root",
+      "file": "null-root.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "string-root",
+      "file": "string-root.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendees"
+    },
+    {
+      "id": "nonobject-attendee-null",
+      "file": "nonobject-attendee-null.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendee"
+    },
+    {
+      "id": "nonobject-attendee-array",
+      "file": "nonobject-attendee-array.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendee"
+    },
+    {
+      "id": "nonobject-attendee-string",
+      "file": "nonobject-attendee-string.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendee"
+    },
+    {
+      "id": "nonobject-attendee-number",
+      "file": "nonobject-attendee-number.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendee"
+    },
+    {
+      "id": "nonobject-attendee-boolean",
+      "file": "nonobject-attendee-boolean.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "attendee"
+    },
+    {
+      "id": "bad-name-missing",
+      "file": "bad-name-missing.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "name"
+    },
+    {
+      "id": "bad-name-null",
+      "file": "bad-name-null.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "name"
+    },
+    {
+      "id": "bad-name-number",
+      "file": "bad-name-number.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "name"
+    },
+    {
+      "id": "bad-name-boolean",
+      "file": "bad-name-boolean.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "name"
+    },
+    {
+      "id": "bad-name-array",
+      "file": "bad-name-array.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "name"
+    },
+    {
+      "id": "bad-name-object",
+      "file": "bad-name-object.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "name"
+    },
+    {
+      "id": "bad-ticketType-missing",
+      "file": "bad-ticketType-missing.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "bad-ticketType-null",
+      "file": "bad-ticketType-null.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "bad-ticketType-number",
+      "file": "bad-ticketType-number.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "bad-ticketType-boolean",
+      "file": "bad-ticketType-boolean.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "bad-ticketType-array",
+      "file": "bad-ticketType-array.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "bad-ticketType-object",
+      "file": "bad-ticketType-object.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-0",
+      "file": "wrong-ticket-0.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-1",
+      "file": "wrong-ticket-1.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-2",
+      "file": "wrong-ticket-2.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-3",
+      "file": "wrong-ticket-3.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-4",
+      "file": "wrong-ticket-4.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-5",
+      "file": "wrong-ticket-5.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-6",
+      "file": "wrong-ticket-6.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-7",
+      "file": "wrong-ticket-7.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-8",
+      "file": "wrong-ticket-8.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "wrong-ticket-9",
+      "file": "wrong-ticket-9.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-exact-ticket-labels",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "ticketType"
+    },
+    {
+      "id": "duplicate-0",
+      "file": "duplicate-0.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-trimmed-names-and-exact-duplicates",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "duplicate"
+    },
+    {
+      "id": "duplicate-1",
+      "file": "duplicate-1.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-trimmed-names-and-exact-duplicates",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "duplicate"
+    },
+    {
+      "id": "duplicate-2",
+      "file": "duplicate-2.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-trimmed-names-and-exact-duplicates",
+        "wristband-invalid-data-clean-errors",
+        "wristband-field-specific-errors"
+      ],
+      "field": "duplicate"
+    },
+    {
+      "id": "malformed-json",
+      "file": "malformed-json.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors"
+      ]
+    },
+    {
+      "id": "empty-json-file",
+      "file": "empty-json-file.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors"
+      ]
+    },
+    {
+      "id": "trailing-json",
+      "file": "trailing-json.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors"
+      ]
+    },
+    {
+      "id": "missing-input-file",
+      "file": "missing-input-file.json",
+      "argv": [
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-data-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-0",
+      "file": "invalid-cli-0.json",
+      "argv": [],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-1",
+      "file": "invalid-cli-1.json",
+      "argv": [
+        "--help"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-2",
+      "file": "invalid-cli-2.json",
+      "argv": [
+        "{input}",
+        "--help"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-3",
+      "file": "invalid-cli-3.json",
+      "argv": [
+        "{input}",
+        "--unknown"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-4",
+      "file": "invalid-cli-4.json",
+      "argv": [
+        "{input}",
+        "--start=5000"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-5",
+      "file": "invalid-cli-5.json",
+      "argv": [
+        "--start",
+        "1",
+        "{input}"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-6",
+      "file": "invalid-cli-6.json",
+      "argv": [
+        "{input}",
+        "--start"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-7",
+      "file": "invalid-cli-7.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "1",
+        "--start",
+        "1"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-8",
+      "file": "invalid-cli-8.json",
+      "argv": [
+        "{input}",
+        "second.json"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-9",
+      "file": "invalid-cli-9.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "1",
+        "second.json"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-10",
+      "file": "invalid-cli-10.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "1",
+        "--help"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-11",
+      "file": "invalid-cli-11.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "-1"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-12",
+      "file": "invalid-cli-12.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "+1"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-13",
+      "file": "invalid-cli-13.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "1.0"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-14",
+      "file": "invalid-cli-14.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "1e2"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-15",
+      "file": "invalid-cli-15.json",
+      "argv": [
+        "{input}",
+        "--start",
+        " 1"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-16",
+      "file": "invalid-cli-16.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "1 "
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-17",
+      "file": "invalid-cli-17.json",
+      "argv": [
+        "{input}",
+        "--start",
+        ""
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-18",
+      "file": "invalid-cli-18.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "NaN"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-19",
+      "file": "invalid-cli-19.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "Infinity"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-20",
+      "file": "invalid-cli-20.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "9007199254740992"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors",
+        "wristband-safe-start-and-unbounded-counting"
+      ]
+    },
+    {
+      "id": "invalid-cli-21",
+      "file": "invalid-cli-21.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "999999999999999999999999999"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-22",
+      "file": "invalid-cli-22.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "0x10"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    },
+    {
+      "id": "invalid-cli-23",
+      "file": "invalid-cli-23.json",
+      "argv": [
+        "{input}",
+        "--start",
+        "1_000"
+      ],
+      "expected": "error",
+      "checks": [
+        "wristband-invalid-cli-clean-errors"
+      ]
+    }
+  ]
+}
