@@ -33,6 +33,38 @@ remain present. Decode with the standard-library `base64`, `gzip` and `json`
 modules, verify size/hash, and compare the summaries before consuming the evidence.
 It does not change the task, evaluator, controls or their recorded outcomes.
 
+### Documentation-only native releases
+
+An entry may explicitly declare
+`validation_kind: documentation_only_inherited_original_execution`.
+Its separate `sessionsift.native-documentation-release-validation/v1` admission
+record binds the release package, the package actually executed, and a complete
+public evidence bundle. Only README metadata changed; the original task, inputs,
+reference, evaluator, criteria, control submissions and native execution inputs
+remain identical under the pinned implementation.
+
+This is not a new-binding native or cold run. Original package/evaluation IDs,
+full control reasons, captured streams and isolation records remain unchanged.
+The two original execution sets are retained separately; each logical control
+is counted once, not twice. No current runtime-health or container-cleanup claim
+is inferred. Private host-path arguments remain exact commitments, with their
+preimages reviewed separately and not distributed.
+
+Use the exact package path from the index; an evidence-bundled entry can point
+to a nested `package` directory. From a trusted checkout and installed SDK, the
+bundle's data-only verifier can be run without Docker:
+
+```sh
+python -I -B BUNDLE/verify_inherited.py BUNDLE
+```
+
+The verifier uses its independently pinned implementation, never imports code
+from the supplied transport artifact, and rejects non-isolated CLI startup.
+Data consistency alone is not source/rights/privacy approval: the dataset
+index's separate admission record provides that decision. Normal `check` and
+`self-test` commands still perform real native execution when a user explicitly
+runs them in an authorized, healthy environment.
+
 ## Obtain the published packages
 
 The current packages are on the publication branch, not necessarily on `main`:

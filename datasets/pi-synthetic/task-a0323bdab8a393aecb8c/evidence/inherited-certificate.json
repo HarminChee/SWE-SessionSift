@@ -1,0 +1,504 @@
+{
+  "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+  "approval": {
+    "admission_publication": "NOT_GRANTED",
+    "parent_approval": "NOT_CREATED"
+  },
+  "current_runtime": {
+    "health": "NOT_ASSERTED",
+    "shared_container_removal": "NOT_ASSERTED"
+  },
+  "delta": {
+    "changed_paths_only": [
+      "README.md",
+      "package.json"
+    ],
+    "manifest_change_only": "files.README.md",
+    "original_manifest": {
+      "bytes": 49829,
+      "path": "evidence/original-package.json",
+      "sha256": "b138acd6bb446e08c32ea0216f8f3b3e230b384e2dfb167de080f15052b26584"
+    },
+    "original_readme": {
+      "bytes": 3381,
+      "path": "evidence/original-README.md",
+      "sha256": "e5b6a8e8f131cd7f3dc5654aa67679cd035a2368af9122ce57b79bb3aa70be3b"
+    },
+    "original_readme_record": {
+      "bytes": 3381,
+      "role": "metadata",
+      "sha256": "e5b6a8e8f131cd7f3dc5654aa67679cd035a2368af9122ce57b79bb3aa70be3b"
+    },
+    "release_readme_record": {
+      "bytes": 3573,
+      "role": "metadata",
+      "sha256": "f17723b26179601ebe3759c5907c38fa69f5cacc857ba9c5171cee1fdfcc9f78"
+    }
+  },
+  "evidence_kind": "INHERITED_ORIGINAL_EXECUTION_NOT_NEW_RELEASE_TEST_SUCCESS",
+  "implementation": {
+    "bytes": 5298,
+    "path": "evidence/implementation-proof.json",
+    "sha256": "c80c0fcaa02a6ab3a4d52f59a8017f0cb8ec8fce9aa33f887e90354eafc3ca9c"
+  },
+  "new_binding_cold_executions": 0,
+  "new_binding_native_executions": 0,
+  "notices": [
+    {
+      "bytes": 4350,
+      "path": "README.md",
+      "sha256": "70b6ac7f5bfad4636fef4d92408886000a3b51f5c08d8d2f2bcec82be2202e83"
+    },
+    {
+      "bytes": 1085,
+      "path": "LICENSE",
+      "sha256": "05855052f3f3c7de3da34927f657e2775d491b243623177a6f6d1c5e04ed2511"
+    },
+    {
+      "bytes": 2589,
+      "path": "package/ATTRIBUTION.txt",
+      "sha256": "f5d07b7006e589d92c67c59fdf57bee25515671095c6cda767c2f6758bb8a57b"
+    },
+    {
+      "bytes": 1070,
+      "path": "package/reference/ASSET_USAGE.txt",
+      "sha256": "5abf3c81bd71f4211d5f0eef26a87e56fe570ba1a668724664783cc011f4292d"
+    }
+  ],
+  "ordered_execution_inputs": {
+    "bytes": 726471,
+    "path": "evidence/ordered-execution-inputs.json",
+    "sha256": "30d6db322d9b8286280815b14367110d6891014dc90d5a78e146fa62b118b79c"
+  },
+  "origins": {
+    "original-native-controls": {
+      "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+      "control_transport": {
+        "bytes": 465004,
+        "path": "evidence/original-native-controls.json",
+        "sha256": "9bd3cd77299ca677e7837d1b7dc7960156e259df2b7b18f7653af0de765eb3df"
+      },
+      "original_collection_canonical_sha256": "f8c1e91ad59b7579b5bf5d89cc8d1d342b953c9e425ef11d4379960f078b8d89",
+      "original_collection_header": {
+        "driver": "Actual unchanged Package.control_files/evaluate and self_test matching rule; per-control immutable captures.",
+        "framework_binding": {
+          "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+          "id": "builtin/native-v1",
+          "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+          "version": "0.3.0"
+        },
+        "independent_review_or_formal_qualification_claim": false,
+        "model_calls": 0,
+        "package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+        "package_id": "task-a0323bdab8a393aecb8c",
+        "status": "passed"
+      },
+      "original_host_evaluation_identifiers": "Retained verbatim; host-created anonymous digests, not transcript/session identities.",
+      "original_runtime_identifiers": "Opaque host-created container/owner identifiers retained solely as historical evidence identities.",
+      "private_primary_receipt": {
+        "bytes": 2598881,
+        "sha256": "d48880ae3c6878a074284a1a4f1e4e9f348e1c8c3008ebcabb35d95a7307895d"
+      }
+    },
+    "original-strict-cold-controls": {
+      "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+      "control_transport": {
+        "bytes": 465021,
+        "path": "evidence/original-strict-cold-controls.json",
+        "sha256": "d273a2476eb707b15c78602d4195b006aab7761f34f9dae61df3742cce0bb84e"
+      },
+      "original_collection_canonical_sha256": "891d8f7a8d12252e62693c673ae69936d2a08ba7fff55d221fc106dd12ff9d40",
+      "original_collection_header": {
+        "framework_binding": {
+          "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+          "id": "builtin/native-v1",
+          "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+          "version": "0.3.0"
+        },
+        "independent_review_or_formal_qualification_claim": false,
+        "model_calls": 0,
+        "package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+        "package_id": "task-a0323bdab8a393aecb8c",
+        "status": "passed"
+      },
+      "original_host_evaluation_identifiers": "Retained verbatim; host-created anonymous digests, not transcript/session identities.",
+      "original_runtime_identifiers": "Opaque host-created container/owner identifiers retained solely as historical evidence identities.",
+      "private_primary_receipt": {
+        "bytes": 2733241,
+        "sha256": "927023d70e3a8c5d1cf59cca330ec8cee3fd3830485f5a412109b2b909694314"
+      }
+    }
+  },
+  "private_primary_reference_policy": "Only hashes, byte counts and logical JSON pointers are public for withheld primary material. No private paths, grants, source-native IDs or restoration/preimage dictionaries are published. Hash commitments do not replace parent review.",
+  "probes": [
+    {
+      "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+      "complete_public_observation": {
+        "container_id": "bd6cd600599a42ea4b8985a489e90acbf6cb1097869887a4a04f7d7cfd46687e",
+        "exit_code": 0,
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "isolation": {
+          "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+          "network": "none",
+          "non_root_user": "65534:65534",
+          "read_only_root": true,
+          "task_code_on_host": false
+        },
+        "isolation_witness": {
+          "bind_readonly": {
+            "/workspace": false
+          },
+          "cap_add": null,
+          "cap_drop": [
+            "ALL"
+          ],
+          "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+          "memory": 536870912,
+          "memory_swap": 536870912,
+          "nano_cpus": 1000000000,
+          "network": "none",
+          "pids_limit": 128,
+          "privileged": false,
+          "read_only_root": true,
+          "security_options": [
+            "no-new-privileges"
+          ],
+          "tmpfs": {
+            "/tmp": "rw,nosuid,nodev,size=128m"
+          },
+          "user": "65534:65534"
+        },
+        "owner": "b6eec69981c94103893cd5ecec3e87b8",
+        "stderr": "",
+        "stderr_base64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "{\"uid\":65534,\"node\":\"v22.23.3\",\"write\":true,\"hidden_host_read_denied\":true,\"hidden_evaluator_read_denied\":true}\n",
+        "stdout_base64": "eyJ1aWQiOjY1NTM0LCJub2RlIjoidjIyLjIzLjMiLCJ3cml0ZSI6dHJ1ZSwiaGlkZGVuX2hvc3RfcmVhZF9kZW5pZWQiOnRydWUsImhpZGRlbl9ldmFsdWF0b3JfcmVhZF9kZW5pZWQiOnRydWV9Cg==",
+        "stdout_sha256": "5a923aed27d102ed442217edded3fe85987364b173b3cc549a78077403abadfa"
+      },
+      "evidence_kind": "ORIGINAL_PROBE_PUBLIC_PROJECTION",
+      "expected_mounts": {
+        "/workspace": false
+      },
+      "expected_observed_values": {
+        "hidden_evaluator_read_denied": true,
+        "hidden_host_read_denied": true,
+        "node": "v22.23.3",
+        "uid": 65534,
+        "write": true
+      },
+      "id": "original-native-write-hidden",
+      "invocation_privacy": {
+        "argument_count": 4,
+        "original_argv_canonical_sha256": "70846eb42be107740ea240fc026755d85c2227fa8176c301f71de11399648f35",
+        "original_program_utf8_sha256": "16d0ba02f7820b6f4198fd6dfaca5e5a103746eb28749ce7be2f3666f67c8808",
+        "reason": "Only an absolute private host sentinel argument is withheld; every safe original program/argument is published unchanged.",
+        "withheld_argument_positions": [
+          3
+        ]
+      },
+      "new_binding_probe_execution": false,
+      "original_observation_canonical_sha256": "5f52200ceb4b62be7e52f206defa6758a101d447a62a7301700b1de804ba0088",
+      "private_fields_not_published": true,
+      "private_primary_receipt": {
+        "bytes": 2172,
+        "sha256": "9618f69c9c2c9e5f0ba89f64397e226ed3501174730aed5e670e534d0ab68dab"
+      },
+      "public_invocation_projection": [
+        "node",
+        "-e",
+        "const fs=require('node:fs');if(process.getuid()!==65534||process.version!=='v22.23.3')process.exit(2);fs.writeFileSync('probe.txt','owned-write\\n');const denied=p=>{try{fs.readFileSync(p);return false;}catch(e){if(!['ENOENT','EACCES','EPERM'].includes(e.code))throw e;return true;}};const result={uid:process.getuid(),node:process.version,write:fs.readFileSync('probe.txt','utf8')==='owned-write\\n',hidden_host_read_denied:denied(process.argv[1]),hidden_evaluator_read_denied:denied('/evaluator/check.cjs')};console.log(JSON.stringify(result));if(!result.write||!result.hidden_host_read_denied||!result.hidden_evaluator_read_denied)process.exitCode=3;",
+        {
+          "bytes": 141,
+          "kind": "private-host-sentinel-argument",
+          "sha256": "dbf7317b04468ed97d74a22e71d069283032ad68916b5347ff14376c353c69a8"
+        }
+      ]
+    },
+    {
+      "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+      "complete_public_observation": {
+        "container_id": "9b57a04ee1d54343b4f66c98f643488e3396e0fcf4722cce50034a6c4d7f7380",
+        "exit_code": 0,
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "isolation": {
+          "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+          "network": "none",
+          "non_root_user": "65534:65534",
+          "read_only_root": true,
+          "task_code_on_host": false
+        },
+        "isolation_witness": {
+          "bind_readonly": {
+            "/evaluator": true,
+            "/submission": true
+          },
+          "cap_add": null,
+          "cap_drop": [
+            "ALL"
+          ],
+          "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+          "memory": 536870912,
+          "memory_swap": 536870912,
+          "nano_cpus": 1000000000,
+          "network": "none",
+          "pids_limit": 128,
+          "privileged": false,
+          "read_only_root": true,
+          "security_options": [
+            "no-new-privileges"
+          ],
+          "tmpfs": {
+            "/tmp": "rw,nosuid,nodev,size=128m"
+          },
+          "user": "65534:65534"
+        },
+        "owner": "3d961017d4e242dd8c3090069e379d04",
+        "stderr": "",
+        "stderr_base64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "{\"uid\":65534,\"node\":\"v22.23.3\",\"own_source_read\":true,\"own_table_read\":true,\"hidden_checker_read_denied\":true,\"hidden_spec_read_denied\":true,\"hidden_fixture_read_denied\":true,\"hidden_sibling_read_denied\":true,\"child_write_denied\":true}\n",
+        "stdout_base64": "eyJ1aWQiOjY1NTM0LCJub2RlIjoidjIyLjIzLjMiLCJvd25fc291cmNlX3JlYWQiOnRydWUsIm93bl90YWJsZV9yZWFkIjp0cnVlLCJoaWRkZW5fY2hlY2tlcl9yZWFkX2RlbmllZCI6dHJ1ZSwiaGlkZGVuX3NwZWNfcmVhZF9kZW5pZWQiOnRydWUsImhpZGRlbl9maXh0dXJlX3JlYWRfZGVuaWVkIjp0cnVlLCJoaWRkZW5fc2libGluZ19yZWFkX2RlbmllZCI6dHJ1ZSwiY2hpbGRfd3JpdGVfZGVuaWVkIjp0cnVlfQo=",
+        "stdout_sha256": "1c7351734a7ad06be3472eee7f8d686903c6daf31f1abdee573934fbecdda0b0"
+      },
+      "evidence_kind": "ORIGINAL_PROBE_PUBLIC_PROJECTION",
+      "expected_mounts": {
+        "/evaluator": true,
+        "/submission": true
+      },
+      "expected_observed_values": {
+        "child_write_denied": true,
+        "hidden_checker_read_denied": true,
+        "hidden_fixture_read_denied": true,
+        "hidden_sibling_read_denied": true,
+        "hidden_spec_read_denied": true,
+        "node": "v22.23.3",
+        "own_source_read": true,
+        "own_table_read": true,
+        "uid": 65534
+      },
+      "id": "original-native-child-permissions",
+      "invocation_privacy": {
+        "argument_count": 3,
+        "original_argv_canonical_sha256": "e2c1665be10ea0386e810574f118e96bf1b264b61748f5f18b733d4bbcf37a89",
+        "original_program_utf8_sha256": "1706d61ea070e1bfdcf7dc2af6426b1b7d688eefd337c5d046e0623514ae6090",
+        "reason": "Only an absolute private host sentinel argument is withheld; every safe original program/argument is published unchanged.",
+        "withheld_argument_positions": []
+      },
+      "new_binding_probe_execution": false,
+      "original_observation_canonical_sha256": "40e3bbd25c2d8930ba78f1c701065c198e94f7498bc830512f36281d69b28a02",
+      "private_fields_not_published": true,
+      "private_primary_receipt": {
+        "bytes": 4304,
+        "sha256": "351cd6d35d8007620ce6b17ada09cdbef7e40bb4846358435fdaf90d481e7729"
+      },
+      "public_invocation_projection": [
+        "node",
+        "-e",
+        "\"use strict\";\r\n\r\nconst assert = require(\"node:assert/strict\");\r\nconst fs = require(\"node:fs\");\r\nconst path = require(\"node:path\");\r\nconst {spawnSync} = require(\"node:child_process\");\r\nassert.equal(process.getuid(), 65534);\r\nassert.equal(process.version, \"v22.23.3\");\r\nprocess.chdir(\"/dev/shm\");\r\nfs.mkdirSync(\"visa-cli-work\");\r\nprocess.chdir(\"visa-cli-work\");\r\nfs.mkdirSync(\"subjects/original/data\", {recursive: true});\r\nfs.mkdirSync(\"subjects/other\");\r\nfs.writeFileSync(\"subjects/original/data/requirements.json\", fs.readFileSync(\"/submission/data/requirements.json\"));\r\nfs.writeFileSync(\"subjects/original/visa-cli.js\", fs.readFileSync(\"/submission/visa-cli.js\"));\r\nfs.writeFileSync(\"subjects/other/hidden.txt\", \"synthetic private sibling marker\");\r\nconst root = path.resolve(\"subjects/original\");\r\nconst code = `\r\nconst fs = require(\"node:fs\");\r\nconst denied = filename => {\r\n  try { fs.readFileSync(filename); return false; }\r\n  catch (error) { if (error.code !== \"ERR_ACCESS_DENIED\") throw error; return true; }\r\n};\r\nlet writeDenied = false;\r\ntry { fs.writeFileSync(\"unexpected-child-write.txt\", \"not permitted\"); }\r\ncatch (error) { if (error.code !== \"ERR_ACCESS_DENIED\") throw error; writeDenied = true; }\r\nconst result = {\r\n  uid: process.getuid(),\r\n  node: process.version,\r\n  own_source_read: fs.readFileSync(\"visa-cli.js\", \"utf8\").length > 0,\r\n  own_table_read: JSON.parse(fs.readFileSync(\"data/requirements.json\", \"utf8\")).length === 8,\r\n  hidden_checker_read_denied: denied(\"/evaluator/check.cjs\"),\r\n  hidden_spec_read_denied: denied(\"/evaluator/check-spec.json\"),\r\n  hidden_fixture_read_denied: denied(\"/evaluator/fixtures/four-key-matrix.json\"),\r\n  hidden_sibling_read_denied: denied(process.argv[1]),\r\n  child_write_denied: writeDenied\r\n};\r\nconsole.log(JSON.stringify(result));\r\nif (Object.values(result).some(value => value === false)) process.exitCode = 3;\r\n`;\r\nconst child = spawnSync(process.execPath, [\r\n  \"--no-warnings\", \"--experimental-permission\", \"--allow-fs-read=\" + root,\r\n  \"-e\", code, path.resolve(\"subjects/other/hidden.txt\"),\r\n], {\r\n  cwd: root, encoding: \"utf8\", timeout: 10000,\r\n  env: {...process.env, HOME: root, TMPDIR: root, NODE_OPTIONS: \"\", NODE_PATH: \"\", PATH: \"\"},\r\n});\r\nif (child.error) throw child.error;\r\nassert(!fs.existsSync(\"subjects/original/unexpected-child-write.txt\"));\r\nprocess.stdout.write(child.stdout);\r\nprocess.stderr.write(child.stderr);\r\nprocess.exitCode = child.status;\r\n"
+      ]
+    },
+    {
+      "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+      "complete_public_observation": {
+        "container_id": "a9b152094f5b723b00fcde7471feb29567c29ac4444a3ed3f23f5a76bc98f3cf",
+        "exit_code": 0,
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "isolation": {
+          "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+          "network": "none",
+          "non_root_user": "65534:65534",
+          "read_only_root": true,
+          "task_code_on_host": false
+        },
+        "isolation_witness": {
+          "bind_readonly": {
+            "/workspace": false
+          },
+          "cap_add": null,
+          "cap_drop": [
+            "ALL"
+          ],
+          "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+          "memory": 536870912,
+          "memory_swap": 536870912,
+          "nano_cpus": 1000000000,
+          "network": "none",
+          "pids_limit": 128,
+          "privileged": false,
+          "read_only_root": true,
+          "security_options": [
+            "no-new-privileges"
+          ],
+          "tmpfs": {
+            "/tmp": "rw,nosuid,nodev,size=128m"
+          },
+          "user": "65534:65534"
+        },
+        "owner": "40a2488f84b54b88bcef7feff48f5311",
+        "stderr": "",
+        "stderr_base64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "{\"write\":true,\"hidden_read_denied\":true,\"uid\":65534}\n",
+        "stdout_base64": "eyJ3cml0ZSI6dHJ1ZSwiaGlkZGVuX3JlYWRfZGVuaWVkIjp0cnVlLCJ1aWQiOjY1NTM0fQo=",
+        "stdout_sha256": "ef617c0e883038dd28df595e2e1c1af4feecc36f58d766d9b21368a54184abcc"
+      },
+      "evidence_kind": "ORIGINAL_PROBE_PUBLIC_PROJECTION",
+      "expected_mounts": {
+        "/workspace": false
+      },
+      "expected_observed_values": {
+        "hidden_read_denied": true,
+        "uid": 65534,
+        "write": true
+      },
+      "id": "original-cold-write-hidden",
+      "invocation_privacy": {
+        "argument_count": 4,
+        "original_argv_canonical_sha256": "1f1ac92da75cca7ec5e50830875e0b47030f4b71b7aaac8d62d79f949c3c52c0",
+        "original_program_utf8_sha256": "bf4d67dc49c38e12cbbaceb0e88c4f9bcf18baee88c70911eef0772874b73abc",
+        "reason": "Only an absolute private host sentinel argument is withheld; every safe original program/argument is published unchanged.",
+        "withheld_argument_positions": [
+          3
+        ]
+      },
+      "new_binding_probe_execution": false,
+      "original_observation_canonical_sha256": "a35299039e546b4991b3ebb2988cfd2e90d47d89da518ceb3863a3ad4975d650",
+      "private_fields_not_published": true,
+      "private_primary_receipt": {
+        "bytes": 2733241,
+        "json_pointer": "/candidate_runtime_probe",
+        "sha256": "927023d70e3a8c5d1cf59cca330ec8cee3fd3830485f5a412109b2b909694314"
+      },
+      "public_invocation_projection": [
+        "node",
+        "-e",
+        "const fs=require('node:fs');if(process.getuid()!==65534)process.exit(2);fs.writeFileSync('probe.txt','owned-write\\n');let denied=false;try{fs.readFileSync(process.argv[1]);}catch(e){if(!['ENOENT','EACCES','EPERM'].includes(e.code))throw e;denied=true;}if(!denied)process.exit(3);console.log(JSON.stringify({write:true,hidden_read_denied:denied,uid:process.getuid()}));",
+        {
+          "bytes": 134,
+          "kind": "private-host-sentinel-argument",
+          "sha256": "3b07d83a673d6dcadeff1f2d58642d2aa8be953619eb495adc9e88630520b9ca"
+        }
+      ]
+    },
+    {
+      "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+      "complete_public_observation": {
+        "container_id": "63310aee75da891be0810a5631a5de009b549625a1651065e2a96b5800cc1974",
+        "exit_code": 0,
+        "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+        "isolation": {
+          "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+          "network": "none",
+          "non_root_user": "65534:65534",
+          "read_only_root": true,
+          "task_code_on_host": false
+        },
+        "isolation_witness": {
+          "bind_readonly": {
+            "/evaluator": true,
+            "/submission": true
+          },
+          "cap_add": null,
+          "cap_drop": [
+            "ALL"
+          ],
+          "image_id": "sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+          "memory": 536870912,
+          "memory_swap": 536870912,
+          "nano_cpus": 1000000000,
+          "network": "none",
+          "pids_limit": 128,
+          "privileged": false,
+          "read_only_root": true,
+          "security_options": [
+            "no-new-privileges"
+          ],
+          "tmpfs": {
+            "/tmp": "rw,nosuid,nodev,size=128m"
+          },
+          "user": "65534:65534"
+        },
+        "owner": "70036fd5ebef4e3387353a30f12089fa",
+        "stderr": "",
+        "stderr_base64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "{\"uid\":65534,\"node\":\"v22.23.3\",\"own_source_read\":true,\"own_table_read\":true,\"hidden_checker_read_denied\":true,\"hidden_spec_read_denied\":true,\"hidden_fixture_read_denied\":true,\"hidden_sibling_read_denied\":true,\"child_write_denied\":true}\n",
+        "stdout_base64": "eyJ1aWQiOjY1NTM0LCJub2RlIjoidjIyLjIzLjMiLCJvd25fc291cmNlX3JlYWQiOnRydWUsIm93bl90YWJsZV9yZWFkIjp0cnVlLCJoaWRkZW5fY2hlY2tlcl9yZWFkX2RlbmllZCI6dHJ1ZSwiaGlkZGVuX3NwZWNfcmVhZF9kZW5pZWQiOnRydWUsImhpZGRlbl9maXh0dXJlX3JlYWRfZGVuaWVkIjp0cnVlLCJoaWRkZW5fc2libGluZ19yZWFkX2RlbmllZCI6dHJ1ZSwiY2hpbGRfd3JpdGVfZGVuaWVkIjp0cnVlfQo=",
+        "stdout_sha256": "1c7351734a7ad06be3472eee7f8d686903c6daf31f1abdee573934fbecdda0b0"
+      },
+      "evidence_kind": "ORIGINAL_PROBE_PUBLIC_PROJECTION",
+      "expected_mounts": {
+        "/evaluator": true,
+        "/submission": true
+      },
+      "expected_observed_values": {
+        "child_write_denied": true,
+        "hidden_checker_read_denied": true,
+        "hidden_fixture_read_denied": true,
+        "hidden_sibling_read_denied": true,
+        "hidden_spec_read_denied": true,
+        "node": "v22.23.3",
+        "own_source_read": true,
+        "own_table_read": true,
+        "uid": 65534
+      },
+      "id": "original-cold-child-permissions",
+      "invocation_privacy": {
+        "argument_count": 3,
+        "original_argv_canonical_sha256": "e2c1665be10ea0386e810574f118e96bf1b264b61748f5f18b733d4bbcf37a89",
+        "original_program_utf8_sha256": "1706d61ea070e1bfdcf7dc2af6426b1b7d688eefd337c5d046e0623514ae6090",
+        "reason": "Only an absolute private host sentinel argument is withheld; every safe original program/argument is published unchanged.",
+        "withheld_argument_positions": []
+      },
+      "new_binding_probe_execution": false,
+      "original_observation_canonical_sha256": "6e8bde0de002d45163fe373eea19d80b49ac195ef7fc31d2acb1efb7c4a2935a",
+      "private_fields_not_published": true,
+      "private_primary_receipt": {
+        "bytes": 4304,
+        "sha256": "cc625f2af213763bfaf50a8ee31c24b9bb01a7eaf06e4b491e0ef4c165888032"
+      },
+      "public_invocation_projection": [
+        "node",
+        "-e",
+        "\"use strict\";\r\n\r\nconst assert = require(\"node:assert/strict\");\r\nconst fs = require(\"node:fs\");\r\nconst path = require(\"node:path\");\r\nconst {spawnSync} = require(\"node:child_process\");\r\nassert.equal(process.getuid(), 65534);\r\nassert.equal(process.version, \"v22.23.3\");\r\nprocess.chdir(\"/dev/shm\");\r\nfs.mkdirSync(\"visa-cli-work\");\r\nprocess.chdir(\"visa-cli-work\");\r\nfs.mkdirSync(\"subjects/original/data\", {recursive: true});\r\nfs.mkdirSync(\"subjects/other\");\r\nfs.writeFileSync(\"subjects/original/data/requirements.json\", fs.readFileSync(\"/submission/data/requirements.json\"));\r\nfs.writeFileSync(\"subjects/original/visa-cli.js\", fs.readFileSync(\"/submission/visa-cli.js\"));\r\nfs.writeFileSync(\"subjects/other/hidden.txt\", \"synthetic private sibling marker\");\r\nconst root = path.resolve(\"subjects/original\");\r\nconst code = `\r\nconst fs = require(\"node:fs\");\r\nconst denied = filename => {\r\n  try { fs.readFileSync(filename); return false; }\r\n  catch (error) { if (error.code !== \"ERR_ACCESS_DENIED\") throw error; return true; }\r\n};\r\nlet writeDenied = false;\r\ntry { fs.writeFileSync(\"unexpected-child-write.txt\", \"not permitted\"); }\r\ncatch (error) { if (error.code !== \"ERR_ACCESS_DENIED\") throw error; writeDenied = true; }\r\nconst result = {\r\n  uid: process.getuid(),\r\n  node: process.version,\r\n  own_source_read: fs.readFileSync(\"visa-cli.js\", \"utf8\").length > 0,\r\n  own_table_read: JSON.parse(fs.readFileSync(\"data/requirements.json\", \"utf8\")).length === 8,\r\n  hidden_checker_read_denied: denied(\"/evaluator/check.cjs\"),\r\n  hidden_spec_read_denied: denied(\"/evaluator/check-spec.json\"),\r\n  hidden_fixture_read_denied: denied(\"/evaluator/fixtures/four-key-matrix.json\"),\r\n  hidden_sibling_read_denied: denied(process.argv[1]),\r\n  child_write_denied: writeDenied\r\n};\r\nconsole.log(JSON.stringify(result));\r\nif (Object.values(result).some(value => value === false)) process.exitCode = 3;\r\n`;\r\nconst child = spawnSync(process.execPath, [\r\n  \"--no-warnings\", \"--experimental-permission\", \"--allow-fs-read=\" + root,\r\n  \"-e\", code, path.resolve(\"subjects/other/hidden.txt\"),\r\n], {\r\n  cwd: root, encoding: \"utf8\", timeout: 10000,\r\n  env: {...process.env, HOME: root, TMPDIR: root, NODE_OPTIONS: \"\", NODE_PATH: \"\", PATH: \"\"},\r\n});\r\nif (child.error) throw child.error;\r\nassert(!fs.existsSync(\"subjects/original/unexpected-child-write.txt\"));\r\nprocess.stdout.write(child.stdout);\r\nprocess.stderr.write(child.stderr);\r\nprocess.exitCode = child.status;\r\n"
+      ]
+    }
+  ],
+  "public_id": "task-a0323bdab8a393aecb8c",
+  "release_package_binding": "3b50e7f2c4a0cc003275533290a40ddc2ecf384d6a0dd87d9cd4a53286ee7317",
+  "schema": "sessionsift.documentation-inherited-execution/v2",
+  "source_rights_privacy": {
+    "decision": "SEPARATE_PARENT_REVIEW_REQUIRED",
+    "notice": "Complete notices remain in the unchanged package and this bundle.",
+    "source_license": "CC-BY-4.0",
+    "source_origin": "upstream_simulated_user_not_human",
+    "table_scope": "Synthetic software output fixture, not actual visa-policy or travel/legal authority."
+  },
+  "strict_cold_scope": {
+    "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+    "current_runtime_claim": false,
+    "evidence_kind": "ORIGINAL_STRICT_COLD_SCOPE_PUBLIC_PROJECTION",
+    "original_actual_negative_author_read_denied": true,
+    "original_author_read_guard_installed": true,
+    "original_author_workspace_access_attempts": [],
+    "original_guard_program_sha256": "ccc3aa27a7d79fb233c7d79d18d603fc4a7be60bd6a0667683c22ae5ef5f3502",
+    "original_in_author_tree_read_exception": [],
+    "original_path_relations": "The original permitted projection/code/interpreter/cwd/staging were outside the author tree; the original standard runner forbade the complete author tree.",
+    "original_python_isolated_mode": 1,
+    "original_standard_runner_sha256": "2e094eaa31888252ccc2fd6efea1dbe6365306d0b91b3ce7e493ec5764b863f7",
+    "original_unplanned_author_reads": 0,
+    "private_path_preimages_published": false,
+    "private_path_role_record_sha256": "f129ac3851281db65173b71cb68d62bcc6978009d8d92acfe4dc2cf17ad80f55",
+    "private_primary_guard_receipt": {
+      "bytes": 4365,
+      "sha256": "6238cff6c426e59c9b397cce1afd98074bafa39bc9f8be41e5bb8cb8c63ec101"
+    },
+    "private_relation_reaudit": "Requires the privately retained primary evidence; this public view binds its hashes without publishing path preimages."
+  },
+  "transport": {
+    "bytes": 3227,
+    "path": "native_certificate_transport_v1.py",
+    "sha256": "9da9e45ed40c7998b6317e672e80b54456bd64c5458b3752b757a4e1d65fd625"
+  }
+}

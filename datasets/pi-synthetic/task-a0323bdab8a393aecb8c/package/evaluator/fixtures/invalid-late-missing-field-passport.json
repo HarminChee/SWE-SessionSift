@@ -1,0 +1,27 @@
+[
+  {
+    "origin": "QAA",
+    "destination": "QBC",
+    "passport": "ordinary",
+    "purpose": "tourism",
+    "visaRequired": true,
+    "stayLimitDays": null,
+    "summary": "Synthetic rule 0: \"café\" fixture only; not travel advice.",
+    "fixture_metadata": {
+      "synthetic": true,
+      "ordinal": 0
+    }
+  },
+  {
+    "origin": "QAA",
+    "destination": "QBC",
+    "purpose": "tourism",
+    "visaRequired": true,
+    "stayLimitDays": null,
+    "summary": "Synthetic rule 0: \"café\" fixture only; not travel advice.",
+    "fixture_metadata": {
+      "synthetic": true,
+      "ordinal": 0
+    }
+  }
+]

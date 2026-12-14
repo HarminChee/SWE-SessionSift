@@ -1,0 +1,74 @@
+{
+  "actually_executed_package_binding": "793507135033d9d55a1356ade6fcc716805be8e176f4bd514d96835a3504eca1",
+  "admission": {
+    "data_verifier_itself_grants_no_approval": true,
+    "decision": "approved_documentation_only_equivalent_release",
+    "original_results_and_ids_unchanged": true,
+    "source_rights_privacy_reviewed_separately": true
+  },
+  "current_runtime": {
+    "health": "NOT_ASSERTED",
+    "shared_container_removal": "NOT_ASSERTED"
+  },
+  "evidence_bundle": {
+    "certificate": {
+      "bytes": 28574,
+      "path": "evidence/inherited-certificate.json",
+      "sha256": "ff3141e93d60d2df28ebb88e30a4199bf3fb5d99058e80e483cea0a312e6b5f1"
+    },
+    "helper": {
+      "bytes": 32088,
+      "path": "verify_inherited.py",
+      "sha256": "94d862f3a5e4aedfd479e1355cd1f07575383dafb5d3db20130e2d40c8913795"
+    },
+    "index": {
+      "bytes": 8951,
+      "path": "evidence-index.json",
+      "sha256": "6103e31739a9e055153859df0d1b1c059bef021b3f0d115a6f7aae4365237ea4"
+    },
+    "root": "datasets/pi-synthetic/task-a0323bdab8a393aecb8c"
+  },
+  "formal_R5_R6_or_human_qualification_claim": false,
+  "framework_binding": {
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "id": "builtin/native-v1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2",
+    "version": "0.3.0"
+  },
+  "model_calls": 0,
+  "new_binding_cold_executions": 0,
+  "new_binding_native_executions": 0,
+  "original_control_records": 116,
+  "package_binding": "3b50e7f2c4a0cc003275533290a40ddc2ecf384d6a0dd87d9cd4a53286ee7317",
+  "package_id": "task-a0323bdab8a393aecb8c",
+  "privacy_review_sha256": "cef86ea9e93af5f402e158e9958a83713aedfe8af75492f79a314d971779a849",
+  "projection_authority_sha256": "6a5e56b26baf39d14257226a92712c4f8c0b71a6086ec602f1203af5e52a08f3",
+  "schema": "sessionsift.native-documentation-release-validation/v1",
+  "source_license": {
+    "exact_frozen_source_card_retrieved": true,
+    "license": "CC-BY-4.0",
+    "source_card_sha256": "d59da36c3f27a7df409dd4f540e91ab1cf591075f1c8b8a0d8af045d52f74348",
+    "source_card_url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent/raw/ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b/README.md"
+  },
+  "source_origin": "upstream_simulated_user_not_human",
+  "source_profile": {
+    "clarified_input_given_up_front_not_historical_interaction_replay": true,
+    "complete_distinct_source_user_messages": 8,
+    "current_runtime_health_and_container_cleanup_not_asserted": true,
+    "native_control_count": 58,
+    "native_user_occurrences_replayed": 15,
+    "new_binding_cold_executions": 0,
+    "new_binding_native_executions": 0,
+    "old_results_evaluation_ids_and_private_preimages_preserved": true,
+    "origin": "upstream_simulated_user_not_human",
+    "original_execution_records_including_independent_cold": 116,
+    "primary_preconversion_raw_file_verified": false,
+    "source_evidence_limit": "Complete native-message conversion records are reverified against the pinned Parquet bytes; the upstream primary preconversion JSONL was not separately recovered.",
+    "source_reference_evaluator_and_original_controls_unchanged": true,
+    "synthetic_visa_table_not_real_travel_or_legal_advice": true,
+    "validation_kind": "documentation_only_inherited_original_execution"
+  },
+  "source_review_sha256": "a1590f1d35a52e7f08832b81748018aea55db9681bd456291d9bf05bbdd48010",
+  "unique_native_controls": 58,
+  "validation_kind": "documentation_only_inherited_original_execution"
+}

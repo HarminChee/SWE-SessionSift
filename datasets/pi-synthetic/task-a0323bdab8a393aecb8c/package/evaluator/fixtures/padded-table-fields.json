@@ -1,0 +1,28 @@
+[
+  {
+    "origin": " \tqaa\t ",
+    "destination": " \tqbc\t ",
+    "passport": " \tORDINARY\t ",
+    "purpose": " \tTOURISM\t ",
+    "visaRequired": true,
+    "stayLimitDays": null,
+    "summary": "  Synthetic rule 0: \"café\" fixture only; not travel advice.  ",
+    "fixture_metadata": {
+      "synthetic": true,
+      "ordinal": 0
+    }
+  },
+  {
+    "origin": " \tqaa\t ",
+    "destination": " \tqbc\t ",
+    "passport": " \tORDINARY\t ",
+    "purpose": " \tBUSINESS\t ",
+    "visaRequired": false,
+    "stayLimitDays": 0,
+    "summary": "  Synthetic rule 1: \"café\" fixture only; not travel advice.  ",
+    "fixture_metadata": {
+      "synthetic": true,
+      "ordinal": 1
+    }
+  }
+]

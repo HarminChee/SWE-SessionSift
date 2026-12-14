@@ -1,0 +1,219 @@
+{
+  "certificate": {
+    "bytes": 28574,
+    "path": "evidence/inherited-certificate.json",
+    "sha256": "ff3141e93d60d2df28ebb88e30a4199bf3fb5d99058e80e483cea0a312e6b5f1"
+  },
+  "files": {
+    "LICENSE": {
+      "bytes": 1085,
+      "sha256": "05855052f3f3c7de3da34927f657e2775d491b243623177a6f6d1c5e04ed2511"
+    },
+    "README.md": {
+      "bytes": 4350,
+      "sha256": "70b6ac7f5bfad4636fef4d92408886000a3b51f5c08d8d2f2bcec82be2202e83"
+    },
+    "evidence/implementation-proof.json": {
+      "bytes": 5298,
+      "sha256": "c80c0fcaa02a6ab3a4d52f59a8017f0cb8ec8fce9aa33f887e90354eafc3ca9c"
+    },
+    "evidence/inherited-certificate.json": {
+      "bytes": 28574,
+      "sha256": "ff3141e93d60d2df28ebb88e30a4199bf3fb5d99058e80e483cea0a312e6b5f1"
+    },
+    "evidence/ordered-execution-inputs.json": {
+      "bytes": 726471,
+      "sha256": "30d6db322d9b8286280815b14367110d6891014dc90d5a78e146fa62b118b79c"
+    },
+    "evidence/original-README.md": {
+      "bytes": 3381,
+      "sha256": "e5b6a8e8f131cd7f3dc5654aa67679cd035a2368af9122ce57b79bb3aa70be3b"
+    },
+    "evidence/original-native-controls.json": {
+      "bytes": 465004,
+      "sha256": "9bd3cd77299ca677e7837d1b7dc7960156e259df2b7b18f7653af0de765eb3df"
+    },
+    "evidence/original-package.json": {
+      "bytes": 49829,
+      "sha256": "b138acd6bb446e08c32ea0216f8f3b3e230b384e2dfb167de080f15052b26584"
+    },
+    "evidence/original-strict-cold-controls.json": {
+      "bytes": 465021,
+      "sha256": "d273a2476eb707b15c78602d4195b006aab7761f34f9dae61df3742cce0bb84e"
+    },
+    "native_certificate_transport_v1.py": {
+      "bytes": 3227,
+      "sha256": "9da9e45ed40c7998b6317e672e80b54456bd64c5458b3752b757a4e1d65fd625"
+    },
+    "package/ATTRIBUTION.txt": {
+      "bytes": 2589,
+      "sha256": "f5d07b7006e589d92c67c59fdf57bee25515671095c6cda767c2f6758bb8a57b"
+    },
+    "package/README.md": {
+      "bytes": 3573,
+      "sha256": "f17723b26179601ebe3759c5907c38fa69f5cacc857ba9c5171cee1fdfcc9f78"
+    },
+    "package/evaluator/check-spec.json": {
+      "bytes": 75278,
+      "sha256": "82598969226a64613d715daa22b617758279680cc75d65d1f06ca2b402f3ba65"
+    },
+    "package/evaluator/check.cjs": {
+      "bytes": 13150,
+      "sha256": "7f743ae233c44bfdc1995f6af0af3524a0f365b2ac96207bf362d04e43abef73"
+    },
+    "package/evaluator/fixtures/array-row.json": {
+      "bytes": 9,
+      "sha256": "93a632246f28a39eedc6577fda8be826f662ca408592e96b1b2b26b4256eea3d"
+    },
+    "package/evaluator/fixtures/boolean-root.json": {
+      "bytes": 5,
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    "package/evaluator/fixtures/empty-array.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "package/evaluator/fixtures/empty-json-document.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "package/evaluator/fixtures/four-key-matrix.json": {
+      "bytes": 5109,
+      "sha256": "093048cffc943dec6bf7192a8fdee5ded8d65ae53291cdd40e363308a20af790"
+    },
+    "package/evaluator/fixtures/invalid-late-blank-purpose.json": {
+      "bytes": 634,
+      "sha256": "933b57dcc19e7de1a8cc4deb613a11080ea3d23def4d0a4a7a4865f007c3569a"
+    },
+    "package/evaluator/fixtures/invalid-late-blank-summary.json": {
+      "bytes": 585,
+      "sha256": "a443cf3c55a9b06b592de7b169a735d20219a61c0fd6d154d4c8bbc1347daef4"
+    },
+    "package/evaluator/fixtures/invalid-late-boolean-limit.json": {
+      "bytes": 642,
+      "sha256": "9d36628799c93fc97009ae8aac60275f2dcadbf2e29811458a5b7f83a25b2d5b"
+    },
+    "package/evaluator/fixtures/invalid-late-boolean-passport.json": {
+      "bytes": 632,
+      "sha256": "65f8caa42be056afad531c967b5372561c2918c0b01ea0a222546a04d3afe515"
+    },
+    "package/evaluator/fixtures/invalid-late-fractional-limit.json": {
+      "bytes": 640,
+      "sha256": "f7a295f13a711bd66e15a50fa493009f655fc82181588e0d42a46e14a1ce4bed"
+    },
+    "package/evaluator/fixtures/invalid-late-missing-field-destination.json": {
+      "bytes": 613,
+      "sha256": "8d7c3e2d08192de6d260f90f930c963048aaa6a62cfe7304337af36378a7c2f9"
+    },
+    "package/evaluator/fixtures/invalid-late-missing-field-origin.json": {
+      "bytes": 618,
+      "sha256": "eec9bbe8f18442bf2d2efc8a88dbdc923f269b294f03ee9ea54fb673085a89b5"
+    },
+    "package/evaluator/fixtures/invalid-late-missing-field-passport.json": {
+      "bytes": 611,
+      "sha256": "eeefb6784a1ca4127312d961af1a14da5f31a7149b166b93edab819aa3eb38d5"
+    },
+    "package/evaluator/fixtures/invalid-late-missing-field-purpose.json": {
+      "bytes": 613,
+      "sha256": "c7b8436cb06f13c5f18d06d7fd5987c87b23f43d60804129bb6a0f2231ae2221"
+    },
+    "package/evaluator/fixtures/invalid-late-missing-field-stayLimitDays.json": {
+      "bytes": 612,
+      "sha256": "3711ce56b29e46272674bce4890b2d577c61b2f028f1f3b68e57f6b2632a25d4"
+    },
+    "package/evaluator/fixtures/invalid-late-missing-field-summary.json": {
+      "bytes": 560,
+      "sha256": "b2ea7fbd41c1aa20777f2c8ff88ef57632dc2392e4c8d26cd94added6ca47a53"
+    },
+    "package/evaluator/fixtures/invalid-late-missing-field-visaRequired.json": {
+      "bytes": 613,
+      "sha256": "67f82574e129e338138dbd1b45811e8e1541ea544f0417332c86ee1744d6ea04"
+    },
+    "package/evaluator/fixtures/invalid-late-negative-limit.json": {
+      "bytes": 639,
+      "sha256": "f6c51a1723c4a042ee107b12d992d005860e2417005774c67c2a4c2135719625"
+    },
+    "package/evaluator/fixtures/invalid-late-null-destination.json": {
+      "bytes": 637,
+      "sha256": "7cf29e330fff87e07110fa11391fcdec11e57070eaf6cd536281e224b2cef1ec"
+    },
+    "package/evaluator/fixtures/invalid-late-null-visa.json": {
+      "bytes": 637,
+      "sha256": "d23f83b27f38a4d7ad97639bbbeaf73d31d1089058b9da2644394c64e1173673"
+    },
+    "package/evaluator/fixtures/invalid-late-numeric-origin.json": {
+      "bytes": 635,
+      "sha256": "5225501672bd86e2977a3e3b43a9b344e8706ae64970b0aaee08d5c7c3d176ff"
+    },
+    "package/evaluator/fixtures/invalid-late-numeric-summary.json": {
+      "bytes": 578,
+      "sha256": "cea0d410f591d8f9a042d9cc7dbd363758f281b5660e76b88099fb55f0937358"
+    },
+    "package/evaluator/fixtures/invalid-late-numeric-visa.json": {
+      "bytes": 634,
+      "sha256": "d4a161a4f2e80ab906c31128b68248d357f539df63a189da2dbc4ad014dc2925"
+    },
+    "package/evaluator/fixtures/invalid-late-string-limit.json": {
+      "bytes": 641,
+      "sha256": "9977dba42c22548ce4d8ec409b88b6d599cf338c47100c51e207afe43947f099"
+    },
+    "package/evaluator/fixtures/invalid-late-string-visa.json": {
+      "bytes": 640,
+      "sha256": "3f794047d69f7427c5fbdffadba97e7e9109cdd28b035273028b320690e5bee9"
+    },
+    "package/evaluator/fixtures/malformed-json.json": {
+      "bytes": 18,
+      "sha256": "03bbfc1dbc0d54959c4a5656743b6bbd9ffbd0893be715ecd027afefe8931a29"
+    },
+    "package/evaluator/fixtures/null-root.json": {
+      "bytes": 5,
+      "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    "package/evaluator/fixtures/null-row.json": {
+      "bytes": 11,
+      "sha256": "18bd149d9224d50af331c7fdea3f59db808cc46380e01398b96b14f52ac68e6b"
+    },
+    "package/evaluator/fixtures/object-root.json": {
+      "bytes": 5542,
+      "sha256": "28c8725b98801571f0805032a159c238e605c7eeae19bebe2173496de16a6e74"
+    },
+    "package/evaluator/fixtures/padded-table-fields.json": {
+      "bytes": 694,
+      "sha256": "8c4e11ad30ddc86dd758d632d54e47687b22569d6e4c8b3e9c3818a2f3bf5544"
+    },
+    "package/evaluator/fixtures/string-row.json": {
+      "bytes": 19,
+      "sha256": "3c494ba716258a071d730cdde8e1a90b9ce4a997f9326534eadf2c5d42ba5b16"
+    },
+    "package/evaluator/fixtures/trailing-json-document.json": {
+      "bytes": 6,
+      "sha256": "20717f031de6ec6dbcab264373f5d3524bd5020f904cc0e17362b9618f3aa91c"
+    },
+    "package/package.json": {
+      "bytes": 43967,
+      "sha256": "3b50e7f2c4a0cc003275533290a40ddc2ecf384d6a0dd87d9cd4a53286ee7317"
+    },
+    "package/public/task.txt": {
+      "bytes": 6447,
+      "sha256": "b9789ebfc9eff5da24dbd48619e537f3240cf018681f7958fb7daa445ddd28f1"
+    },
+    "package/reference/ASSET_USAGE.txt": {
+      "bytes": 1070,
+      "sha256": "5abf3c81bd71f4211d5f0eef26a87e56fe570ba1a668724664783cc011f4292d"
+    },
+    "package/reference/data/requirements.json": {
+      "bytes": 1843,
+      "sha256": "58460497f026c80f437792cc6972bde13f2b08bf5cb16116617c3fbd586c530b"
+    },
+    "package/reference/visa-cli.js": {
+      "bytes": 5058,
+      "sha256": "c8b1b5df1f8c637365d2f6e0cc7f9e48d72cf2d2337aae00735a041da17fe87e"
+    },
+    "verify_inherited.py": {
+      "bytes": 32088,
+      "sha256": "94d862f3a5e4aedfd479e1355cd1f07575383dafb5d3db20130e2d40c8913795"
+    }
+  },
+  "release_binding": "3b50e7f2c4a0cc003275533290a40ddc2ecf384d6a0dd87d9cd4a53286ee7317",
+  "schema": "sessionsift.documentation-inherited-evidence-files/v1"
+}

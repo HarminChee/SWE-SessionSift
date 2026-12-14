@@ -1,0 +1,212 @@
+{
+  "rules": [
+    {
+      "origin": "QAA",
+      "destination": "QBC",
+      "passport": "ordinary",
+      "purpose": "tourism",
+      "visaRequired": true,
+      "stayLimitDays": null,
+      "summary": "Synthetic rule 0: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 0
+      }
+    },
+    {
+      "origin": "QAA",
+      "destination": "QBC",
+      "passport": "ordinary",
+      "purpose": "business",
+      "visaRequired": false,
+      "stayLimitDays": 0,
+      "summary": "Synthetic rule 1: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 1
+      }
+    },
+    {
+      "origin": "QAA",
+      "destination": "QBC",
+      "passport": "diplomatic",
+      "purpose": "tourism",
+      "visaRequired": false,
+      "stayLimitDays": 7,
+      "summary": "Synthetic rule 2: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 2
+      }
+    },
+    {
+      "origin": "QAA",
+      "destination": "QBC",
+      "passport": "diplomatic",
+      "purpose": "business",
+      "visaRequired": true,
+      "stayLimitDays": 123,
+      "summary": "Synthetic rule 3: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 3
+      }
+    },
+    {
+      "origin": "QAA",
+      "destination": "QBA",
+      "passport": "ordinary",
+      "purpose": "tourism",
+      "visaRequired": false,
+      "stayLimitDays": null,
+      "summary": "Synthetic rule 4: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 4
+      }
+    },
+    {
+      "origin": "QAA",
+      "destination": "QBA",
+      "passport": "ordinary",
+      "purpose": "business",
+      "visaRequired": false,
+      "stayLimitDays": 0,
+      "summary": "Synthetic rule 5: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 5
+      }
+    },
+    {
+      "origin": "QAA",
+      "destination": "QBA",
+      "passport": "diplomatic",
+      "purpose": "tourism",
+      "visaRequired": true,
+      "stayLimitDays": 7,
+      "summary": "Synthetic rule 6: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 6
+      }
+    },
+    {
+      "origin": "QAA",
+      "destination": "QBA",
+      "passport": "diplomatic",
+      "purpose": "business",
+      "visaRequired": false,
+      "stayLimitDays": 123,
+      "summary": "Synthetic rule 7: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 7
+      }
+    },
+    {
+      "origin": "QAB",
+      "destination": "QBC",
+      "passport": "ordinary",
+      "purpose": "tourism",
+      "visaRequired": false,
+      "stayLimitDays": null,
+      "summary": "Synthetic rule 8: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 8
+      }
+    },
+    {
+      "origin": "QAB",
+      "destination": "QBC",
+      "passport": "ordinary",
+      "purpose": "business",
+      "visaRequired": true,
+      "stayLimitDays": 0,
+      "summary": "Synthetic rule 9: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 9
+      }
+    },
+    {
+      "origin": "QAB",
+      "destination": "QBC",
+      "passport": "diplomatic",
+      "purpose": "tourism",
+      "visaRequired": false,
+      "stayLimitDays": 7,
+      "summary": "Synthetic rule 10: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 10
+      }
+    },
+    {
+      "origin": "QAB",
+      "destination": "QBC",
+      "passport": "diplomatic",
+      "purpose": "business",
+      "visaRequired": false,
+      "stayLimitDays": 123,
+      "summary": "Synthetic rule 11: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 11
+      }
+    },
+    {
+      "origin": "QAB",
+      "destination": "QBA",
+      "passport": "ordinary",
+      "purpose": "tourism",
+      "visaRequired": true,
+      "stayLimitDays": null,
+      "summary": "Synthetic rule 12: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 12
+      }
+    },
+    {
+      "origin": "QAB",
+      "destination": "QBA",
+      "passport": "ordinary",
+      "purpose": "business",
+      "visaRequired": false,
+      "stayLimitDays": 0,
+      "summary": "Synthetic rule 13: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 13
+      }
+    },
+    {
+      "origin": "QAB",
+      "destination": "QBA",
+      "passport": "diplomatic",
+      "purpose": "tourism",
+      "visaRequired": false,
+      "stayLimitDays": 7,
+      "summary": "Synthetic rule 14: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 14
+      }
+    },
+    {
+      "origin": "QAB",
+      "destination": "QBA",
+      "passport": "diplomatic",
+      "purpose": "business",
+      "visaRequired": true,
+      "stayLimitDays": 123,
+      "summary": "Synthetic rule 15: \"café\" fixture only; not travel advice.",
+      "fixture_metadata": {
+        "synthetic": true,
+        "ordinal": 15
+      }
+    }
+  ]
+}

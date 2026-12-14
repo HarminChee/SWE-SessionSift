@@ -1,0 +1,3452 @@
+{
+  "node_version": "v22.23.3",
+  "check_ids": [
+    "visa-required-artifacts-and-table",
+    "visa-sourced-germany-fixture",
+    "visa-sourced-usa-fixture",
+    "visa-sourced-india-destinations",
+    "visa-four-key-match",
+    "visa-default-json",
+    "visa-lookup-text",
+    "visa-sorted-unique-list",
+    "visa-no-rule-and-empty-list",
+    "visa-null-and-zero-limits",
+    "visa-trim-case-normalization",
+    "visa-help-contract",
+    "visa-usage-errors",
+    "visa-error-field-and-duplicate",
+    "visa-invalid-passport",
+    "visa-every-row-table-validation",
+    "visa-error-streams",
+    "visa-success-streams",
+    "visa-dependency-free"
+  ],
+  "cases": [
+    {
+      "id": "sourced-germany-json",
+      "scenario": "original",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-sourced-germany-fixture",
+        "visa-four-key-match",
+        "visa-default-json",
+        "visa-null-and-zero-limits",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "IND",
+        "destination": "DEU",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "sourced-germany-text",
+      "scenario": "original",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-sourced-germany-fixture",
+        "visa-four-key-match",
+        "visa-lookup-text",
+        "visa-null-and-zero-limits",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "IND",
+        "destination": "DEU",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "sourced-germany-explicit-json",
+      "scenario": "original",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "json"
+      ],
+      "checks": [
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "IND",
+        "destination": "DEU",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "sourced-usa-json",
+      "scenario": "original",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "USA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-sourced-usa-fixture",
+        "visa-four-key-match",
+        "visa-default-json",
+        "visa-null-and-zero-limits",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "IND",
+        "destination": "USA",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "sourced-usa-text",
+      "scenario": "original",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "USA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-sourced-usa-fixture",
+        "visa-four-key-match",
+        "visa-lookup-text",
+        "visa-null-and-zero-limits",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "IND",
+        "destination": "USA",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "sourced-usa-explicit-json",
+      "scenario": "original",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "USA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business",
+        "--format",
+        "json"
+      ],
+      "checks": [
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "IND",
+        "destination": "USA",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "sourced-india-json",
+      "scenario": "original",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "IND"
+      ],
+      "checks": [
+        "visa-sourced-india-destinations",
+        "visa-sorted-unique-list",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "IND",
+      "format": "json",
+      "exact_india_text": true
+    },
+    {
+      "id": "sourced-india-text",
+      "scenario": "original",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "IND",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-sourced-india-destinations",
+        "visa-sorted-unique-list",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "IND",
+      "format": "text",
+      "exact_india_text": true
+    },
+    {
+      "id": "sourced-india-explicit-json",
+      "scenario": "original",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "IND",
+        "--format",
+        "json"
+      ],
+      "checks": [
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "IND",
+      "format": "json",
+      "exact_india_text": false
+    },
+    {
+      "id": "root-help",
+      "scenario": "original",
+      "kind": "help",
+      "argv": [
+        "--help"
+      ],
+      "checks": [
+        "visa-help-contract",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ]
+    },
+    {
+      "id": "matrix-00-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-00-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-01-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-01-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-02-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "diplomatic",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-02-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "diplomatic",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-03-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "diplomatic",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-03-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "diplomatic",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-04-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBA",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-04-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBA",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-05-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBA",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-05-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBA",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-06-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBA",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBA",
+        "passport": "diplomatic",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-06-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBA",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBA",
+        "passport": "diplomatic",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-07-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBA",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBA",
+        "passport": "diplomatic",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-07-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBA",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBA",
+        "passport": "diplomatic",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-08-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-08-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-09-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-09-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-10-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBC",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBC",
+        "passport": "diplomatic",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-10-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBC",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBC",
+        "passport": "diplomatic",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-11-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBC",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBC",
+        "passport": "diplomatic",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-11-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBC",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBC",
+        "passport": "diplomatic",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-12-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBA",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-12-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBA",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-13-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBA",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-13-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBA",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBA",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-14-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBA",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBA",
+        "passport": "diplomatic",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-14-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBA",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBA",
+        "passport": "diplomatic",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-15-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBA",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "business"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-default-json",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBA",
+        "passport": "diplomatic",
+        "purpose": "business"
+      },
+      "format": "json"
+    },
+    {
+      "id": "matrix-15-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAB",
+        "--destination",
+        "QBA",
+        "--passport",
+        "diplomatic",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-four-key-match",
+        "visa-null-and-zero-limits",
+        "visa-lookup-text",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAB",
+        "destination": "QBA",
+        "passport": "diplomatic",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "matrix-list-qaa-json",
+      "scenario": "four-key-matrix",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-sorted-unique-list",
+        "visa-no-rule-and-empty-list",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "QAA",
+      "format": "json",
+      "exact_india_text": false
+    },
+    {
+      "id": "matrix-list-qaa-text",
+      "scenario": "four-key-matrix",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-sorted-unique-list",
+        "visa-no-rule-and-empty-list",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "QAA",
+      "format": "text",
+      "exact_india_text": false
+    },
+    {
+      "id": "matrix-list-qab-json",
+      "scenario": "four-key-matrix",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "QAB"
+      ],
+      "checks": [
+        "visa-sorted-unique-list",
+        "visa-no-rule-and-empty-list",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "QAB",
+      "format": "json",
+      "exact_india_text": false
+    },
+    {
+      "id": "matrix-list-qab-text",
+      "scenario": "four-key-matrix",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "QAB",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-sorted-unique-list",
+        "visa-no-rule-and-empty-list",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "QAB",
+      "format": "text",
+      "exact_india_text": false
+    },
+    {
+      "id": "matrix-list-qzz-json",
+      "scenario": "four-key-matrix",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "QZZ"
+      ],
+      "checks": [
+        "visa-sorted-unique-list",
+        "visa-no-rule-and-empty-list",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "QZZ",
+      "format": "json",
+      "exact_india_text": false
+    },
+    {
+      "id": "matrix-list-qzz-text",
+      "scenario": "four-key-matrix",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        "QZZ",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-sorted-unique-list",
+        "visa-no-rule-and-empty-list",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "QZZ",
+      "format": "text",
+      "exact_india_text": false
+    },
+    {
+      "id": "unmatched-json",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QZZ",
+        "--destination",
+        "QZY",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-no-rule-and-empty-list",
+        "visa-null-and-zero-limits",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QZZ",
+        "destination": "QZY",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "unmatched-text",
+      "scenario": "four-key-matrix",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QZZ",
+        "--destination",
+        "QZY",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-no-rule-and-empty-list",
+        "visa-null-and-zero-limits",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QZZ",
+        "destination": "QZY",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "messy-values-json",
+      "scenario": "original",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--purpose",
+        " \tTOURISM\t ",
+        "--passport",
+        " \tORDINARY\t ",
+        "--destination",
+        " \tdeu\t ",
+        "--origin",
+        " \tind\t ",
+        "--format",
+        " \tJSON "
+      ],
+      "checks": [
+        "visa-trim-case-normalization",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "IND",
+        "destination": "DEU",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "messy-list-json",
+      "scenario": "original",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        " ind\t",
+        "--format",
+        " JSON\t"
+      ],
+      "checks": [
+        "visa-trim-case-normalization",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "IND",
+      "format": "json",
+      "exact_india_text": true
+    },
+    {
+      "id": "messy-values-text",
+      "scenario": "original",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--purpose",
+        " \tTOURISM\t ",
+        "--passport",
+        " \tORDINARY\t ",
+        "--destination",
+        " \tdeu\t ",
+        "--origin",
+        " \tind\t ",
+        "--format",
+        " \tTEXT "
+      ],
+      "checks": [
+        "visa-trim-case-normalization",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "IND",
+        "destination": "DEU",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "text"
+    },
+    {
+      "id": "messy-list-text",
+      "scenario": "original",
+      "kind": "list",
+      "argv": [
+        "list",
+        "--origin",
+        " ind\t",
+        "--format",
+        " TEXT\t"
+      ],
+      "checks": [
+        "visa-trim-case-normalization",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "origin": "IND",
+      "format": "text",
+      "exact_india_text": true
+    },
+    {
+      "id": "normalized-table-fields-json",
+      "scenario": "padded-table-fields",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-trim-case-normalization",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "tourism"
+      },
+      "format": "json"
+    },
+    {
+      "id": "normalized-table-fields-text",
+      "scenario": "padded-table-fields",
+      "kind": "lookup",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "business",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-trim-case-normalization",
+        "visa-success-streams",
+        "visa-dependency-free"
+      ],
+      "selectors": {
+        "origin": "QAA",
+        "destination": "QBC",
+        "passport": "ordinary",
+        "purpose": "business"
+      },
+      "format": "text"
+    },
+    {
+      "id": "no-command",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "unknown-command",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "inspect"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "missing-all-lookup-options",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "origin"
+      ]
+    },
+    {
+      "id": "missing-list-origin",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "list"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "origin"
+      ]
+    },
+    {
+      "id": "missing-origin-value",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "origin"
+      ]
+    },
+    {
+      "id": "unknown-list-option",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "IND",
+        "--bogus",
+        "x"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "unknown-lookup-option",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--bogus",
+        "x"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "extra-positional-value",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "unrequested"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "invalid-passport",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "bogus",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate",
+        "visa-invalid-passport"
+      ],
+      "exit": 2,
+      "fragments": [
+        "Invalid passport"
+      ]
+    },
+    {
+      "id": "blank-origin",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        " \t "
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "origin"
+      ]
+    },
+    {
+      "id": "invalid-origin",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "??"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "origin"
+      ]
+    },
+    {
+      "id": "invalid-format",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "xml"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "format"
+      ]
+    },
+    {
+      "id": "missing-format-value",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "format"
+      ]
+    },
+    {
+      "id": "missing-origin",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "origin"
+      ]
+    },
+    {
+      "id": "blank-origin-lookup",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        " \t ",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "origin"
+      ]
+    },
+    {
+      "id": "duplicate-origin",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--origin",
+        "IND"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "Duplicate option --origin"
+      ]
+    },
+    {
+      "id": "missing-destination",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "destination"
+      ]
+    },
+    {
+      "id": "blank-destination-lookup",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        " \t ",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "destination"
+      ]
+    },
+    {
+      "id": "duplicate-destination",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--destination",
+        "DEU"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "missing-passport",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "passport"
+      ]
+    },
+    {
+      "id": "blank-passport-lookup",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        " \t ",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate",
+        "visa-invalid-passport"
+      ],
+      "exit": 2,
+      "fragments": [
+        "passport"
+      ]
+    },
+    {
+      "id": "duplicate-passport",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--passport",
+        "ordinary"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "missing-purpose",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "blank-purpose-lookup",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        " \t "
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams",
+        "visa-error-field-and-duplicate"
+      ],
+      "exit": 2,
+      "fragments": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "duplicate-purpose",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "duplicate-format",
+      "scenario": "original",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "IND",
+        "--destination",
+        "DEU",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism",
+        "--format",
+        "json",
+        "--format",
+        "text"
+      ],
+      "checks": [
+        "visa-usage-errors",
+        "visa-error-streams"
+      ],
+      "exit": 2,
+      "fragments": []
+    },
+    {
+      "id": "broken-missing-table-lookup",
+      "scenario": "missing-table",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-missing-table-list",
+      "scenario": "missing-table",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-directory-table-lookup",
+      "scenario": "directory-table",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-malformed-json-lookup",
+      "scenario": "malformed-json",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-empty-json-document-lookup",
+      "scenario": "empty-json-document",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-empty-json-document-list",
+      "scenario": "empty-json-document",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-trailing-json-document-lookup",
+      "scenario": "trailing-json-document",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-empty-array-lookup",
+      "scenario": "empty-array",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-object-root-lookup",
+      "scenario": "object-root",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-object-root-list",
+      "scenario": "object-root",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-null-root-lookup",
+      "scenario": "null-root",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-boolean-root-lookup",
+      "scenario": "boolean-root",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-null-row-lookup",
+      "scenario": "null-row",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-null-row-list",
+      "scenario": "null-row",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-array-row-lookup",
+      "scenario": "array-row",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-string-row-lookup",
+      "scenario": "string-row",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-origin-lookup",
+      "scenario": "invalid-late-missing-field-origin",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-origin-list",
+      "scenario": "invalid-late-missing-field-origin",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-destination-lookup",
+      "scenario": "invalid-late-missing-field-destination",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-destination-list",
+      "scenario": "invalid-late-missing-field-destination",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-passport-lookup",
+      "scenario": "invalid-late-missing-field-passport",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-passport-list",
+      "scenario": "invalid-late-missing-field-passport",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-purpose-lookup",
+      "scenario": "invalid-late-missing-field-purpose",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-purpose-list",
+      "scenario": "invalid-late-missing-field-purpose",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-visaRequired-lookup",
+      "scenario": "invalid-late-missing-field-visaRequired",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-visaRequired-list",
+      "scenario": "invalid-late-missing-field-visaRequired",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-stayLimitDays-lookup",
+      "scenario": "invalid-late-missing-field-stayLimitDays",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-stayLimitDays-list",
+      "scenario": "invalid-late-missing-field-stayLimitDays",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-summary-lookup",
+      "scenario": "invalid-late-missing-field-summary",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-missing-field-summary-list",
+      "scenario": "invalid-late-missing-field-summary",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-numeric-origin-lookup",
+      "scenario": "invalid-late-numeric-origin",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-numeric-origin-list",
+      "scenario": "invalid-late-numeric-origin",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-null-destination-lookup",
+      "scenario": "invalid-late-null-destination",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-null-destination-list",
+      "scenario": "invalid-late-null-destination",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-boolean-passport-lookup",
+      "scenario": "invalid-late-boolean-passport",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-boolean-passport-list",
+      "scenario": "invalid-late-boolean-passport",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-blank-purpose-lookup",
+      "scenario": "invalid-late-blank-purpose",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-blank-purpose-list",
+      "scenario": "invalid-late-blank-purpose",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-string-visa-lookup",
+      "scenario": "invalid-late-string-visa",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-string-visa-list",
+      "scenario": "invalid-late-string-visa",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-null-visa-lookup",
+      "scenario": "invalid-late-null-visa",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-null-visa-list",
+      "scenario": "invalid-late-null-visa",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-numeric-visa-lookup",
+      "scenario": "invalid-late-numeric-visa",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-numeric-visa-list",
+      "scenario": "invalid-late-numeric-visa",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-string-limit-lookup",
+      "scenario": "invalid-late-string-limit",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-string-limit-list",
+      "scenario": "invalid-late-string-limit",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-boolean-limit-lookup",
+      "scenario": "invalid-late-boolean-limit",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-boolean-limit-list",
+      "scenario": "invalid-late-boolean-limit",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-fractional-limit-lookup",
+      "scenario": "invalid-late-fractional-limit",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-fractional-limit-list",
+      "scenario": "invalid-late-fractional-limit",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-negative-limit-lookup",
+      "scenario": "invalid-late-negative-limit",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-negative-limit-list",
+      "scenario": "invalid-late-negative-limit",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-blank-summary-lookup",
+      "scenario": "invalid-late-blank-summary",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-blank-summary-list",
+      "scenario": "invalid-late-blank-summary",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-numeric-summary-lookup",
+      "scenario": "invalid-late-numeric-summary",
+      "kind": "error",
+      "argv": [
+        "lookup",
+        "--origin",
+        "QAA",
+        "--destination",
+        "QBC",
+        "--passport",
+        "ordinary",
+        "--purpose",
+        "tourism"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    },
+    {
+      "id": "broken-invalid-late-numeric-summary-list",
+      "scenario": "invalid-late-numeric-summary",
+      "kind": "error",
+      "argv": [
+        "list",
+        "--origin",
+        "QAA"
+      ],
+      "checks": [
+        "visa-every-row-table-validation",
+        "visa-error-streams"
+      ],
+      "exit": null,
+      "fragments": []
+    }
+  ],
+  "scenarios": {
+    "original": {
+      "kind": "original"
+    },
+    "missing-table": {
+      "kind": "missing"
+    },
+    "directory-table": {
+      "kind": "directory"
+    },
+    "four-key-matrix": {
+      "kind": "file",
+      "file": "four-key-matrix.json"
+    },
+    "padded-table-fields": {
+      "kind": "file",
+      "file": "padded-table-fields.json"
+    },
+    "malformed-json": {
+      "kind": "file",
+      "file": "malformed-json.json"
+    },
+    "empty-json-document": {
+      "kind": "file",
+      "file": "empty-json-document.json"
+    },
+    "trailing-json-document": {
+      "kind": "file",
+      "file": "trailing-json-document.json"
+    },
+    "empty-array": {
+      "kind": "file",
+      "file": "empty-array.json"
+    },
+    "object-root": {
+      "kind": "file",
+      "file": "object-root.json"
+    },
+    "null-root": {
+      "kind": "file",
+      "file": "null-root.json"
+    },
+    "boolean-root": {
+      "kind": "file",
+      "file": "boolean-root.json"
+    },
+    "null-row": {
+      "kind": "file",
+      "file": "null-row.json"
+    },
+    "array-row": {
+      "kind": "file",
+      "file": "array-row.json"
+    },
+    "string-row": {
+      "kind": "file",
+      "file": "string-row.json"
+    },
+    "invalid-late-missing-field-origin": {
+      "kind": "file",
+      "file": "invalid-late-missing-field-origin.json"
+    },
+    "invalid-late-missing-field-destination": {
+      "kind": "file",
+      "file": "invalid-late-missing-field-destination.json"
+    },
+    "invalid-late-missing-field-passport": {
+      "kind": "file",
+      "file": "invalid-late-missing-field-passport.json"
+    },
+    "invalid-late-missing-field-purpose": {
+      "kind": "file",
+      "file": "invalid-late-missing-field-purpose.json"
+    },
+    "invalid-late-missing-field-visaRequired": {
+      "kind": "file",
+      "file": "invalid-late-missing-field-visaRequired.json"
+    },
+    "invalid-late-missing-field-stayLimitDays": {
+      "kind": "file",
+      "file": "invalid-late-missing-field-stayLimitDays.json"
+    },
+    "invalid-late-missing-field-summary": {
+      "kind": "file",
+      "file": "invalid-late-missing-field-summary.json"
+    },
+    "invalid-late-numeric-origin": {
+      "kind": "file",
+      "file": "invalid-late-numeric-origin.json"
+    },
+    "invalid-late-null-destination": {
+      "kind": "file",
+      "file": "invalid-late-null-destination.json"
+    },
+    "invalid-late-boolean-passport": {
+      "kind": "file",
+      "file": "invalid-late-boolean-passport.json"
+    },
+    "invalid-late-blank-purpose": {
+      "kind": "file",
+      "file": "invalid-late-blank-purpose.json"
+    },
+    "invalid-late-string-visa": {
+      "kind": "file",
+      "file": "invalid-late-string-visa.json"
+    },
+    "invalid-late-null-visa": {
+      "kind": "file",
+      "file": "invalid-late-null-visa.json"
+    },
+    "invalid-late-numeric-visa": {
+      "kind": "file",
+      "file": "invalid-late-numeric-visa.json"
+    },
+    "invalid-late-string-limit": {
+      "kind": "file",
+      "file": "invalid-late-string-limit.json"
+    },
+    "invalid-late-boolean-limit": {
+      "kind": "file",
+      "file": "invalid-late-boolean-limit.json"
+    },
+    "invalid-late-fractional-limit": {
+      "kind": "file",
+      "file": "invalid-late-fractional-limit.json"
+    },
+    "invalid-late-negative-limit": {
+      "kind": "file",
+      "file": "invalid-late-negative-limit.json"
+    },
+    "invalid-late-blank-summary": {
+      "kind": "file",
+      "file": "invalid-late-blank-summary.json"
+    },
+    "invalid-late-numeric-summary": {
+      "kind": "file",
+      "file": "invalid-late-numeric-summary.json"
+    }
+  },
+  "source_rows": {
+    "visa-sourced-germany-fixture": {
+      "origin": "IND",
+      "destination": "DEU",
+      "passport": "ordinary",
+      "purpose": "tourism",
+      "visaRequired": false,
+      "stayLimitDays": 90,
+      "summary": "Visa-free for tourism for up to 90 days within any 180-day period."
+    },
+    "visa-sourced-usa-fixture": {
+      "origin": "IND",
+      "destination": "USA",
+      "passport": "ordinary",
+      "purpose": "business",
+      "visaRequired": true,
+      "stayLimitDays": null,
+      "summary": "A visa is required before travel for business."
+    }
+  },
+  "no_match_summary": "No bundled rule matches this trip; check an official source before traveling.",
+  "help_fragments": [
+    "Visa requirement lookup CLI",
+    "node visa-cli.js lookup --origin IND --destination DEU --passport ordinary --purpose tourism [--format json|text]",
+    "node visa-cli.js list --origin IND [--format json|text]",
+    "node visa-cli.js --help"
+  ],
+  "original_lookup_sample_limit": 12,
+  "table_authority": "Synthetic software fixtures only, never official/current visa policy."
+}

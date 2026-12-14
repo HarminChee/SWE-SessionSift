@@ -1,0 +1,17 @@
+This is a synthetic software exercise, NOT authoritative/current visa policy,
+travel advice, immigration advice, or legal advice.
+
+The simulated source user explicitly supplied the IND/DEU/ordinary/tourism and
+IND/USA/ordinary/business demonstration values and the four India destinations.
+Those source-specified strings are retained as software requirements only.
+Every other value in this reference table is newly curator-authored fixture data.
+It has not been checked against official government sources and is not represented
+as a historical real-world visa table.
+
+The evaluator permits alternative unspecified table values, extra fields and
+other-origin rows. It checks the actual table rather than this reference table's
+unspecified values. Exact requested corrections apply to four-key trips only.
+The initial source asks for a new data file; no historical baseline is invented.
+
+No delivered test file, npm package, exported helper or private test interface is
+required by the recovered source. The evaluator is independent of submitted tests.

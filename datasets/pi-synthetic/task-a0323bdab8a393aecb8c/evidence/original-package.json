@@ -1,0 +1,830 @@
+{
+  "schema": "sessionsift.dataset-package/v3",
+  "id": "task-a0323bdab8a393aecb8c",
+  "title": "Clarified synthetic visa-table CLI",
+  "source": {
+    "dataset": "Specific Labs / Scaffold-Agent",
+    "origin": "upstream_simulated_user_not_human",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/Specific-Labs/Scaffold-Agent",
+    "revision": "ad6c8ba0f9e509e78650fe8b4d507d0756b27c0b",
+    "changes": "Complete initial request plus all seven distinct complete later native user clarifications supplied up front. New independent software evaluator and explicitly synthetic reference/fixture data. Not current visa policy, legal advice, a historical table reconstruction or an old-result repair."
+  },
+  "framework": {
+    "id": "builtin/native-v1",
+    "version": "0.3.0",
+    "framework_sha256": "db1e5ec59493a91abfdee8c2ddb3960c74639f83f375f547f29e5349599c72e1",
+    "implementation_sha256": "415ed3935d9e8932b5d57cd15bd8dfa1234e99e055f0d8b913f6362123508ed2"
+  },
+  "runtime": {
+    "image": "docker.io/library/node@sha256:bbf39cb344bb33c1f2eedb3b45b4a890eecfbac91a4f7bac020a95d4e4ea147e",
+    "platform": "linux/amd64",
+    "command": [
+      "node",
+      "/evaluator/check.cjs"
+    ],
+    "timeout": 240
+  },
+  "checks": [
+    {
+      "id": "visa-required-artifacts-and-table",
+      "quote": "Please make `visa-cli.js`, and also add a UTF-8 JSON array at `data/requirements.json`.",
+      "description": "Require the actual new CLI and a nonempty UTF-8 array; inspect every row's required fields without fixing unspecified data."
+    },
+    {
+      "id": "visa-sourced-germany-fixture",
+      "quote": "so the Germany bit should only change for an Indian person using an ordinary passport going for tourism, not the other rows",
+      "description": "The exact four-selector Germany correction is a source-specified synthetic software value, not a visa-law assertion."
+    },
+    {
+      "id": "visa-sourced-usa-fixture",
+      "quote": "can you update the India ordinary passport business trip to the USA so `visaRequired: true`, `stayLimitDays: null`, and the summary is exactly `A visa is required before travel for business.`?",
+      "description": "Retain the exact source-requested USA demonstration values while leaving other trips table-driven."
+    },
+    {
+      "id": "visa-sourced-india-destinations",
+      "quote": "it should be exactly `DEU, GBR, JPN, USA` in text, or exactly `[\"DEU\", \"GBR\", \"JPN\", \"USA\"]` in the destinations part of JSON.",
+      "description": "Enforce only the destination set and text spacing explicitly specified by the simulated source user."
+    },
+    {
+      "id": "visa-four-key-match",
+      "quote": "--origin IND --destination DEU --passport ordinary --purpose tourism",
+      "description": "Exercise a complete synthetic four-selector matrix and the submitted table; do not use reference values as unspecified-row oracles."
+    },
+    {
+      "id": "visa-default-json",
+      "quote": "JSON is the default, and it should give one object with those same fields.",
+      "description": "Default and explicit JSON must contain the requested fields with their actual types; key order, indentation and extra fields are not fixed."
+    },
+    {
+      "id": "visa-lookup-text",
+      "quote": "and the second line should be the summary.",
+      "description": "Check the exact requested details-line shape and the complete summary, with a terminal newline; accept LF or CRLF."
+    },
+    {
+      "id": "visa-sorted-unique-list",
+      "quote": "with the places in alphabetical order.",
+      "description": "List the actual origin-specific unique destinations in sorted order; generic comma whitespace is not overconstrained."
+    },
+    {
+      "id": "visa-no-rule-and-empty-list",
+      "quote": "No bundled rule matches this trip; check an official source before traveling.",
+      "description": "Valid unmatched lookups succeed with the exact sourced null/null advisory object; an origin without rows lists an empty array or line."
+    },
+    {
+      "id": "visa-null-and-zero-limits",
+      "quote": "If there isn’t a stay limit, use `null`.",
+      "description": "Preserve null and whole-number zero distinctly in JSON and lookup text; never coerce false or zero into absence."
+    },
+    {
+      "id": "visa-trim-case-normalization",
+      "quote": "mixed case or messy spacing should still work instead of getting rejected",
+      "description": "Trim supplied selector/format values and return uppercase countries and lowercase passport/purpose values; exercise normalized table fields too."
+    },
+    {
+      "id": "visa-help-contract",
+      "quote": "also, the help thing should have this title exactly: `Visa requirement lookup CLI`.",
+      "description": "Help includes the exact title and complete sourced lookup command, plus the list/basic-help commands; layout and additional advice are free."
+    },
+    {
+      "id": "visa-usage-errors",
+      "quote": "all those usage errors, including missing, repeated, or not-known options, should use status 2 too.",
+      "description": "Missing commands/options/values, repeated and unknown options and invalid supplied values fail with status two."
+    },
+    {
+      "id": "visa-error-field-and-duplicate",
+      "quote": "the wording needs to be `Duplicate option --origin`",
+      "description": "Preserve that exact duplicate fragment and lowercase field identification; do not invent full wording or contradictory dash rules."
+    },
+    {
+      "id": "visa-invalid-passport",
+      "quote": "it should say `Invalid passport` and exit with status 2",
+      "description": "Reject clearly invalid passport input as a usage error rather than silently treating it as a valid unmatched trip."
+    },
+    {
+      "id": "visa-every-row-table-validation",
+      "quote": "the bundled JSON is actually a nonempty array and that every row gets checked when it loads.",
+      "description": "Use real malformed, missing, directory and invalid-row tables, including unrelated late rows; both lookup and list must fail closed."
+    },
+    {
+      "id": "visa-error-streams",
+      "quote": "also every error has to start with `Error:`.",
+      "description": "All tested errors use the requested prefix and leave stdout empty; table failures need a nonzero status, not an invented exact status."
+    },
+    {
+      "id": "visa-success-streams",
+      "quote": "every successful command should end its output with a newline, with nothing going to stderr.",
+      "description": "Every success has empty stderr, zero exit and a final newline, independently of JSON formatting."
+    },
+    {
+      "id": "visa-dependency-free",
+      "quote": "it should work without any npm packages.",
+      "description": "Run real CLI commands with only the pinned Node runtime and submitted source/data, no installation, no NODE_PATH and no npm dependency tree."
+    }
+  ],
+  "files": {
+    "public/task.txt": {
+      "role": "instruction",
+      "bytes": 6447,
+      "sha256": "b9789ebfc9eff5da24dbd48619e537f3240cf018681f7958fb7daa445ddd28f1"
+    },
+    "reference/visa-cli.js": {
+      "role": "reference",
+      "bytes": 5058,
+      "sha256": "c8b1b5df1f8c637365d2f6e0cc7f9e48d72cf2d2337aae00735a041da17fe87e"
+    },
+    "reference/data/requirements.json": {
+      "role": "reference",
+      "bytes": 1843,
+      "sha256": "58460497f026c80f437792cc6972bde13f2b08bf5cb16116617c3fbd586c530b"
+    },
+    "reference/ASSET_USAGE.txt": {
+      "role": "reference",
+      "bytes": 1070,
+      "sha256": "5abf3c81bd71f4211d5f0eef26a87e56fe570ba1a668724664783cc011f4292d"
+    },
+    "evaluator/check.cjs": {
+      "role": "evaluator",
+      "bytes": 13150,
+      "sha256": "7f743ae233c44bfdc1995f6af0af3524a0f365b2ac96207bf362d04e43abef73"
+    },
+    "evaluator/check-spec.json": {
+      "role": "evaluator",
+      "bytes": 75278,
+      "sha256": "82598969226a64613d715daa22b617758279680cc75d65d1f06ca2b402f3ba65"
+    },
+    "ATTRIBUTION.txt": {
+      "role": "metadata",
+      "bytes": 2589,
+      "sha256": "f5d07b7006e589d92c67c59fdf57bee25515671095c6cda767c2f6758bb8a57b"
+    },
+    "README.md": {
+      "role": "metadata",
+      "bytes": 3381,
+      "sha256": "e5b6a8e8f131cd7f3dc5654aa67679cd035a2368af9122ce57b79bb3aa70be3b"
+    },
+    "evaluator/fixtures/four-key-matrix.json": {
+      "role": "evaluator",
+      "bytes": 5109,
+      "sha256": "093048cffc943dec6bf7192a8fdee5ded8d65ae53291cdd40e363308a20af790"
+    },
+    "evaluator/fixtures/padded-table-fields.json": {
+      "role": "evaluator",
+      "bytes": 694,
+      "sha256": "8c4e11ad30ddc86dd758d632d54e47687b22569d6e4c8b3e9c3818a2f3bf5544"
+    },
+    "evaluator/fixtures/malformed-json.json": {
+      "role": "evaluator",
+      "bytes": 18,
+      "sha256": "03bbfc1dbc0d54959c4a5656743b6bbd9ffbd0893be715ecd027afefe8931a29"
+    },
+    "evaluator/fixtures/empty-json-document.json": {
+      "role": "evaluator",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evaluator/fixtures/trailing-json-document.json": {
+      "role": "evaluator",
+      "bytes": 6,
+      "sha256": "20717f031de6ec6dbcab264373f5d3524bd5020f904cc0e17362b9618f3aa91c"
+    },
+    "evaluator/fixtures/empty-array.json": {
+      "role": "evaluator",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "evaluator/fixtures/object-root.json": {
+      "role": "evaluator",
+      "bytes": 5542,
+      "sha256": "28c8725b98801571f0805032a159c238e605c7eeae19bebe2173496de16a6e74"
+    },
+    "evaluator/fixtures/null-root.json": {
+      "role": "evaluator",
+      "bytes": 5,
+      "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    "evaluator/fixtures/boolean-root.json": {
+      "role": "evaluator",
+      "bytes": 5,
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    "evaluator/fixtures/null-row.json": {
+      "role": "evaluator",
+      "bytes": 11,
+      "sha256": "18bd149d9224d50af331c7fdea3f59db808cc46380e01398b96b14f52ac68e6b"
+    },
+    "evaluator/fixtures/array-row.json": {
+      "role": "evaluator",
+      "bytes": 9,
+      "sha256": "93a632246f28a39eedc6577fda8be826f662ca408592e96b1b2b26b4256eea3d"
+    },
+    "evaluator/fixtures/string-row.json": {
+      "role": "evaluator",
+      "bytes": 19,
+      "sha256": "3c494ba716258a071d730cdde8e1a90b9ce4a997f9326534eadf2c5d42ba5b16"
+    },
+    "evaluator/fixtures/invalid-late-missing-field-origin.json": {
+      "role": "evaluator",
+      "bytes": 618,
+      "sha256": "eec9bbe8f18442bf2d2efc8a88dbdc923f269b294f03ee9ea54fb673085a89b5"
+    },
+    "evaluator/fixtures/invalid-late-missing-field-destination.json": {
+      "role": "evaluator",
+      "bytes": 613,
+      "sha256": "8d7c3e2d08192de6d260f90f930c963048aaa6a62cfe7304337af36378a7c2f9"
+    },
+    "evaluator/fixtures/invalid-late-missing-field-passport.json": {
+      "role": "evaluator",
+      "bytes": 611,
+      "sha256": "eeefb6784a1ca4127312d961af1a14da5f31a7149b166b93edab819aa3eb38d5"
+    },
+    "evaluator/fixtures/invalid-late-missing-field-purpose.json": {
+      "role": "evaluator",
+      "bytes": 613,
+      "sha256": "c7b8436cb06f13c5f18d06d7fd5987c87b23f43d60804129bb6a0f2231ae2221"
+    },
+    "evaluator/fixtures/invalid-late-missing-field-visaRequired.json": {
+      "role": "evaluator",
+      "bytes": 613,
+      "sha256": "67f82574e129e338138dbd1b45811e8e1541ea544f0417332c86ee1744d6ea04"
+    },
+    "evaluator/fixtures/invalid-late-missing-field-stayLimitDays.json": {
+      "role": "evaluator",
+      "bytes": 612,
+      "sha256": "3711ce56b29e46272674bce4890b2d577c61b2f028f1f3b68e57f6b2632a25d4"
+    },
+    "evaluator/fixtures/invalid-late-missing-field-summary.json": {
+      "role": "evaluator",
+      "bytes": 560,
+      "sha256": "b2ea7fbd41c1aa20777f2c8ff88ef57632dc2392e4c8d26cd94added6ca47a53"
+    },
+    "evaluator/fixtures/invalid-late-numeric-origin.json": {
+      "role": "evaluator",
+      "bytes": 635,
+      "sha256": "5225501672bd86e2977a3e3b43a9b344e8706ae64970b0aaee08d5c7c3d176ff"
+    },
+    "evaluator/fixtures/invalid-late-null-destination.json": {
+      "role": "evaluator",
+      "bytes": 637,
+      "sha256": "7cf29e330fff87e07110fa11391fcdec11e57070eaf6cd536281e224b2cef1ec"
+    },
+    "evaluator/fixtures/invalid-late-boolean-passport.json": {
+      "role": "evaluator",
+      "bytes": 632,
+      "sha256": "65f8caa42be056afad531c967b5372561c2918c0b01ea0a222546a04d3afe515"
+    },
+    "evaluator/fixtures/invalid-late-blank-purpose.json": {
+      "role": "evaluator",
+      "bytes": 634,
+      "sha256": "933b57dcc19e7de1a8cc4deb613a11080ea3d23def4d0a4a7a4865f007c3569a"
+    },
+    "evaluator/fixtures/invalid-late-string-visa.json": {
+      "role": "evaluator",
+      "bytes": 640,
+      "sha256": "3f794047d69f7427c5fbdffadba97e7e9109cdd28b035273028b320690e5bee9"
+    },
+    "evaluator/fixtures/invalid-late-null-visa.json": {
+      "role": "evaluator",
+      "bytes": 637,
+      "sha256": "d23f83b27f38a4d7ad97639bbbeaf73d31d1089058b9da2644394c64e1173673"
+    },
+    "evaluator/fixtures/invalid-late-numeric-visa.json": {
+      "role": "evaluator",
+      "bytes": 634,
+      "sha256": "d4a161a4f2e80ab906c31128b68248d357f539df63a189da2dbc4ad014dc2925"
+    },
+    "evaluator/fixtures/invalid-late-string-limit.json": {
+      "role": "evaluator",
+      "bytes": 641,
+      "sha256": "9977dba42c22548ce4d8ec409b88b6d599cf338c47100c51e207afe43947f099"
+    },
+    "evaluator/fixtures/invalid-late-boolean-limit.json": {
+      "role": "evaluator",
+      "bytes": 642,
+      "sha256": "9d36628799c93fc97009ae8aac60275f2dcadbf2e29811458a5b7f83a25b2d5b"
+    },
+    "evaluator/fixtures/invalid-late-fractional-limit.json": {
+      "role": "evaluator",
+      "bytes": 640,
+      "sha256": "f7a295f13a711bd66e15a50fa493009f655fc82181588e0d42a46e14a1ce4bed"
+    },
+    "evaluator/fixtures/invalid-late-negative-limit.json": {
+      "role": "evaluator",
+      "bytes": 639,
+      "sha256": "f6c51a1723c4a042ee107b12d992d005860e2417005774c67c2a4c2135719625"
+    },
+    "evaluator/fixtures/invalid-late-blank-summary.json": {
+      "role": "evaluator",
+      "bytes": 585,
+      "sha256": "a443cf3c55a9b06b592de7b169a735d20219a61c0fd6d154d4c8bbc1347daef4"
+    },
+    "evaluator/fixtures/invalid-late-numeric-summary.json": {
+      "role": "evaluator",
+      "bytes": 578,
+      "sha256": "cea0d410f591d8f9a042d9cc7dbd363758f281b5660e76b88099fb55f0937358"
+    }
+  },
+  "controls": [
+    {
+      "id": "correct-reference",
+      "kind": "reference",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "correct-whitespace",
+      "kind": "whitespace",
+      "file": "visa-cli.js",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "negative-empty-submission",
+      "kind": "empty",
+      "expected": "UNSOLVED"
+    },
+    {
+      "id": "equivalent-pretty-json",
+      "kind": "equivalent",
+      "file": "visa-cli.js",
+      "before": "JSON.stringify(value)",
+      "after": "JSON.stringify(value, null, 4)",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-reordered-json-properties",
+      "kind": "equivalent",
+      "file": "visa-cli.js",
+      "before": "JSON.stringify(value)",
+      "after": "JSON.stringify(Object.fromEntries(Object.entries(value).reverse()))",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-json-extra-properties",
+      "kind": "equivalent",
+      "file": "visa-cli.js",
+      "before": "JSON.stringify(value)",
+      "after": "JSON.stringify({...value, syntheticImplementationNote: \"additional output metadata\"})",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-crlf-output",
+      "kind": "equivalent",
+      "file": "visa-cli.js",
+      "before": "process.stdout.write((options.format === \"json\" ? JSON.stringify(value) : output) + \"\\n\");",
+      "after": "process.stdout.write(((options.format === \"json\" ? JSON.stringify(value) : output) + \"\\n\").replace(/\\n/g, \"\\r\\n\"));",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-filter-lookup",
+      "kind": "equivalent",
+      "file": "visa-cli.js",
+      "before": "const found = rows.find(row => selectors.every(key => row[key] === options[key]));",
+      "after": "const found = rows.filter(row => selectors.every(key => row[key] === options[key]))[0];",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-table-error-status-one",
+      "kind": "equivalent",
+      "file": "visa-cli.js",
+      "before": "return 2;\r\n  }",
+      "after": "return error instanceof SyntaxError || /bundled|ENOENT|EISDIR/.test(error.message) ? 1 : 2;\r\n  }",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-reversed-table",
+      "kind": "equivalent",
+      "file": "data/requirements.json",
+      "before": "[\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": null,\n    \"summary\": \"A visa is required before travel for business.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"JPN\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 7,\n    \"summary\": \"Synthetic software fixture J; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 3,\n    \"summary\": \"Synthetic software fixture D; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"GBR\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 14,\n    \"summary\": \"Synthetic software fixture G; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 0,\n    \"summary\": \"Synthetic software fixture B; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 90,\n    \"summary\": \"Visa-free for tourism for up to 90 days within any 180-day period.\"\n  },\n  {\n    \"origin\": \"GBR\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 6,\n    \"summary\": \"Synthetic software fixture O; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 2,\n    \"summary\": \"Synthetic software fixture P; not travel advice.\"\n  }\n]\n",
+      "after": "[\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 2,\n    \"summary\": \"Synthetic software fixture P; not travel advice.\"\n  },\n  {\n    \"origin\": \"GBR\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 6,\n    \"summary\": \"Synthetic software fixture O; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 90,\n    \"summary\": \"Visa-free for tourism for up to 90 days within any 180-day period.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 0,\n    \"summary\": \"Synthetic software fixture B; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"GBR\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 14,\n    \"summary\": \"Synthetic software fixture G; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 3,\n    \"summary\": \"Synthetic software fixture D; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"JPN\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 7,\n    \"summary\": \"Synthetic software fixture J; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": null,\n    \"summary\": \"A visa is required before travel for business.\"\n  }\n]\n",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-alternative-unspecified-data",
+      "kind": "equivalent",
+      "file": "data/requirements.json",
+      "before": "[\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": null,\n    \"summary\": \"A visa is required before travel for business.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"JPN\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 7,\n    \"summary\": \"Synthetic software fixture J; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 3,\n    \"summary\": \"Synthetic software fixture D; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"GBR\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 14,\n    \"summary\": \"Synthetic software fixture G; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 0,\n    \"summary\": \"Synthetic software fixture B; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 90,\n    \"summary\": \"Visa-free for tourism for up to 90 days within any 180-day period.\"\n  },\n  {\n    \"origin\": \"GBR\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 6,\n    \"summary\": \"Synthetic software fixture O; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 2,\n    \"summary\": \"Synthetic software fixture P; not travel advice.\"\n  }\n]\n",
+      "after": "[\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 90,\n    \"summary\": \"Visa-free for tourism for up to 90 days within any 180-day period.\",\n    \"extra_fixture_field\": {\n      \"not_a_visa_law_claim\": true\n    }\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": null,\n    \"summary\": \"A visa is required before travel for business.\",\n    \"extra_fixture_field\": {\n      \"not_a_visa_law_claim\": true\n    }\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"GBR\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": null,\n    \"summary\": \"Alternative synthetic fixture; not policy.\",\n    \"extra_fixture_field\": {\n      \"not_a_visa_law_claim\": true\n    }\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"JPN\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 0,\n    \"summary\": \"Another valid fixture; not travel advice.\",\n    \"extra_fixture_field\": {\n      \"not_a_visa_law_claim\": true\n    }\n  },\n  {\n    \"origin\": \"QCA\",\n    \"destination\": \"QCB\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 222,\n    \"summary\": \"Additional synthetic origin.\",\n    \"extra_fixture_field\": {\n      \"not_a_visa_law_claim\": true\n    }\n  }\n]\n",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-compact-table-and-key-order",
+      "kind": "equivalent",
+      "file": "data/requirements.json",
+      "before": "[\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": null,\n    \"summary\": \"A visa is required before travel for business.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"JPN\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 7,\n    \"summary\": \"Synthetic software fixture J; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 3,\n    \"summary\": \"Synthetic software fixture D; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"GBR\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 14,\n    \"summary\": \"Synthetic software fixture G; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 0,\n    \"summary\": \"Synthetic software fixture B; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 90,\n    \"summary\": \"Visa-free for tourism for up to 90 days within any 180-day period.\"\n  },\n  {\n    \"origin\": \"GBR\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 6,\n    \"summary\": \"Synthetic software fixture O; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 2,\n    \"summary\": \"Synthetic software fixture P; not travel advice.\"\n  }\n]\n",
+      "after": "[{\"destination\":\"USA\",\"origin\":\"IND\",\"passport\":\"ordinary\",\"purpose\":\"business\",\"stayLimitDays\":null,\"summary\":\"A visa is required before travel for business.\",\"visaRequired\":true},{\"destination\":\"JPN\",\"origin\":\"IND\",\"passport\":\"ordinary\",\"purpose\":\"business\",\"stayLimitDays\":7,\"summary\":\"Synthetic software fixture J; not travel advice.\",\"visaRequired\":false},{\"destination\":\"DEU\",\"origin\":\"IND\",\"passport\":\"diplomatic\",\"purpose\":\"tourism\",\"stayLimitDays\":3,\"summary\":\"Synthetic software fixture D; not travel advice.\",\"visaRequired\":true},{\"destination\":\"GBR\",\"origin\":\"IND\",\"passport\":\"ordinary\",\"purpose\":\"tourism\",\"stayLimitDays\":14,\"summary\":\"Synthetic software fixture G; not travel advice.\",\"visaRequired\":true},{\"destination\":\"DEU\",\"origin\":\"IND\",\"passport\":\"ordinary\",\"purpose\":\"business\",\"stayLimitDays\":0,\"summary\":\"Synthetic software fixture B; not travel advice.\",\"visaRequired\":true},{\"destination\":\"DEU\",\"origin\":\"IND\",\"passport\":\"ordinary\",\"purpose\":\"tourism\",\"stayLimitDays\":90,\"summary\":\"Visa-free for tourism for up to 90 days within any 180-day period.\",\"visaRequired\":false},{\"destination\":\"DEU\",\"origin\":\"GBR\",\"passport\":\"ordinary\",\"purpose\":\"tourism\",\"stayLimitDays\":6,\"summary\":\"Synthetic software fixture O; not travel advice.\",\"visaRequired\":true},{\"destination\":\"USA\",\"origin\":\"IND\",\"passport\":\"diplomatic\",\"purpose\":\"business\",\"stayLimitDays\":2,\"summary\":\"Synthetic software fixture P; not travel advice.\",\"visaRequired\":false}]\n",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "equivalent-optional-error-spacing",
+      "kind": "equivalent",
+      "file": "visa-cli.js",
+      "before": "\"Error: \" + error.message",
+      "after": "\"Error:\" + error.message",
+      "expected": "SOLVED"
+    },
+    {
+      "id": "negative-no-op",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "process.exitCode = main(process.argv.slice(2));",
+      "after": "process.exitCode = 0;",
+      "expected": "UNSOLVED",
+      "target": "visa-default-json"
+    },
+    {
+      "id": "negative-ignore-origin",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "selectors.every(key => row[key] === options[key])",
+      "after": "selectors.filter(key => key !== \"origin\").every(key => row[key] === options[key])",
+      "expected": "UNSOLVED",
+      "target": "visa-four-key-match"
+    },
+    {
+      "id": "negative-ignore-destination",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "selectors.every(key => row[key] === options[key])",
+      "after": "selectors.filter(key => key !== \"destination\").every(key => row[key] === options[key])",
+      "expected": "UNSOLVED",
+      "target": "visa-four-key-match"
+    },
+    {
+      "id": "negative-ignore-passport",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "selectors.every(key => row[key] === options[key])",
+      "after": "selectors.filter(key => key !== \"passport\").every(key => row[key] === options[key])",
+      "expected": "UNSOLVED",
+      "target": "visa-four-key-match"
+    },
+    {
+      "id": "negative-ignore-purpose",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "selectors.every(key => row[key] === options[key])",
+      "after": "selectors.filter(key => key !== \"purpose\").every(key => row[key] === options[key])",
+      "expected": "UNSOLVED",
+      "target": "visa-four-key-match"
+    },
+    {
+      "id": "negative-default-text",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "options.format = \"json\";",
+      "after": "options.format = \"text\";",
+      "expected": "UNSOLVED",
+      "target": "visa-default-json"
+    },
+    {
+      "id": "negative-json-array",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "JSON.stringify(value)",
+      "after": "JSON.stringify([value])",
+      "expected": "UNSOLVED",
+      "target": "visa-default-json"
+    },
+    {
+      "id": "negative-omit-summary",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "JSON.stringify(value)",
+      "after": "JSON.stringify(Object.fromEntries(Object.entries(value).filter(([key]) => key !== \"summary\")))",
+      "expected": "UNSOLVED",
+      "target": "visa-default-json"
+    },
+    {
+      "id": "negative-text-missing-summary",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "${value.stayLimitDays}\\n${value.summary}",
+      "after": "${value.stayLimitDays}",
+      "expected": "UNSOLVED",
+      "target": "visa-lookup-text"
+    },
+    {
+      "id": "negative-text-wrong-field-order",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "passport=${value.passport} | purpose=${value.purpose}",
+      "after": "purpose=${value.purpose} | passport=${value.passport}",
+      "expected": "UNSOLVED",
+      "target": "visa-lookup-text"
+    },
+    {
+      "id": "negative-unsorted-list",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "].sort();",
+      "after": "].reverse();",
+      "expected": "UNSOLVED",
+      "target": "visa-sorted-unique-list"
+    },
+    {
+      "id": "negative-duplicate-list",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "[...new Set(rows.filter(row => row.origin === options.origin).map(row => row.destination))]",
+      "after": "rows.filter(row => row.origin === options.origin).map(row => row.destination)",
+      "expected": "UNSOLVED",
+      "target": "visa-sorted-unique-list"
+    },
+    {
+      "id": "negative-list-ignores-origin",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "rows.filter(row => row.origin === options.origin).map(row => row.destination)",
+      "after": "rows.map(row => row.destination)",
+      "expected": "UNSOLVED",
+      "target": "visa-sorted-unique-list"
+    },
+    {
+      "id": "negative-list-lines",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "destinations.join(\", \")",
+      "after": "destinations.join(\"\\n\")",
+      "expected": "UNSOLVED",
+      "target": "visa-sorted-unique-list"
+    },
+    {
+      "id": "negative-india-comma-spacing",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "destinations.join(\", \")",
+      "after": "destinations.join(\",\")",
+      "expected": "UNSOLVED",
+      "target": "visa-sourced-india-destinations"
+    },
+    {
+      "id": "negative-null-to-zero",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "stayLimitDays: row.stayLimitDays,",
+      "after": "stayLimitDays: row.stayLimitDays ?? 0,",
+      "expected": "UNSOLVED",
+      "target": "visa-null-and-zero-limits"
+    },
+    {
+      "id": "negative-zero-to-null",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "stayLimitDays: row.stayLimitDays,",
+      "after": "stayLimitDays: row.stayLimitDays || null,",
+      "expected": "UNSOLVED",
+      "target": "visa-null-and-zero-limits"
+    },
+    {
+      "id": "negative-unmatched-visa-false",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "visaRequired: null, stayLimitDays: null,",
+      "after": "visaRequired: false, stayLimitDays: null,",
+      "expected": "UNSOLVED",
+      "target": "visa-no-rule-and-empty-list"
+    },
+    {
+      "id": "negative-unmatched-advisory",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "No bundled rule matches this trip; check an official source before traveling.",
+      "after": "No rule available.",
+      "expected": "UNSOLVED",
+      "target": "visa-no-rule-and-empty-list"
+    },
+    {
+      "id": "negative-no-trimming",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "upper ? value.trim().toUpperCase() : value.trim().toLowerCase()",
+      "after": "upper ? value.toUpperCase() : value.toLowerCase()",
+      "expected": "UNSOLVED",
+      "target": "visa-trim-case-normalization"
+    },
+    {
+      "id": "negative-no-lowercase",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "value.trim().toLowerCase()",
+      "after": "value.trim()",
+      "expected": "UNSOLVED",
+      "target": "visa-trim-case-normalization"
+    },
+    {
+      "id": "negative-no-uppercase",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "value.trim().toUpperCase()",
+      "after": "value.trim()",
+      "expected": "UNSOLVED",
+      "target": "visa-trim-case-normalization"
+    },
+    {
+      "id": "negative-help-title",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "Visa requirement lookup CLI",
+      "after": "Visa lookup tool",
+      "expected": "UNSOLVED",
+      "target": "visa-help-contract"
+    },
+    {
+      "id": "negative-help-lookup-incomplete",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "node visa-cli.js lookup --origin IND --destination DEU --passport ordinary --purpose tourism [--format json|text]",
+      "after": "node visa-cli.js lookup --origin IND",
+      "expected": "UNSOLVED",
+      "target": "visa-help-contract"
+    },
+    {
+      "id": "negative-help-omitted",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "process.stdout.write(help + \"\\n\");",
+      "after": "process.stdout.write(\"Help unavailable\\n\");",
+      "expected": "UNSOLVED",
+      "target": "visa-help-contract"
+    },
+    {
+      "id": "negative-usage-status-one",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "return 2;\r\n  }",
+      "after": "return 1;\r\n  }",
+      "expected": "UNSOLVED",
+      "target": "visa-usage-errors"
+    },
+    {
+      "id": "negative-error-prefix",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "\"Error: \" + error.message",
+      "after": "\"Failure: \" + error.message",
+      "expected": "UNSOLVED",
+      "target": "visa-error-streams"
+    },
+    {
+      "id": "negative-error-stdout",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "process.stderr.write(\"Error: \" + error.message + \"\\n\");",
+      "after": "process.stdout.write(\"Error: \" + error.message + \"\\n\");",
+      "expected": "UNSOLVED",
+      "target": "visa-error-streams"
+    },
+    {
+      "id": "negative-duplicate-wording",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "\"Duplicate option --\" + key",
+      "after": "\"Repeated option \" + key",
+      "expected": "UNSOLVED",
+      "target": "visa-error-field-and-duplicate"
+    },
+    {
+      "id": "negative-uppercase-error-field",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "if (options[key] === \"\") throw new Error(\"Invalid \" + key);",
+      "after": "if (options[key] === \"\") throw new Error(\"Invalid \" + key.toUpperCase());",
+      "expected": "UNSOLVED",
+      "target": "visa-error-field-and-duplicate"
+    },
+    {
+      "id": "negative-invalid-passport-treated-as-unmatched",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "if (command === \"lookup\" && !passports.has(options.passport)) throw new Error(\"Invalid passport\");",
+      "after": "if (false) throw new Error(\"Invalid passport\");",
+      "expected": "UNSOLVED",
+      "target": "visa-invalid-passport"
+    },
+    {
+      "id": "negative-only-first-table-row-checked",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "for (const row of rows) {",
+      "after": "for (const row of rows.slice(0, 1)) {",
+      "expected": "UNSOLVED",
+      "target": "visa-every-row-table-validation"
+    },
+    {
+      "id": "negative-empty-array-accepted",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "!Array.isArray(rows) || rows.length === 0",
+      "after": "!Array.isArray(rows)",
+      "expected": "UNSOLVED",
+      "target": "visa-every-row-table-validation"
+    },
+    {
+      "id": "negative-string-visa-accepted",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "typeof row.visaRequired !== \"boolean\"",
+      "after": "![\"boolean\", \"string\"].includes(typeof row.visaRequired)",
+      "expected": "UNSOLVED",
+      "target": "visa-every-row-table-validation"
+    },
+    {
+      "id": "negative-null-visa-accepted",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "typeof row.visaRequired !== \"boolean\"",
+      "after": "row.visaRequired !== null && typeof row.visaRequired !== \"boolean\"",
+      "expected": "UNSOLVED",
+      "target": "visa-every-row-table-validation"
+    },
+    {
+      "id": "negative-fractional-limit-accepted",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "Number.isInteger(row.stayLimitDays)",
+      "after": "Number.isFinite(row.stayLimitDays)",
+      "expected": "UNSOLVED",
+      "target": "visa-every-row-table-validation"
+    },
+    {
+      "id": "negative-blank-summary-accepted",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "typeof row.summary !== \"string\" || row.summary.trim() === \"\"",
+      "after": "typeof row.summary !== \"string\"",
+      "expected": "UNSOLVED",
+      "target": "visa-every-row-table-validation"
+    },
+    {
+      "id": "negative-success-stderr",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "process.stdout.write((options.format === \"json\" ? JSON.stringify(value) : output) + \"\\n\");",
+      "after": "process.stderr.write(\"done\\n\");\r\n    process.stdout.write((options.format === \"json\" ? JSON.stringify(value) : output) + \"\\n\");",
+      "expected": "UNSOLVED",
+      "target": "visa-success-streams"
+    },
+    {
+      "id": "negative-no-final-newline",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "process.stdout.write((options.format === \"json\" ? JSON.stringify(value) : output) + \"\\n\");",
+      "after": "process.stdout.write(options.format === \"json\" ? JSON.stringify(value) : output);",
+      "expected": "UNSOLVED",
+      "target": "visa-success-streams"
+    },
+    {
+      "id": "negative-external-npm-dependency",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "const fs = require(\"node:fs\");",
+      "after": "require(\"synthetic-visa-library-not-installed\");\r\nconst fs = require(\"node:fs\");",
+      "expected": "UNSOLVED",
+      "target": "visa-dependency-free"
+    },
+    {
+      "id": "negative-broad-germany-override",
+      "kind": "replace",
+      "file": "visa-cli.js",
+      "before": "visaRequired: row.visaRequired,",
+      "after": "visaRequired: normalize(row.destination, true) === \"DEU\" ? false : row.visaRequired,",
+      "expected": "UNSOLVED",
+      "target": "visa-four-key-match"
+    },
+    {
+      "id": "negative-germany-summary",
+      "kind": "replace",
+      "file": "data/requirements.json",
+      "before": "Visa-free for tourism for up to 90 days within any 180-day period.",
+      "after": "Changed synthetic summary.",
+      "expected": "UNSOLVED",
+      "target": "visa-sourced-germany-fixture"
+    },
+    {
+      "id": "negative-usa-summary",
+      "kind": "replace",
+      "file": "data/requirements.json",
+      "before": "A visa is required before travel for business.",
+      "after": "Changed synthetic business summary.",
+      "expected": "UNSOLVED",
+      "target": "visa-sourced-usa-fixture"
+    },
+    {
+      "id": "negative-extra-india-destination",
+      "kind": "replace",
+      "file": "data/requirements.json",
+      "before": "[\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": null,\n    \"summary\": \"A visa is required before travel for business.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"JPN\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 7,\n    \"summary\": \"Synthetic software fixture J; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 3,\n    \"summary\": \"Synthetic software fixture D; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"GBR\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 14,\n    \"summary\": \"Synthetic software fixture G; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 0,\n    \"summary\": \"Synthetic software fixture B; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 90,\n    \"summary\": \"Visa-free for tourism for up to 90 days within any 180-day period.\"\n  },\n  {\n    \"origin\": \"GBR\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 6,\n    \"summary\": \"Synthetic software fixture O; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 2,\n    \"summary\": \"Synthetic software fixture P; not travel advice.\"\n  }\n]\n",
+      "after": "[\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": null,\n    \"summary\": \"A visa is required before travel for business.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"JPN\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 7,\n    \"summary\": \"Synthetic software fixture J; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 3,\n    \"summary\": \"Synthetic software fixture D; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"GBR\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 14,\n    \"summary\": \"Synthetic software fixture G; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 0,\n    \"summary\": \"Synthetic software fixture B; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 90,\n    \"summary\": \"Visa-free for tourism for up to 90 days within any 180-day period.\"\n  },\n  {\n    \"origin\": \"GBR\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 6,\n    \"summary\": \"Synthetic software fixture O; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 2,\n    \"summary\": \"Synthetic software fixture P; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"QZZ\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 1,\n    \"summary\": \"Extra synthetic destination.\"\n  }\n]\n",
+      "expected": "UNSOLVED",
+      "target": "visa-sourced-india-destinations"
+    },
+    {
+      "id": "negative-empty-submitted-table",
+      "kind": "replace",
+      "file": "data/requirements.json",
+      "before": "[\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": null,\n    \"summary\": \"A visa is required before travel for business.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"JPN\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 7,\n    \"summary\": \"Synthetic software fixture J; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 3,\n    \"summary\": \"Synthetic software fixture D; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"GBR\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 14,\n    \"summary\": \"Synthetic software fixture G; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"business\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 0,\n    \"summary\": \"Synthetic software fixture B; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 90,\n    \"summary\": \"Visa-free for tourism for up to 90 days within any 180-day period.\"\n  },\n  {\n    \"origin\": \"GBR\",\n    \"destination\": \"DEU\",\n    \"passport\": \"ordinary\",\n    \"purpose\": \"tourism\",\n    \"visaRequired\": true,\n    \"stayLimitDays\": 6,\n    \"summary\": \"Synthetic software fixture O; not travel advice.\"\n  },\n  {\n    \"origin\": \"IND\",\n    \"destination\": \"USA\",\n    \"passport\": \"diplomatic\",\n    \"purpose\": \"business\",\n    \"visaRequired\": false,\n    \"stayLimitDays\": 2,\n    \"summary\": \"Synthetic software fixture P; not travel advice.\"\n  }\n]\n",
+      "after": "[]\n",
+      "expected": "UNSOLVED",
+      "target": "visa-required-artifacts-and-table"
+    }
+  ]
+}

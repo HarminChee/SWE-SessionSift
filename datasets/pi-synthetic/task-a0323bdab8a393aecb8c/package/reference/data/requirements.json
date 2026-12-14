@@ -1,0 +1,74 @@
+[
+  {
+    "origin": "IND",
+    "destination": "USA",
+    "passport": "ordinary",
+    "purpose": "business",
+    "visaRequired": true,
+    "stayLimitDays": null,
+    "summary": "A visa is required before travel for business."
+  },
+  {
+    "origin": "IND",
+    "destination": "JPN",
+    "passport": "ordinary",
+    "purpose": "business",
+    "visaRequired": false,
+    "stayLimitDays": 7,
+    "summary": "Synthetic software fixture J; not travel advice."
+  },
+  {
+    "origin": "IND",
+    "destination": "DEU",
+    "passport": "diplomatic",
+    "purpose": "tourism",
+    "visaRequired": true,
+    "stayLimitDays": 3,
+    "summary": "Synthetic software fixture D; not travel advice."
+  },
+  {
+    "origin": "IND",
+    "destination": "GBR",
+    "passport": "ordinary",
+    "purpose": "tourism",
+    "visaRequired": true,
+    "stayLimitDays": 14,
+    "summary": "Synthetic software fixture G; not travel advice."
+  },
+  {
+    "origin": "IND",
+    "destination": "DEU",
+    "passport": "ordinary",
+    "purpose": "business",
+    "visaRequired": true,
+    "stayLimitDays": 0,
+    "summary": "Synthetic software fixture B; not travel advice."
+  },
+  {
+    "origin": "IND",
+    "destination": "DEU",
+    "passport": "ordinary",
+    "purpose": "tourism",
+    "visaRequired": false,
+    "stayLimitDays": 90,
+    "summary": "Visa-free for tourism for up to 90 days within any 180-day period."
+  },
+  {
+    "origin": "GBR",
+    "destination": "DEU",
+    "passport": "ordinary",
+    "purpose": "tourism",
+    "visaRequired": true,
+    "stayLimitDays": 6,
+    "summary": "Synthetic software fixture O; not travel advice."
+  },
+  {
+    "origin": "IND",
+    "destination": "USA",
+    "passport": "diplomatic",
+    "purpose": "business",
+    "visaRequired": false,
+    "stayLimitDays": 2,
+    "summary": "Synthetic software fixture P; not travel advice."
+  }
+]

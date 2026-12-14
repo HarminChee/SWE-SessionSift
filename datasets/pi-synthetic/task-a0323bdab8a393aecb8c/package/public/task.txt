@@ -1,0 +1,73 @@
+SYNTHETIC SOFTWARE EXERCISE — NOT VISA POLICY OR TRAVEL/LEGAL ADVICE
+
+The source user below is explicitly upstream-simulated, not independently verified
+as a human. All eight complete distinct user messages are supplied up front in
+first-occurrence order. Exact repeated occurrences are retained privately. This
+is a clarified new-construction task, not a replay of historical intermediate files.
+No source wording is replaced by a reference solution or generated summary.
+
+The requested data/requirements.json is a NEW output, not missing historical input.
+The two explicitly requested trip values and the India destination set below are
+synthetic source-user software requirements, not independently verified entry law.
+Any other rows are demonstration fixtures, not current legal facts. Corrections
+are scoped to the exact four selectors; do not globally rewrite Germany or USA
+rules. Unspecified rows, implementation structure and JSON formatting may vary.
+Consult official sources rather than relying on this exercise for travel decisions.
+
+Evaluation runs the actual node visa-cli.js interface with the submitted table and
+disclosed synthetic test tables. No delivered test file, private exported helper,
+fixed test count or batch-records test transport is required. JSON key order,
+indentation and additional metadata fields are not fixed. Successful output needs
+the sourced final newline; LF and CRLF are accepted. Usage errors use status 2;
+broken-table errors need a nonzero status, Error: prefix and no stdout. No complete
+unspecified error sentence or passport-type enumeration is imposed.
+
+Execution profile: the pinned offline Node runtime, no npm installation or npm
+dependency trees, no external NODE_PATH, and a read-only filesystem-permission
+view of each exact subject tree. Native child processes/addons are not available.
+The independent checker reads every submitted table row and uses a bounded sample
+of its lookups, plus an independent four-key synthetic matrix and malformed tables.
+It never substitutes submitted tests for its own assertions.
+
+--- Complete original initial request follows ---
+
+Could you make a small Node command-line thing that checks visa stuff using a country-and-reason table that comes with it? I’m not totally clear on the wording, but I need a lookup command and a list command, with output I can either read or use in something else, and it should work without any npm packages.
+
+Please make `visa-cli.js`, and also add a UTF-8 JSON array at `data/requirements.json`. Each rule should have `origin`, `destination`, `passport`, `purpose`, `visaRequired`, `stayLimitDays`, and `summary`.
+
+The lookup should work like this: `node visa-cli.js lookup --origin IND --destination DEU --passport ordinary --purpose tourism [--format json|text]`. JSON is the default, and it should give one object with those same fields.
+
+The list command should be `node visa-cli.js list --origin IND [--format json|text]`. For JSON, I want `{"origin":"IND","destinations":[...]}`, with the places in alphabetical order. For text, just put them all on one line separated by commas.
+
+For lookup text, the first line should be the details in this shape: `IND to DEU | passport=ordinary | purpose=tourism | visaRequired=false | stayLimitDays=90`, and the second line should be the summary. If there isn’t a stay limit, use `null`.
+
+Also make sure `--help` shows how to use it.
+
+--- Additional supplied source clarification 1 ---
+yeah, for Germany put `visaRequired: false` and `stayLimitDays: 90`, and the summary needs to be exactly `Visa-free for tourism for up to 90 days within any 180-day period.`
+
+the other passport one still seems off. it should say `Invalid passport` and exit with status 2, not act like the trip was fine but there just wasn’t a rule. also, can bad input never print anything to stdout? and all those usage errors, including missing, repeated, or not-known options, should use status 2 too.
+
+--- Additional supplied source clarification 2 ---
+so the Germany bit should only change for an Indian person using an ordinary passport going for tourism, not the other rows
+
+also every error has to start with `Error:`. and hmm, if the trip seems valid but there just isn’t a rule for it in the thing that comes with the program, that should still work? return the same normal lookup fields but with `visaRequired: null`, `stayLimitDays: null`, and this exact message: `No bundled rule matches this trip; check an official source before traveling.` listing somewhere with no rules should just give an empty destinations array and work too
+
+--- Additional supplied source clarification 3 ---
+right, the wording needs to be `Duplicate option --origin`; the error should also point to the lowercase option name, like `origin`, not with the dashes.
+
+also the India list is still showing extra places. it should be exactly `DEU, GBR, JPN, USA` in text, or exactly `["DEU", "GBR", "JPN", "USA"]` in the destinations part of JSON. and every successful command should end its output with a newline, with nothing going to stderr.
+
+--- Additional supplied source clarification 4 ---
+can you update the India ordinary passport business trip to the USA so `visaRequired: true`, `stayLimitDays: null`, and the summary is exactly `A visa is required before travel for business.`?
+
+also, the help thing should have this title exactly: `Visa requirement lookup CLI`.
+
+--- Additional supplied source clarification 5 ---
+yeah, can you put the whole lookup thing in the help exactly like this: `node visa-cli.js lookup --origin IND --destination DEU --passport ordinary --purpose tourism [--format json|text]`. maybe add the list and basic help commands too so the output actually makes sense without having to guess
+
+--- Additional supplied source clarification 6 ---
+one more thing, can you make it trim spaces around everything? country codes should come back uppercase, while passport types, purposes, and format names should be lowercase in the returned values. mixed case or messy spacing should still work instead of getting rejected
+
+--- Additional supplied source clarification 7 ---
+that sounds good. one last bit, please make sure the bundled JSON is actually a nonempty array and that every row gets checked when it loads. the visa value should be true or false, the stay limit should be null or a whole number, and the summary shouldn’t be blank. i don’t want it quietly using a broken table.
