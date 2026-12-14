@@ -1,0 +1,28 @@
+nested pi-tui files:
+node_modules/@earendil-works/pi-tui/package.json
+resolver:
+/Users/source-user/.local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-tui/package.json 0.84.4
+matching files:
+dist/modes/interactive/interactive-mode.d.ts
+dist/bundle/chunks/chunk-OMWWHBTG.js
+dist/modes/interactive/interactive-mode.js
+all packages named renderer:
+/Users/source-user/.local/lib/node_modules/pi-mcp-adapter/node_modules/@earendil-works/pi-tui
+/Users/source-user/.local/lib/node_modules/pi-mcp-adapter/tool-result-renderer.ts
+/Users/source-user/.local/lib/node_modules/prime-agent/node_modules/@earendil-works/pi-tui
+/Users/source-user/.local/lib/node_modules/prime-agent/docs/tui.md
+/Users/source-user/.local/lib/node_modules/prime-agent/examples/extensions/message-renderer.ts
+/Users/source-user/.local/lib/node_modules/prime-agent/examples/extensions/built-in-tool-renderer.ts
+/Users/source-user/.local/lib/node_modules/@earendil-works/pi-coding-agent/docs/tui.md
+/Users/source-user/.local/lib/node_modules/@earendil-works/pi-tui
+/Users/source-user/.local/lib/node_modules/@earendil-works/pi-tui/dist/tui.js.map
+/Users/source-user/.local/lib/node_modules/@earendil-works/pi-tui/dist/tui.d.ts.map
+/Users/source-user/.local/lib/node_modules/@earendil-works/pi-tui/dist/tui.d.ts
+/Users/source-user/.local/lib/node_modules/@earendil-works/pi-tui/dist/tui.js
+/Users/source-user/.local/lib/node_modules/pi-cursor-sdk/scripts/visual-tui-smoke-self-test.mjs
+/Users/source-user/.local/lib/node_modules/pi-cursor-sdk/scripts/visual-tui-smoke.mjs
+/Users/source-user/.local/lib/node_modules/pi-subagents/node_modules/@earendil-works/pi-tui
+/Users/source-user/.local/lib/node_modules/pi-subagents/src/tui
+/Users/source-user/.local/lib/node_modules/pi-web-access/node_modules/@earendil-works/pi-tui
+/Users/source-user/.local/lib/node_modules/docx/dist/patcher/run-renderer.d.ts
+/Users/source-user/.local/lib/node_modules/docx/dist/patcher/run-renderer.spec.d.ts

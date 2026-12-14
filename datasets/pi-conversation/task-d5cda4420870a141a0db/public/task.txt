@@ -1,0 +1,1 @@
+with the new pi tui renderer, I think we should be able to enable clickable events... is this the case?
