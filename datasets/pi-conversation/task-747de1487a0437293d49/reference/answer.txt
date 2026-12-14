@@ -1,0 +1,5 @@
+The defaults are walkSpeed = 3 and runSpeed = 4.2, so the running target is 1.4 times the walking target (40% faster). They are horizontal game-unit speeds per simulated second; acceleration moves velocity toward the target, so a newly started step does not instantly travel at that speed.
+
+The engine chooses the running target when input.run is true. To run right through the actual API, pass both direction and the flag on the steps where you want it, for example stepGame(state, { right: true, run: true }). Walking uses the direction with run false or omitted. Setting run alone is not a directional movement command.
+
+The supplied engine interface exposes boolean left/right/jump/run inputs; it does not define a keyboard shortcut. I would not tell you to hold Shift as if that mapping were shown here. A playable input wrapper must map its chosen key/button to the run flag.
