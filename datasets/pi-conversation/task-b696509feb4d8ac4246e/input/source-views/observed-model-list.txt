@@ -1,0 +1,2 @@
+provider   model           context  max-out  thinking  images
+anthropic  claude-fable-5  1M       128K     yes       yes   
