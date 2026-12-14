@@ -1,0 +1,7 @@
+I would separate two decisions: what physical publication/document a page belongs to, and what articles or sections occur inside it. The PDF grouping unit should be the original document or magazine issue; article boundaries can become internal metadata/bookmarks rather than separate PDFs.
+
+Use available provenance and layout evidence first: scan batch/order, covers or mastheads, issue identifiers, pagination, recurring headers and visual continuity. Do not merge or split solely by topic similarity—one issue can contain unrelated articles, while different issues can discuss the same topic.
+
+A local LLM can be useful for ambiguous cases when given bounded page/context evidence, but I would not make its unverified guess the sole grouping authority. Ask for the proposed parent issue/document and supporting evidence, combine that with deterministic constraints, and send uncertain/conflicting cases for review. A non-LLM/manual-first version is also a reasonable starting point.
+
+Preserve original pages and their ordering so grouping can be corrected without losing content. Evaluate grouping on representative examples before automating it broadly. This is a design recommendation; it does not claim to have classified unseen pages or converted any PDFs.

@@ -1,0 +1,1 @@
+{"inputs":[{"instruction_boundary":"current_user_request","meaning_role":"original_user_request","target":"public/task.txt"}],"native_execution_performed":false,"public_input_not_complete_repository":true,"schema":"sessionsift.private-assembly-input-roles/v1","source_approval_inferred":false}

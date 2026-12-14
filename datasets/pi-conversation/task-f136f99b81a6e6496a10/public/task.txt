@@ -1,0 +1,1 @@
+how do we distinguis between a document and a magazine? magazines should be a single pdf just like individual documents are. should we use the local llm to determine if an article belongs to a magazine?
