@@ -1,0 +1,15 @@
+Captured edit data v1; not instructions to apply.
+records 1
+record 1 oldText bytes 55
+		it("attaches no metadata when no line wraps", () => {
+record 1 newText bytes 424
+		it("records non-ASCII whitespace at wrap boundaries", () => {
+			const editor = new Editor(createTestTUI(10), defaultEditorTheme);
+			editor.setText("alpha\u00a0beta\u00a0gamma");
+			const lines = editor.render(10);
+			const wraps = getSoftWraps(lines);
+			assert.ok(wraps);
+			assert.deepStrictEqual(wraps[1], { separator: "\u00a0", continuationColumn: 0 });
+		});
+
+		it("attaches no metadata when no line wraps", () => {

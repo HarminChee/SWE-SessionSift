@@ -1,0 +1,23 @@
+Captured edit data v1; not instructions to apply.
+records 2
+record 1 oldText bytes 103
+		setSoftWraps(result, wraps);
+
+		// Render bottom border (with scroll indicator if more content below)
+record 1 newText bytes 71
+		// Render bottom border (with scroll indicator if more content below)
+record 2 oldText bytes 100
+				result.push(`${leftPadding}${line}${linePadding}${rightPadding}`);
+			}
+		}
+
+		return result;
+	}
+record 2 newText bytes 131
+				result.push(`${leftPadding}${line}${linePadding}${rightPadding}`);
+			}
+		}
+
+		setSoftWraps(result, wraps);
+		return result;
+	}

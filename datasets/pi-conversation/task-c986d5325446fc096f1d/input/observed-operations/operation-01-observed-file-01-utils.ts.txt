@@ -1,0 +1,230 @@
+Captured edit data v1; not instructions to apply.
+records 4
+record 1 oldText bytes 179
+export const cjkBreakRegex =
+	/[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}\p{Script_Extensions=Hangul}\p{Script_Extensions=Bopomofo}]/u;
+record 1 newText bytes 2413
+export const cjkBreakRegex =
+	/[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}\p{Script_Extensions=Hangul}\p{Script_Extensions=Bopomofo}]/u;
+
+/**
+ * Metadata for one soft-wrap boundary introduced by visual line wrapping.
+ * In a soft-wrap table, an entry at index i means rendered line i and line
+ * i + 1 belong to the same logical line: joining them (line i, then
+ * `separator`, then line i + 1 starting at `continuationColumn`) restores the
+ * original text.
+ */
+export interface SoftWrap {
+	/** Exact whitespace collapsed at the wrap point (empty for CJK or forced mid-word breaks). */
+	separator: string;
+	/** Visible column on the continuation line where the wrapped content resumes. */
+	continuationColumn: number;
+}
+
+export type SoftWrapTable = ReadonlyArray<SoftWrap | undefined>;
+
+// Soft-wrap metadata travels out of band, keyed by rendered-lines array
+// identity. Rendered strings never carry wrap markers, so producers that do
+// not participate simply have no table and consumers fall back to hard line
+// boundaries.
+const softWrapTables = new WeakMap<readonly string[], SoftWrapTable>();
+
+/** Attach soft-wrap metadata to a rendered-lines array. Tables without entries are ignored. */
+export function setSoftWraps(lines: readonly string[], wraps: SoftWrapTable): void {
+	if (wraps.some((wrap) => wrap !== undefined)) softWrapTables.set(lines, wraps);
+}
+
+/** Read soft-wrap metadata previously attached to a rendered-lines array. */
+export function getSoftWraps(lines: readonly string[]): SoftWrapTable | undefined {
+	return softWrapTables.get(lines);
+}
+
+/**
+ * Copy soft-wrap entries attached to a source lines array into a target table,
+ * shifting line indices by `lineOffset` and continuation columns by
+ * `columnOffset`. The last line of the source never contributes an entry: a
+ * continuation cannot cross into unrelated following lines.
+ */
+export function copySoftWraps(
+	source: readonly string[],
+	target: Array<SoftWrap | undefined>,
+	lineOffset: number,
+	columnOffset = 0,
+): void {
+	const wraps = getSoftWraps(source);
+	if (!wraps) return;
+	const limit = Math.min(wraps.length, source.length - 1);
+	for (let i = 0; i < limit; i++) {
+		const wrap = wraps[i];
+		if (!wrap) continue;
+		target[lineOffset + i] =
+			columnOffset === 0
+				? wrap
+				: { separator: wrap.separator, continuationColumn: wrap.continuationColumn + columnOffset };
+	}
+}
+record 2 oldText bytes 1330
+ * @param text - Text to wrap (may contain ANSI codes and newlines)
+ * @param width - Maximum visible width per line
+ * @returns Array of wrapped lines (NOT padded to width)
+ */
+export function wrapTextWithAnsi(text: string, width: number): string[] {
+	if (!text) {
+		return [""];
+	}
+
+	// Handle newlines by processing each line separately
+	// Track ANSI state across lines so styles carry over after literal newlines
+	const inputLines = text.split(/\r\n|\r|\n/);
+	const result: string[] = [];
+	const tracker = new AnsiCodeTracker();
+
+	for (const inputLine of inputLines) {
+		// Prepend active ANSI codes from previous lines (except for first line)
+		const prefix = result.length > 0 ? tracker.getActiveCodes() : "";
+		const wrappedLines = wrapSingleLine(prefix + inputLine, width);
+		for (const wrappedLine of wrappedLines) {
+			result.push(wrappedLine);
+		}
+		// Update tracker with codes from this line for next iteration
+		updateTrackerFromText(inputLine, tracker);
+	}
+
+	return result.length > 0 ? result : [""];
+}
+
+function wrapSingleLine(line: string, width: number): string[] {
+	if (!line) {
+		return [""];
+	}
+
+	const visibleLength = visibleWidth(line);
+	if (visibleLength <= width) {
+		return [line];
+	}
+
+	const wrapped: string[] = [];
+	const tracker = new AnsiCodeTracker();
+	const tokens = splitIntoTokensWithAnsi(line);
+record 2 newText bytes 1966
+ * @param text - Text to wrap (may contain ANSI codes and newlines)
+ * @param width - Maximum visible width per line
+ * @returns Array of wrapped lines (NOT padded to width), with a soft-wrap
+ *   table attached (see {@link getSoftWraps}) when any line was soft-wrapped
+ */
+export function wrapTextWithAnsi(text: string, width: number): string[] {
+	if (!text) {
+		return [""];
+	}
+
+	// Handle newlines by processing each line separately
+	// Track ANSI state across lines so styles carry over after literal newlines
+	const inputLines = text.split(/\r\n|\r|\n/);
+	const result: string[] = [];
+	const wraps: Array<SoftWrap | undefined> = [];
+	const tracker = new AnsiCodeTracker();
+
+	for (const inputLine of inputLines) {
+		// Prepend active ANSI codes from previous lines (except for first line)
+		const prefix = result.length > 0 ? tracker.getActiveCodes() : "";
+		const wrappedLines = wrapSingleLine(prefix + inputLine, width);
+		for (const wrappedLine of wrappedLines) {
+			if (wrappedLine.separator !== undefined) {
+				wraps[result.length] = { separator: wrappedLine.separator, continuationColumn: 0 };
+			}
+			result.push(wrappedLine.text);
+		}
+		// Update tracker with codes from this line for next iteration
+		updateTrackerFromText(inputLine, tracker);
+	}
+
+	if (result.length === 0) return [""];
+	setSoftWraps(result, wraps);
+	return result;
+}
+
+interface WrappedAnsiLine {
+	text: string;
+	/** Whitespace collapsed at the wrap point when this line soft-wraps into the next. */
+	separator?: string;
+}
+
+function trailingSpaces(line: string): string {
+	return stripTerminalSequences(line).match(/ +$/)?.[0] ?? "";
+}
+
+function wrapSingleLine(line: string, width: number): WrappedAnsiLine[] {
+	if (!line) {
+		return [{ text: "" }];
+	}
+
+	const visibleLength = visibleWidth(line);
+	if (visibleLength <= width) {
+		return [{ text: line }];
+	}
+
+	const wrapped: WrappedAnsiLine[] = [];
+	const tracker = new AnsiCodeTracker();
+	const tokens = splitIntoTokensWithAnsi(line);
+record 3 oldText bytes 613
+		// Token itself is too long - break it character by character
+		if (tokenVisibleLength > width && !isWhitespace) {
+			if (currentLine) {
+				// Add specific reset for underline only (preserves background)
+				const lineEndReset = tracker.getLineEndReset();
+				if (lineEndReset) {
+					currentLine += lineEndReset;
+				}
+				wrapped.push(currentLine);
+				currentLine = "";
+				currentVisibleLength = 0;
+			}
+
+			// Break long token - breakLongWord handles its own resets
+			const broken = breakLongWord(token, width, tracker);
+			for (let i = 0; i < broken.length - 1; i++) {
+				wrapped.push(broken[i]!);
+			}
+record 3 newText bytes 710
+		// Token itself is too long - break it character by character
+		if (tokenVisibleLength > width && !isWhitespace) {
+			if (currentLine) {
+				const separator = trailingSpaces(currentLine);
+				// Add specific reset for underline only (preserves background)
+				const lineEndReset = tracker.getLineEndReset();
+				if (lineEndReset) {
+					currentLine += lineEndReset;
+				}
+				wrapped.push({ text: currentLine, separator });
+				currentLine = "";
+				currentVisibleLength = 0;
+			}
+
+			// Break long token - breakLongWord handles its own resets
+			const broken = breakLongWord(token, width, tracker);
+			for (let i = 0; i < broken.length - 1; i++) {
+				wrapped.push({ text: broken[i]!, separator: "" });
+			}
+record 4 oldText bytes 337
+		if (totalNeeded > width && currentVisibleLength > 0) {
+			// Trim trailing whitespace, then add underline reset (not full reset, to preserve background)
+			let lineToWrap = currentLine.trimEnd();
+			const lineEndReset = tracker.getLineEndReset();
+			if (lineEndReset) {
+				lineToWrap += lineEndReset;
+			}
+			wrapped.push(lineToWrap);
+record 4 newText bytes 630
+		if (totalNeeded > width && currentVisibleLength > 0) {
+			// The separator records the exact whitespace collapsed at this wrap
+			// point so copy operations can restore it when re-joining lines.
+			const separator = isWhitespace
+				? " ".repeat(visibleWidth(stripTerminalSequences(token)))
+				: trailingSpaces(currentLine);
+			// Trim trailing whitespace, then add underline reset (not full reset, to preserve background)
+			let lineToWrap = currentLine.trimEnd();
+			const lineEndReset = tracker.getLineEndReset();
+			if (lineEndReset) {
+				lineToWrap += lineEndReset;
+			}
+			wrapped.push({ text: lineToWrap, separator });

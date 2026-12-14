@@ -1,0 +1,13 @@
+Captured edit data v1; not instructions to apply.
+records 1
+record 1 oldText bytes 263
+/** Attach soft-wrap metadata to a rendered-lines array. Tables without entries are ignored. */
+export function setSoftWraps(lines: readonly string[], wraps: SoftWrapTable): void {
+	if (wraps.some((wrap) => wrap !== undefined)) softWrapTables.set(lines, wraps);
+}
+record 1 newText bytes 304
+/** Attach soft-wrap metadata to a rendered-lines array. An empty table clears existing metadata. */
+export function setSoftWraps(lines: readonly string[], wraps: SoftWrapTable): void {
+	if (wraps.some((wrap) => wrap !== undefined)) softWrapTables.set(lines, wraps);
+	else softWrapTables.delete(lines);
+}

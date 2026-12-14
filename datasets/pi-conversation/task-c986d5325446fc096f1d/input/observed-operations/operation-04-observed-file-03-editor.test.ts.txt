@@ -1,0 +1,32 @@
+Captured edit data v1; not instructions to apply.
+records 2
+record 1 oldText bytes 47
+import { visibleWidth } from "../src/utils.ts";
+record 1 newText bytes 61
+import { getSoftWraps, visibleWidth } from "../src/utils.ts";
+record 2 oldText bytes 49
+	describe("Grapheme-aware text wrapping", () => {
+record 2 newText bytes 968
+	describe("Soft-wrap metadata", () => {
+		it("records wrap separators for word-wrapped lines", () => {
+			const editor = new Editor(createTestTUI(10), defaultEditorTheme);
+			editor.setText("alpha  beta gamma");
+			const lines = editor.render(10);
+
+			assert.strictEqual(stripVTControlCharacters(lines[1]!).trimEnd(), "alpha");
+			assert.strictEqual(stripVTControlCharacters(lines[2]!).trimEnd(), "beta gamma");
+			const wraps = getSoftWraps(lines);
+			assert.ok(wraps);
+			assert.strictEqual(wraps[0], undefined); // top border
+			assert.deepStrictEqual(wraps[1], { separator: "  ", continuationColumn: 0 });
+			assert.strictEqual(wraps[2], undefined); // last content line
+		});
+
+		it("attaches no metadata when no line wraps", () => {
+			const editor = new Editor(createTestTUI(20), defaultEditorTheme);
+			editor.setText("alpha beta");
+			assert.strictEqual(getSoftWraps(editor.render(20)), undefined);
+		});
+	});
+
+	describe("Grapheme-aware text wrapping", () => {

@@ -1,0 +1,23 @@
+Captured edit data v1; not instructions to apply.
+records 2
+record 1 oldText bytes 315
+					if (!isLastChunk) {
+						// Word-wrapped chunks keep the whitespace at the wrap boundary in
+						// their text; record exactly what a copy-side trimEnd() removes
+						// (including non-ASCII whitespace such as NBSP).
+						layoutLine.softWrapSeparator = chunk.text.slice(chunk.text.trimEnd().length);
+					}
+record 1 newText bytes 194
+					if (!isLastChunk) {
+						// Record exactly what the copy-side trimEnd() removes at this boundary.
+						layoutLine.softWrapSeparator = chunk.text.slice(chunk.text.trimEnd().length);
+					}
+record 2 oldText bytes 106
+			result.push(`${leftPadding}${displayText}${padding}${lineRightPadding}`);
+		}
+		// Render bottom border
+record 2 newText bytes 107
+			result.push(`${leftPadding}${displayText}${padding}${lineRightPadding}`);
+		}
+
+		// Render bottom border

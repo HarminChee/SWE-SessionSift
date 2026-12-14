@@ -1,0 +1,15 @@
+Captured edit data v1; not instructions to apply.
+records 1
+record 1 oldText bytes 250
+					if (!isLastChunk) {
+						// Word-wrapped chunks keep the whitespace at the wrap boundary in
+						// their text; record it so copy can restore the original spacing.
+						layoutLine.softWrapSeparator = chunk.text.match(/ +$/)?.[0] ?? "";
+					}
+record 1 newText bytes 315
+					if (!isLastChunk) {
+						// Word-wrapped chunks keep the whitespace at the wrap boundary in
+						// their text; record exactly what a copy-side trimEnd() removes
+						// (including non-ASCII whitespace such as NBSP).
+						layoutLine.softWrapSeparator = chunk.text.slice(chunk.text.trimEnd().length);
+					}

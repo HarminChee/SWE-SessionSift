@@ -1,0 +1,54 @@
+Captured edit data v1; not instructions to apply.
+records 4
+record 1 oldText bytes 111
+function trailingSpaces(line: string): string {
+	return stripTerminalSequences(line).match(/ +$/)?.[0] ?? "";
+}
+record 1 newText bytes 197
+/** The exact trailing whitespace (including non-ASCII, e.g. NBSP) that trimEnd() removes. */
+function trimmedTrailingWhitespace(line: string): string {
+	return line.slice(line.trimEnd().length);
+}
+record 2 oldText bytes 308
+			if (currentLine) {
+				const separator = trailingSpaces(currentLine);
+				// Add specific reset for underline only (preserves background)
+				const lineEndReset = tracker.getLineEndReset();
+				if (lineEndReset) {
+					currentLine += lineEndReset;
+				}
+				wrapped.push({ text: currentLine, separator });
+record 2 newText bytes 361
+			if (currentLine) {
+				const separator = trimmedTrailingWhitespace(currentLine);
+				let lineToWrap = currentLine.trimEnd();
+				// Add specific reset for underline only (preserves background)
+				const lineEndReset = tracker.getLineEndReset();
+				if (lineEndReset) {
+					lineToWrap += lineEndReset;
+				}
+				wrapped.push({ text: lineToWrap, separator });
+record 3 oldText bytes 271
+			// The separator records the exact whitespace collapsed at this wrap
+			// point so copy operations can restore it when re-joining lines.
+			const separator = isWhitespace
+				? " ".repeat(visibleWidth(stripTerminalSequences(token)))
+				: trailingSpaces(currentLine);
+record 3 newText bytes 321
+			// The separator records the exact whitespace collapsed at this wrap
+			// point (trimmed line tail plus the collapsed whitespace token) so
+			// copy operations can restore it when re-joining lines.
+			const separator =
+				trimmedTrailingWhitespace(currentLine) + (isWhitespace ? stripTerminalSequences(token) : "");
+record 4 oldText bytes 186
+	// Trailing whitespace can cause lines to exceed the requested width
+	const trimmed = wrapped.map((line): WrappedAnsiLine => ({ text: line.text.trimEnd(), separator: line.separator }));
+record 4 newText bytes 435
+	// Trailing whitespace can cause lines to exceed the requested width.
+	// Whatever this trim removes (e.g. an NBSP at a forced break boundary) is
+	// folded into the separator so re-joining stays lossless.
+	const trimmed = wrapped.map((line): WrappedAnsiLine => {
+		const text = line.text.trimEnd();
+		if (line.separator === undefined) return { text };
+		return { text, separator: line.text.slice(text.length) + line.separator };
+	});

@@ -1,0 +1,24 @@
+Captured edit data v1; not instructions to apply.
+records 1
+record 1 oldText bytes 435
+	// Trailing whitespace can cause lines to exceed the requested width.
+	// Whatever this trim removes (e.g. an NBSP at a forced break boundary) is
+	// folded into the separator so re-joining stays lossless.
+	const trimmed = wrapped.map((line): WrappedAnsiLine => {
+		const text = line.text.trimEnd();
+		if (line.separator === undefined) return { text };
+		return { text, separator: line.text.slice(text.length) + line.separator };
+	});
+record 1 newText bytes 741
+	// Trailing whitespace can cause lines to exceed the requested width.
+	// Whatever gets trimmed away (e.g. an NBSP at a forced break boundary) is
+	// folded into the separator so re-joining stays lossless. Clipboard copy
+	// strips ANSI before trimming, so whitespace shielded by trailing ANSI
+	// codes is lost there too; measure the tail on the stripped text, which
+	// covers both the shielded whitespace and whatever trimEnd() removes here.
+	const trimmed = wrapped.map((line): WrappedAnsiLine => {
+		const text = line.text.trimEnd();
+		if (line.separator === undefined) return { text };
+		const stripped = stripTerminalSequences(line.text);
+		return { text, separator: stripped.slice(stripped.trimEnd().length) + line.separator };
+	});

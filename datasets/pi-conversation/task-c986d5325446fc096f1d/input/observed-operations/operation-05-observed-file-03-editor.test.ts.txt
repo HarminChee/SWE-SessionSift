@@ -1,0 +1,20 @@
+Captured edit data v1; not instructions to apply.
+records 1
+record 1 oldText bytes 425
+			assert.strictEqual(stripVTControlCharacters(lines[1]!).trimEnd(), "alpha");
+			assert.strictEqual(stripVTControlCharacters(lines[2]!).trimEnd(), "beta gamma");
+			const wraps = getSoftWraps(lines);
+			assert.ok(wraps);
+			assert.strictEqual(wraps[0], undefined); // top border
+			assert.deepStrictEqual(wraps[1], { separator: "  ", continuationColumn: 0 });
+			assert.strictEqual(wraps[2], undefined); // last content line
+record 1 newText bytes 603
+			assert.strictEqual(stripVTControlCharacters(lines[1]!).trimEnd(), "alpha");
+			assert.strictEqual(stripVTControlCharacters(lines[2]!).trimEnd(), "beta");
+			assert.strictEqual(stripVTControlCharacters(lines[3]!).replaceAll("\u2588", "").trimEnd(), "gamma");
+			const wraps = getSoftWraps(lines);
+			assert.ok(wraps);
+			assert.strictEqual(wraps[0], undefined); // top border
+			assert.deepStrictEqual(wraps[1], { separator: "  ", continuationColumn: 0 });
+			assert.deepStrictEqual(wraps[2], { separator: " ", continuationColumn: 0 });
+			assert.strictEqual(wraps[3], undefined); // last content line

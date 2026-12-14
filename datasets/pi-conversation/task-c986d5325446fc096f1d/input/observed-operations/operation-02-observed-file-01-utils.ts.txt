@@ -1,0 +1,25 @@
+Captured edit data v1; not instructions to apply.
+records 1
+record 1 oldText bytes 237
+		// No reset at end of final line - let caller handle it
+		wrapped.push(currentLine);
+	}
+
+	// Trailing whitespace can cause lines to exceed the requested width
+	return wrapped.length > 0 ? wrapped.map((line) => line.trimEnd()) : [""];
+}
+record 1 newText bytes 564
+		// No reset at end of final line - let caller handle it
+		wrapped.push({ text: currentLine });
+	}
+
+	if (wrapped.length === 0) {
+		return [{ text: "" }];
+	}
+	// Trailing whitespace can cause lines to exceed the requested width
+	const trimmed = wrapped.map((line): WrappedAnsiLine => ({ text: line.text.trimEnd(), separator: line.separator }));
+	// The last visual line of a logical line never continues into following
+	// content, even when the logical line ended in wrapped-away whitespace.
+	trimmed[trimmed.length - 1]!.separator = undefined;
+	return trimmed;
+}

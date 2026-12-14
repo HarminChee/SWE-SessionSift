@@ -1,0 +1,36 @@
+Captured edit data v1; not instructions to apply.
+records 4
+record 1 oldText bytes 241
+// Soft-wrap metadata travels out of band, keyed by rendered-lines array
+// identity. Rendered strings never carry wrap markers, so producers that do
+// not participate simply have no table and consumers fall back to hard line
+// boundaries.
+record 1 newText bytes 143
+// Soft-wrap metadata travels out of band, keyed by rendered-lines array
+// identity; arrays without a table keep hard line boundaries on copy.
+record 2 oldText bytes 156
+		target[lineOffset + i] =
+			columnOffset === 0
+				? wrap
+				: { separator: wrap.separator, continuationColumn: wrap.continuationColumn + columnOffset };
+record 2 newText bytes 117
+		target[lineOffset + i] = { separator: wrap.separator, continuationColumn: wrap.continuationColumn + columnOffset };
+record 3 oldText bytes 223
+			// The separator records the exact whitespace collapsed at this wrap
+			// point (trimmed line tail plus the collapsed whitespace token) so
+			// copy operations can restore it when re-joining lines.
+			const separator =
+record 3 newText bytes 85
+			// The trimmed line tail plus the collapsed whitespace token.
+			const separator =
+record 4 oldText bytes 445
+	// Trailing whitespace can cause lines to exceed the requested width.
+	// Whatever gets trimmed away (e.g. an NBSP at a forced break boundary) is
+	// folded into the separator so re-joining stays lossless. Clipboard copy
+	// strips ANSI before trimming, so whitespace shielded by trailing ANSI
+	// codes is lost there too; measure the tail on the stripped text, which
+	// covers both the shielded whitespace and whatever trimEnd() removes here.
+record 4 newText bytes 230
+	// Trailing whitespace can cause lines to exceed the requested width. Copy
+	// strips ANSI before trimming, so fold everything a strip-then-trim loses
+	// (including whitespace shielded by trailing ANSI codes) into the separator.

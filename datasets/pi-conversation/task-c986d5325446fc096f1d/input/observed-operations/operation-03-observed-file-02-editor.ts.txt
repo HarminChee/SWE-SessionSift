@@ -1,0 +1,93 @@
+Captured edit data v1; not instructions to apply.
+records 5
+record 1 oldText bytes 138
+import {
+	cjkBreakRegex,
+	getGraphemeSegmenter,
+	getWordSegmenter,
+	isWhitespaceChar,
+	sliceByColumn,
+	visibleWidth,
+} from "../utils.ts";
+record 1 newText bytes 198
+import {
+	cjkBreakRegex,
+	getGraphemeSegmenter,
+	getWordSegmenter,
+	isWhitespaceChar,
+	setSoftWraps,
+	sliceByColumn,
+	visibleWidth,
+} from "../utils.ts";
+import type { SoftWrap } from "../utils.ts";
+record 2 oldText bytes 81
+interface LayoutLine {
+	text: string;
+	hasCursor: boolean;
+	cursorPos?: number;
+}
+record 2 newText bytes 205
+interface LayoutLine {
+	text: string;
+	hasCursor: boolean;
+	cursorPos?: number;
+	/** Whitespace collapsed at the wrap point when this visual line soft-wraps into the next. */
+	softWrapSeparator?: string;
+}
+record 3 oldText bytes 80
+		for (const layoutLine of visibleLines) {
+			let displayText = layoutLine.text;
+record 3 newText bytes 155
+		const wraps: Array<SoftWrap | undefined> = [];
+		for (const [visibleIndex, layoutLine] of visibleLines.entries()) {
+			let displayText = layoutLine.text;
+record 4 oldText bytes 159
+			// Render the line (no side borders, just horizontal lines above and below)
+			result.push(`${leftPadding}${displayText}${padding}${lineRightPadding}`);
+		}
+record 4 newText bytes 466
+			// Render the line (no side borders, just horizontal lines above and below)
+			// A soft wrap only joins to the next row when it is visible below us.
+			if (layoutLine.softWrapSeparator !== undefined && visibleIndex + 1 < visibleLines.length) {
+				wraps[result.length] = { separator: layoutLine.softWrapSeparator, continuationColumn: paddingX };
+			}
+			result.push(`${leftPadding}${displayText}${padding}${lineRightPadding}`);
+		}
+		setSoftWraps(result, wraps);
+record 5 oldText bytes 296
+					if (hasCursorInChunk) {
+						layoutLines.push({
+							text: chunk.text,
+							hasCursor: true,
+							cursorPos: adjustedCursorPos,
+						});
+					} else {
+						layoutLines.push({
+							text: chunk.text,
+							hasCursor: false,
+						});
+					}
+				}
+			}
+		}
+
+		return layoutLines;
+	}
+record 5 newText bytes 500
+					const layoutLine: LayoutLine = {
+						text: chunk.text,
+						hasCursor: hasCursorInChunk,
+					};
+					if (hasCursorInChunk) layoutLine.cursorPos = adjustedCursorPos;
+					if (!isLastChunk) {
+						// Word-wrapped chunks keep the whitespace at the wrap boundary in
+						// their text; record it so copy can restore the original spacing.
+						layoutLine.softWrapSeparator = chunk.text.match(/ +$/)?.[0] ?? "";
+					}
+					layoutLines.push(layoutLine);
+				}
+			}
+		}
+
+		return layoutLines;
+	}

@@ -1,0 +1,10 @@
+One fact that changes the calculus: fullscreen already has a lossless copy path — `app.message.copy` (ctrl+x) copies the focused message from source text, no re-join needed. So mouse-selection copy is only broken for *partial* selections and non-message chrome, which shrinks the payoff of the whole metadata effort.
+
+Given that, my honest recommendation:
+
+- **Land PR 1 only** (the non-ASCII trailing-whitespace wrapping bug — real rendering defect, ~60 lines, stands on its own).
+- **Park everything else.** Keep this branch as a reference. If partial-selection copy pain actually recurs, revisit PR 2 scoped to the chat scroll path; otherwise it never needs to exist.
+
+That satisfies "not doing that diff just for this purpose" — nothing lands on speculation, and the one thing that lands is a bug fix regardless.
+
+What's the "hm" about — the plan shape, or doubting the objective is worth it at all?
