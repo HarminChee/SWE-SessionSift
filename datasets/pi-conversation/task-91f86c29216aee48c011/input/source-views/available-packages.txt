@@ -1,0 +1,7 @@
+agent
+ai
+coding-agent
+mom
+pods
+tui
+web-ui
