@@ -45,6 +45,8 @@ attribution. The curator selects a goal and justifies the release schedule.
 
 ## 2. Recover a draft
 
+Use [recover](recovery.md) for automated construction or `prepare` for a reviewed proposal.
+
 Input envelope: `{"session": SESSION, "proposal": PROPOSAL, "evidence": [...]}`.
 Inspect field names and allowed values with `swe-sessionsift contract`.
 
@@ -74,8 +76,8 @@ source byte hash is separately bound. Every selected request must have a
 requirement. Every requirement and every acceptance claim must appear in at least one criterion.
 
 For `single_turn`, all selected requests are released together, with explicit
-advance-safe reasons for later requests. For `multi_turn`, each next request
-and its new files are withheld until the preceding submission is captured.
+advance-safe reasons for later requests. For `multi_turn`, optional `interaction.policy` controls
+[conditional releases](recovery.md#conditional-release). Without a policy each reply advances one step.
 No freeform rewritten Query replaces the original request text in this profile.
 Anonymization must happen in a separately reviewed source projection first.
 
@@ -204,8 +206,8 @@ Built-in evaluators:
   runtime failures remain distinct. This observed-call profile is not a proof
   of arbitrary Python program correctness or of every possible adversarial behavior.
 - `builtin/two-judges-v1`: provided through a configured Python evaluator
-  factory. Two pinned roles cite independent source and actual submission lines.
-  Positive content claims cannot borrow their citations from GT.
+  factory. Each role receives one atomic claim at a time. Both positive and
+  negative decisions require [authorized citations](extensions.md#two-model-judges).
 
 Model Judge calls require a durable role ledger. Each response is written before
 semantic validation. Captured roles replay their original response; failed or

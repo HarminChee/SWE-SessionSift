@@ -274,19 +274,129 @@ def validate_judgment(value: Record, context: Record) -> Record:
         if content["encoding"] == "utf-8":
             answer_sources["file:" + name] = {"text": content["content"]}
     for row in criteria.values():
-        fields(row, ("decision", "reason", "evidence", "submission"))
+        fields(row, ("decision", "reason", "evidence", "submission"), ("omitted_claim",))
         require(row["decision"] in DECISIONS, "Invalid Judge decision")
         text(row["reason"])
         for ref in array(row["evidence"], empty=True):
             citation(ref, context["sources"])
+            if "claims" in context:
+                require(
+                    any(
+                        ref["source"] == allowed["source"]
+                        and allowed["start"] <= ref["start"] <= ref["end"] <= allowed["end"]
+                        for allowed in context["claims"][0]["citations"]
+                    ),
+                    "Evidence outside authorized claim lines",
+                )
         for ref in array(row["submission"], empty=True):
             citation(ref, answer_sources)
+        if "omitted_claim" in row:
+            require(
+                row["decision"] == "violated"
+                and not row["submission"]
+                and bool(context.get("claims"))
+                and row["omitted_claim"] == context["claims"][0]["id"],
+                "An omission must name the missing atomic claim",
+            )
+        if row["decision"] == "violated":
+            require(
+                bool(row["evidence"]) and (bool(row["submission"]) or "omitted_claim" in row),
+                "A negative judgment needs evidence and a contradiction or explicit omission",
+            )
         if row["decision"] == "satisfied":
             require(
                 bool(row["evidence"]) and bool(row["submission"]),
                 "A positive content judgment needs both source and actual-submission citations",
             )
     return value
+
+
+def judge_packets(context: Record) -> list[Record]:
+    """Materialize one independent, evidence-limited input per criterion and claim."""
+    if "claims" not in context:
+        # Low-level callers can supply an already isolated, single-criterion input.
+        require(len(context["criterion_ids"]) == 1, "Unscoped Judge input")
+        return [{"evaluation_id": context["input_id"], **context}]
+    claims = {item["id"]: item for item in context["claims"]}
+    packets = []
+    for criterion in context["criteria"]:
+        key = criterion["id"]
+        for claim_id in criterion["claim_ids"]:
+            claim = claims[claim_id]
+            sources = {}
+            for ref in claim["citations"]:
+                name = ref["source"]
+                lines = context["sources"][name]["text"].splitlines()
+                # Keep source line numbers stable while withholding unrelated lines and metadata.
+                view = sources.setdefault(name, [""] * len(lines))
+                start, end = ref["start"] - 1, ref["end"]
+                view[start:end] = lines[start:end]
+            config = {}
+            checks = context["config"].get("checks", {})
+            if key in checks:
+                config["checks"] = {key: checks[key]}
+            options = context["config"].get("alternatives", {})
+            if claim_id in options:
+                config["alternatives"] = {
+                    claim_id: [text(item) for item in array(options[claim_id])]
+                }
+            packet = {
+                "evaluation_id": context["evaluation_id"] + ":claim:" + digest([key, claim_id]),
+                "criterion_ids": [key],
+                "criteria": [{**criterion, "claim_ids": [claim_id]}],
+                "claims": [claim],
+                "sources": {k: {"text": "\n".join(v)} for k, v in sources.items()},
+                "submission": context["submission"],
+                "config": config,
+            }
+            packet["input_id"] = digest([context["input_id"], packet])
+            packets.append(packet)
+    return packets
+
+
+def judge_context(body: Record, submission: Record, input_id: str, evaluation_id: str) -> Record:
+    # Exclude initial artifacts, tool output and the rest of the task from model requests.
+    baseline = initial_files(body)
+    submitted_files = {k: v for k, v in submission["files"].items() if v != baseline.get(k)}
+    return {
+        "input_id": input_id,
+        "evaluation_id": evaluation_id,
+        "criteria": body["criteria"],
+        "claims": body["claims"],
+        "sources": body["sources"],
+        "submission": {"answer": submission["answer"], "files": submitted_files},
+        "config": body["evaluator"]["config"],
+    }
+
+
+def combine_judgments(packets: list[Record], recorded: Record, versions: Record) -> Record:
+    require(set(recorded) == {p["evaluation_id"] for p in packets}, "Incomplete Judge calls")
+    decisions: dict[str, list[str]] = {}
+    for packet in packets:
+        panel = obj(recorded[packet["evaluation_id"]])
+        require(set(panel) == set(versions) and len(panel) == 2, "Judge panel binding changed")
+        key = packet["criterion_ids"][0]
+        choices = {
+            validate_judgment(value, packet)["criteria"][key]["decision"]
+            for value in panel.values()
+        }
+        decisions.setdefault(key, []).append(
+            choices.pop() if len(choices) == 1 else "not_decidable"
+        )
+    criteria = {}
+    for key, values in decisions.items():
+        verdict = (
+            "violated"
+            if "violated" in values
+            else "not_decidable"
+            if "not_decidable" in values
+            else "satisfied"
+        )
+        criteria[key] = {
+            "decision": verdict,
+            "reason": "Two independent verdicts per mandatory claim",
+        }
+    return criteria
 
 
 class TwoJudges(Evaluator):
@@ -318,27 +428,24 @@ class TwoJudges(Evaluator):
         return {**super().binding(), "judges": self.versions, "execution_kind": self.mode}
 
     def evaluate(self, context: Record) -> Record:
-        raw = {}
-        for role, judge in self.judges.items():
-            if self.mode == "model":
-                require(self.store is not None, "Model Judges require a durable study ledger")
-                captured = self.store.call_role(
-                    context["evaluation_id"], role, clone(context), self.binding(), judge
-                )
-            else:
-                captured = judge(clone(context))
-            raw[role] = validate_judgment(captured, context)
-        criteria = {}
-        for key in context["criterion_ids"]:
-            decisions = [record["criteria"][key]["decision"] for record in raw.values()]
-            agreed = decisions[0] if decisions[0] == decisions[1] else "not_decidable"
-            criteria[key] = {
-                "decision": agreed,
-                "reason": "Agreement of two pinned roles"
-                if agreed != "not_decidable"
-                else "Judge disagreement or insufficient evidence; not an assumed failure",
-            }
-        return {"criteria": criteria, "details": {"judgments": raw}}
+        packets = judge_packets(context)
+        recorded = {}
+        for packet in packets:
+            panel = {}
+            for role, judge in self.judges.items():
+                if self.mode == "model":
+                    require(self.store is not None, "Model Judges require a durable study ledger")
+                    captured = self.store.call_role(
+                        packet["evaluation_id"], role, clone(packet), self.binding(), judge
+                    )
+                else:
+                    captured = judge(clone(packet))
+                panel[role] = clone(validate_judgment(captured, packet))
+            recorded[packet["evaluation_id"]] = panel
+        return {
+            "criteria": combine_judgments(packets, recorded, self.versions),
+            "details": {"judgments": recorded},
+        }
 
 
 def submission(value: Record) -> Record:
@@ -348,11 +455,25 @@ def submission(value: Record) -> Record:
     return clone(value)
 
 
-def scope_violations(body: Record, value: Record) -> list[str]:
-    before = {
-        row["path"]: (row["sha256"], row["executable"])
-        for row in assets.inventory(initial_files(body))
-    }
+def missing_stages(body: Record, released: list[str] | None) -> list[str]:
+    if released is None:
+        return []
+    rules = body["interaction"]["policy"]["transitions"]
+    return sorted(key for key, rule in rules.items() if rule["required"] and key not in released)
+
+
+def scope_violations(body: Record, value: Record, released: list[str] | None = None) -> list[str]:
+    baseline = (
+        initial_files(body)
+        if released is None
+        else {
+            path: file
+            for release in body["releases"]
+            if release["request_id"] in released
+            for path, file in release["files"].items()
+        }
+    )
+    before = {row["path"]: (row["sha256"], row["executable"]) for row in assets.inventory(baseline)}
     after = {
         row["path"]: (row["sha256"], row["executable"]) for row in assets.inventory(value["files"])
     }
@@ -371,6 +492,7 @@ def grade(
     *,
     evidence_available: bool = True,
     observations: list[Record] | None = None,
+    released: list[str] | None = None,
 ) -> Record:
     body = checked_draft(draft)
     value = submission(value)
@@ -385,6 +507,7 @@ def grade(
             "condition": condition,
             "evaluation_id": text(evaluation_id),
             "observations": observations or [],
+            **({"released": released} if released is not None else {}),
         }
     )
     ids = [row["id"] for row in body["criteria"]]
@@ -400,7 +523,7 @@ def grade(
         "config": body["evaluator"]["config"],
         "observations": observations or [],
     }
-    violations = scope_violations(body, value)
+    violations = scope_violations(body, value, released)
     result = {"criteria": {}, "details": {}}
     if not evidence_available:
         result["criteria"] = {
@@ -412,6 +535,8 @@ def grade(
         }
     else:
         try:
+            if binding["id"] == TwoJudges.evaluator_id:
+                context = judge_context(body, value, input_id, evaluation_id)
             result = evaluator.evaluate(clone(context))
         except InfrastructureError as error:
             result = {
@@ -431,7 +556,7 @@ def grade(
             fields(row, ("decision", "reason"))
             text(row["reason"])
         outcome = aggregate(result["criteria"], ids)
-        if violations:
+        if violations or missing_stages(body, released):
             outcome = "UNSOLVED"
     return seal(
         GRADE_SCHEMA,
@@ -445,6 +570,7 @@ def grade(
             "criteria": result["criteria"],
             "details": result["details"],
             "scope_violations": violations,
+            **({"missing_stages": missing_stages(body, released)} if released is not None else {}),
             "outcome": outcome,
             "observations": observations or [],
         },
@@ -458,6 +584,8 @@ def verify_grade(
     binding: Record,
     evaluation_id: str,
     evidence_available: bool,
+    *,
+    released: list[str] | None = None,
 ) -> Record:
     row = unseal(record, GRADE_SCHEMA)
     fields(
@@ -472,6 +600,7 @@ def verify_grade(
             "criteria",
             "details",
             "scope_violations",
+            *(("missing_stages",) if released is not None else ()),
             "outcome",
             "observations",
         ),
@@ -486,6 +615,7 @@ def verify_grade(
             "condition": condition,
             "evaluation_id": evaluation_id,
             "observations": row["observations"],
+            **({"released": released} if released is not None else {}),
         }
     )
     require(
@@ -497,7 +627,14 @@ def verify_grade(
         and row["condition"] == condition,
         "Saved grade does not bind the actual design, answer, condition and role identity",
     )
-    require(row["scope_violations"] == scope_violations(body, value), "Changed scope accounting")
+    require(
+        row["scope_violations"] == scope_violations(body, value, released),
+        "Changed scope accounting",
+    )
+    require(
+        row.get("missing_stages", []) == missing_stages(body, released),
+        "Changed policy obligations",
+    )
     if row["outcome"] == "INFRA_ERROR":
         require(
             not row["criteria"] and bool(row["details"].get("infrastructure_error")),
@@ -508,7 +645,7 @@ def verify_grade(
             fields(decision_row, ("decision", "reason"))
             text(decision_row["reason"])
         expected_outcome = aggregate(row["criteria"], [c["id"] for c in body["criteria"]])
-        if row["scope_violations"]:
+        if row["scope_violations"] or row.get("missing_stages", []):
             expected_outcome = "UNSOLVED"
         require(row["outcome"] == expected_outcome, "Changed aggregate verdict")
         context = {
@@ -530,14 +667,12 @@ def verify_grade(
                 "Deterministic calibration does not replay",
             )
         elif binding["id"] == TwoJudges.evaluator_id:
-            judgments = obj(row["details"], ("judgments",))["judgments"]
-            require(set(judgments) == set(binding["judges"]), "Judge panel binding changed")
-            for judgment in judgments.values():
-                validate_judgment(judgment, context)
-            for key in context["criterion_ids"]:
-                choices = [record["criteria"][key]["decision"] for record in judgments.values()]
-                agreed = choices[0] if choices[0] == choices[1] else "not_decidable"
-                require(row["criteria"][key]["decision"] == agreed, "Changed two-Judge aggregation")
+            recorded = fields(row["details"], ("judgments",))["judgments"]
+            packets = judge_packets(judge_context(body, value, expected, evaluation_id))
+            require(
+                row["criteria"] == combine_judgments(packets, recorded, binding["judges"]),
+                "Changed two-Judge aggregation",
+            )
         elif binding["id"] == NativeCommands.evaluator_id:
             config = body["evaluator"]["config"]
             observations = obj(row["details"], ("native_observations",))["native_observations"]

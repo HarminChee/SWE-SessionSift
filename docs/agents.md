@@ -51,13 +51,14 @@ python -c "import shutil; print(shutil.which('swe-sessionsift-mcp'))"
 After connecting, call `describe_contract`. Expect `sessionsift/draft/v1` and
 field descriptions for the session, proposal and evidence. No case is needed.
 
-The curator provides five tools.
+The curator provides six tools.
 
 1. `describe_contract`: shared input fields and choices, also available via `swe-sessionsift contract`.
 2. `normalize_session`: explicit field and role projection.
 3. `suggest_task_anchors`: suggestions, not episode admission.
-4. `prepare_task`: source, requirement, evidence, chronology and input checks.
-5. `inspect_review_packet`: full draft/calibration evidence for separate reviewers.
+4. `recover_tasks` builds [drafts and holds](recovery.md) locally from authorized sessions.
+5. `prepare_task`: source, requirement, evidence, chronology and input checks.
+6. `inspect_review_packet`: full draft/calibration evidence for separate reviewers.
 
 These are pure transformations. They do not browse your disk, fetch datasets,
 invoke a model, execute task code, approve a task, or publish anything.
@@ -102,8 +103,9 @@ Tools:
 - `get_task`: current released request and public file inventory;
 - `read_file(path, offset, limit)`: bounded text or binary slice;
 - `write_file(...)`, `delete_file(path)`: only public allowed edit paths;
-- `submit(answer)`: snapshot files and reply; advance a legitimate next turn or
-  close capture. Repeated submission after closure is rejected.
+- `submit(answer, final=False)` records the current reply and file snapshot. When
+  `can_finalize` is set, use `final=True` to end a conditional interaction.
+  Otherwise check the returned status and read any new user reply.
 
 Optional native execution:
 

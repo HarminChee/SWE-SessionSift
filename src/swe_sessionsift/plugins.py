@@ -65,5 +65,5 @@ def installed() -> Record:
             }
             for row in entry_points(group="swe_sessionsift." + group)
         ]
-        for group in ("adapters", "harnesses", "evaluators")
+        for group in ("adapters", "constructors", "harnesses", "evaluators")
     }

@@ -210,10 +210,14 @@ class ScoreAuditRegressions(unittest.TestCase):
             judged = JsonFields().evaluate(context)["criteria"]
             rows = {}
             for key, row in judged.items():
-                satisfied = row["decision"] == "satisfied"
+                claim = context["claims"][0]
+                answer = context["submission"]["answer"]
+                field = context["config"]["checks"][key]["field"]
+                omitted = field not in answer
                 rows[key] = {
                     **row,
-                    "evidence": [{"source": "spec", "start": 1, "end": 2, "quote": "--quiet"}],
+                    "evidence": claim["citations"],
+                    **({"omitted_claim": claim["id"]} if omitted else {}),
                     "submission": [
                         {
                             "source": "answer",
@@ -222,7 +226,7 @@ class ScoreAuditRegressions(unittest.TestCase):
                             "quote": context["submission"]["answer"].strip(),
                         }
                     ]
-                    if satisfied
+                    if not omitted
                     else [],
                 }
             return {"input_id": context["input_id"], "criteria": rows}
@@ -248,7 +252,8 @@ class ScoreAuditRegressions(unittest.TestCase):
             before = len(calls)
             self.assertEqual(store.audit(captured["run_id"])["status"], "score_verified")
             self.assertEqual(len(calls), before)
-            key = digest(["run:" + captured["run_id"], "a"])
+            self.assertEqual(len(set(calls[-4:])), 2)
+            key = digest(["run:" + captured["run_id"] + ":claim:" + digest(["C1", "G1"]), "a"])
             path = store.path(f"roles/{key}/response.json")
             path.write_bytes(canonical({"response": {}, "captured_at": "changed"}))
             with self.assertRaises(ContractError):

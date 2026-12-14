@@ -20,13 +20,13 @@ The framework package contains the implementation and the Agent Skill. Microsoft
 
 | Paper stage | Public implementation | Host responsibilities |
 | --- | --- | --- |
-| A · Recover intent | [Normalize events](../src/swe_sessionsift/sources.py) and [check requests](../src/swe_sessionsift/recovery.py) against source order and exact quotes. | Select a goal, record requirements and decide when information can be released. |
+| A · Recover intent | [Recover goals and cited drafts](recovery.md) from human requests, independent sources and approved inputs. | Confirm intent, evidence, scope and release conditions. |
 | B · Build a case | Link claims to evidence, [calibrate](../src/swe_sessionsift/qualification.py) the evaluator and freeze the reviewed case. | Supply authorized files, the evaluator configuration, controls and two independent reviews. |
 | C · Evaluate | [Capture each turn](../src/swe_sessionsift/execution.py), [check the submission](../src/swe_sessionsift/evaluators.py) and [audit the score](../src/swe_sessionsift/store.py). | Isolate the candidate, provide the agent and configure any model or native execution backend. |
 
 ### Interaction
 
-The paper describes policies that can respond to particular observations, requests or approvals. The built-in multi-turn policy covers the sequential case. Each submission releases the next approved request and its files. Tasks with conditional branches require a policy integration that preserves the original triggers. Keep a conditional approval private until its trigger occurs.
+The [conditional policy](recovery.md#conditional-release) matches approved request phrases, host observations and native exit codes. It records releases and enforces approval gates during replay. Existing sequential tasks advance after each reply. To reproduce a study, use its reviewed triggers, alternatives and stopping conditions.
 
 ### Acceptance
 

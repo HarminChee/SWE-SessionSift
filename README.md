@@ -72,6 +72,16 @@ swe-sessionsift anchors --input .sessionsift/session.json
 
 The second command lists user messages in order, with their original IDs and human attribution. Choose one goal that can be evaluated independently.
 
+### Recover tasks from a session
+
+Add your approved inputs, evidence and curator details to the [recovery input](docs/recovery.md#local-recovery). Run locally to get a private draft or a review reason for each goal.
+
+```sh
+swe-sessionsift recover --input private/recovery.json --output private/drafts.json
+```
+
+Inspect the requirement ledger, [conditional user replies](docs/recovery.md#conditional-release) and [claim-level evidence](docs/extensions.md#two-model-judges) before calibration.
+
 **Next** &nbsp; [Build and qualify a case](docs/quickstart.md) · [Connect a Python agent](docs/extensions.md#candidate-harness) · [Run a case and verify its score](docs/quickstart.md#4-run-and-audit)
 
 ## <img src="docs/assets/icons/skill.svg" width="32" alt="">Agent Skill

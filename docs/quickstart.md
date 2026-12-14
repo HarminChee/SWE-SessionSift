@@ -2,6 +2,8 @@
 
 [Install SWE-SessionSift](../README.md#quickstart) and work in a private directory. Only the host should have access to the original export, evidence, reviews and study ledger. Use the same checkout for calibration and scoring. The evaluator records a digest of the Python implementation.
 
+For automated construction, start with [session recovery](recovery.md). Pass each returned draft to step 3. Steps 1 and 2 describe manual construction.
+
 ## 1. Identify a request
 
 Supply a UTF-8 JSON file named `source.json` with a top-level `source` object. Use a session export you have permission to process.
@@ -38,7 +40,7 @@ For an Analytical task, choose `delivery.kind = "answer"` and leave `allowed_pat
 | Tests or executable behavior | `builtin/native-v1` or `builtin/python-behavior-v1` | Pin a local image, timeout and checks. [Native setup](agents.md#candidate-mcp) |
 | Claims requiring interpretation | `builtin/two-judges-v1` | Register a [host evaluator](extensions.md#two-model-judges) with two independent adapters. |
 
-For a single-turn case, justify each later request you can safely give upfront. For a multi-turn case, supply one release for each selected request. The built-in policy sends the next release after the current reply.
+For a single-turn case, justify each later request you can safely give upfront. For a multi-turn case, supply one release for each selected request. Set [conditional triggers](recovery.md#conditional-release) for information that depends on a request or observation. Without a policy, releases follow the submitted replies in order.
 
 Run the following Python blocks in order in the same host process. The first turns the reviewed inputs into a private draft.
 

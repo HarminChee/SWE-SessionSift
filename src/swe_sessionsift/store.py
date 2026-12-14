@@ -18,6 +18,7 @@ from .contracts import (
     canonical,
     digest,
     fields,
+    integer,
     loads,
     require,
     utc_now,
@@ -324,10 +325,9 @@ class Store:
         }
 
     def audit_capture(self, run_id: str) -> Record:
-        from . import assets
         from .evaluators import submission
-        from .qualification import checked_case, project
-        from .recovery import initial_files, turn_count
+        from .policy import Dialogue
+        from .qualification import checked_case
 
         row = self.state(run_id)
         case = self.read(f"runs/{run_id}/case.json")
@@ -349,8 +349,10 @@ class Store:
                 digest(self.read(f"runs/{run_id}/{artifact}")) == expected,
                 "Captured artifact changed: " + artifact,
             )
-        count = turn_count(body)
-        require(capture["turns"] == count, "Incomplete or invented turn count")
+        dialogue = Dialogue(body)
+        count = integer(capture["turns"], "turn count", 1)
+        limit = dialogue.policy["max_turns"] if dialogue.policy else 1 + len(dialogue.pending)
+        require(count <= limit, "Incomplete or invented turn count")
         observed = self.read(f"runs/{run_id}/observations.json")["observations"]
         expected_keys = (
             {"submission.json", "observations.json"}
@@ -360,25 +362,34 @@ class Store:
         require(
             set(capture["artifacts"]) == expected_keys, "Incomplete or unexpected capture inventory"
         )
-        replies = []
-        current_files = initial_files(body, 1)
+        cursor = 0
+        current_files = dialogue.visible_files()
         final = None
         for index in range(1, count + 1):
             turn = self.read(f"runs/{run_id}/turn-{index}.json")
-            expected_input = project(case, index, replies)
+            expected_input = dialogue.packet(case["id"], current_files)
             expected_input["run_id"] = run_id
-            expected_input["files"] = assets.inventory(current_files)
             require(turn["released_input"] == expected_input, "Turn input or release order changed")
             final = submission(turn["submission"])
-            replies.append(final["answer"])
+            require(not dialogue.locked or final["files"] == current_files, "Premature edit")
+            stop = False
+            end = cursor
+            if dialogue.policy:
+                meta = fields(turn["policy"], ("final", "observed", "released"))
+                stop = meta["final"]
+                end = integer(meta["observed"], "observation count", cursor)
+                require(end <= len(observed), "Missing policy observations")
+            additions = dialogue.advance(final["answer"], observed[cursor:end], stop)
+            cursor = end
+            if dialogue.policy:
+                require(meta["released"] == dialogue.released, "Policy replay differs from capture")
+            require(dialogue.closed == (index == count), "Incomplete or invented turn count")
             current_files = final["files"]
-            if index < count:
-                new_files = body["releases"][index]["files"]
-                require(
-                    not set(new_files) & set(current_files),
-                    "Future input collision in captured run",
-                )
-                current_files.update(new_files)
+            require(
+                not set(additions) & set(current_files), "Future input collision in captured run"
+            )
+            current_files.update(additions)
+        require(not dialogue.policy or cursor == len(observed), "Unbound policy observations")
         require(
             final == self.read(f"runs/{run_id}/submission.json"),
             "Final answer differs from final turn",
@@ -401,6 +412,7 @@ class Store:
             "status": "capture_verified",
             "capture_id": digest(capture),
             "actual_model_execution_attested": False,
+            **({"policy_releases": dialogue.released} if dialogue.policy else {}),
         }
 
     def audit(self, run_id: str) -> Record:
@@ -445,7 +457,13 @@ class Store:
             observed = self.read(f"runs/{run_id}/observations.json")["observations"]
             binding = qualified["calibration"]["body"]["evaluator"]
             grade = verify_grade(
-                score["grade"], qualified["draft"], submitted, binding, "run:" + run_id, True
+                score["grade"],
+                qualified["draft"],
+                submitted,
+                binding,
+                "run:" + run_id,
+                True,
+                released=capture.get("policy_releases"),
             )
             require(
                 grade["observations"] == observed and score["outcome"] == grade["outcome"],
@@ -468,45 +486,38 @@ class Store:
     def _audit_judge_origins(
         self, db: sqlite3.Connection, body: Record, submitted: Record, grade: Record
     ) -> None:
-        expected_context = {
-            "input_id": grade["input_id"],
-            "evaluation_id": grade["evaluation_id"],
-            "criterion_ids": [row["id"] for row in body["criteria"]],
-            "criteria": body["criteria"],
-            "requirements": body["requirements"],
-            "claims": body["claims"],
-            "sources": body["sources"],
-            "submission": submitted,
-            "config": body["evaluator"]["config"],
-            "observations": grade["observations"],
-        }
-        for role in grade["evaluator"]["judges"]:
-            row = db.execute(
-                "SELECT * FROM roles WHERE evaluation_id=? AND role=?",
-                (grade["evaluation_id"], role),
-            ).fetchone()
-            require(
-                row is not None
-                and row["state"] == "captured"
-                and row["input_id"] == grade["input_id"]
-                and loads(row["binding"]) == grade["evaluator"],
-                "Original Judge call binding is absent or changed",
-            )
-            key = digest([grade["evaluation_id"], role])
-            request = self.read(f"roles/{key}/request.json")
-            response = self.read(f"roles/{key}/response.json")
-            require(
-                request
-                == {
-                    "evaluation_id": grade["evaluation_id"],
-                    "role": role,
-                    "context": expected_context,
-                    "binding": grade["evaluator"],
-                },
-                "Original Judge request differs from the actual evaluation",
-            )
-            require(
-                digest(response) == row["response_id"]
-                and response["response"] == grade["details"]["judgments"][role],
-                "Final grade is not the retained original Judge response",
-            )
+        from .evaluators import judge_context, judge_packets
+
+        context = judge_context(body, submitted, grade["input_id"], grade["evaluation_id"])
+        for expected_context in judge_packets(context):
+            for role in grade["evaluator"]["judges"]:
+                row = db.execute(
+                    "SELECT * FROM roles WHERE evaluation_id=? AND role=?",
+                    (expected_context["evaluation_id"], role),
+                ).fetchone()
+                require(
+                    row is not None
+                    and row["state"] == "captured"
+                    and row["input_id"] == expected_context["input_id"]
+                    and loads(row["binding"]) == grade["evaluator"],
+                    "Original Judge call binding is absent or changed",
+                )
+                key = digest([expected_context["evaluation_id"], role])
+                request = self.read(f"roles/{key}/request.json")
+                response = self.read(f"roles/{key}/response.json")
+                require(
+                    request
+                    == {
+                        "evaluation_id": expected_context["evaluation_id"],
+                        "role": role,
+                        "context": expected_context,
+                        "binding": grade["evaluator"],
+                    },
+                    "Original Judge request differs from the actual evaluation",
+                )
+                require(
+                    digest(response) == row["response_id"]
+                    and response["response"]
+                    == grade["details"]["judgments"][expected_context["evaluation_id"]][role],
+                    "Final grade is not the retained original Judge response",
+                )

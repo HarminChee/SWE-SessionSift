@@ -16,6 +16,7 @@ from .contracts import (
     text,
     unseal,
 )
+from .policy import Dialogue, validate_policy
 from .privacy import check_public
 from .sources import ORIGINS, ROLES, normalize, session_body
 
@@ -108,6 +109,26 @@ def construction_contract() -> Record:
                 }
             ],
         },
+        "recover": {
+            "required": ["source or session", "author", "clearance"],
+            "optional": ["inputs", "evidence", "policies", "native", "upfront"],
+        },
+        "conditional_policy": {
+            "max_turns": "2 to 128",
+            "transitions": {
+                "later request ID": {
+                    "after": ["previously released request ID"],
+                    "when": [
+                        {"request": "exact phrase"},
+                        {"signal": "host event"},
+                        {"exit_code": 1},
+                    ],
+                    "effect": "inform, approve, decline or correct",
+                    "required": "boolean",
+                }
+            },
+            "edit_after": ["approval request ID"],
+        },
         "prepare": ["session", "proposal", "evidence"],
         "proposal": clone(PROPOSAL_FIELDS),
         "evidence": [
@@ -133,6 +154,20 @@ def citation(ref: Record, sources: Record) -> None:
         text(ref["quote"], "citation quote") in "\n".join(lines[start - 1 : end]),
         "Citation quote is absent from its bound source slice",
     )
+
+
+def check_clearance(value: Record) -> Record:
+    clearance = fields(
+        value,
+        ("rights_basis", "public_inputs_reviewed", "private_evidence_reviewed"),
+    )
+    text(clearance["rights_basis"])
+    require(
+        clearance["public_inputs_reviewed"] is True
+        and clearance["private_evidence_reviewed"] is True,
+        "Explicit host data clearance required",
+    )
+    return clearance
 
 
 def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record:
@@ -161,7 +196,9 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
         "Unsupported episode boundary; retain a hold rather than manufacturing a task",
     )
     text(boundary["rationale"])
-    interaction = fields(proposal["interaction"], ("mode", "rationale", "advance_safe"))
+    interaction = fields(
+        proposal["interaction"], ("mode", "rationale", "advance_safe"), ("policy",)
+    )
     require(interaction["mode"] in {"single_turn", "multi_turn"}, "Unknown interaction mode")
     text(interaction["rationale"])
     safe = obj(interaction["advance_safe"])
@@ -173,16 +210,7 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
             text(value)
     else:
         require(len(ids) >= 2 and not safe, "Multi-turn needs staged requests, not upfront answers")
-    clearance = fields(
-        proposal["clearance"],
-        ("rights_basis", "public_inputs_reviewed", "private_evidence_reviewed"),
-    )
-    text(clearance["rights_basis"])
-    require(
-        clearance["public_inputs_reviewed"] is True
-        and clearance["private_evidence_reviewed"] is True,
-        "Explicit host data clearance required",
-    )
+    clearance = check_clearance(proposal["clearance"])
 
     sources = {}
     for item in array(evidence, "evidence", empty=True):
@@ -309,6 +337,7 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
         )
         files.update(row["files"])
     assets.validate(files)
+    validate_policy(interaction, ids, releases)
     check_public([event["text"] for event in selected], files)
     evaluator = fields(proposal["evaluator"], ("id", "config"))
     text(evaluator["id"])
@@ -403,6 +432,10 @@ def checked_draft(draft: Record) -> Record:
 def initial_files(body: Record, turn: int | None = None) -> Record:
     releases = body["releases"]
     if turn is not None and body["interaction"]["mode"] == "multi_turn":
+        require(
+            "policy" not in body["interaction"] or turn == 1,
+            "Use the dialogue to reconstruct conditional files",
+        )
         releases = releases[:turn]
     result = {}
     for release in releases:
@@ -410,28 +443,10 @@ def initial_files(body: Record, turn: int | None = None) -> Record:
     return result
 
 
-def turn_count(body: Record) -> int:
-    return len(body["requests"]) if body["interaction"]["mode"] == "multi_turn" else 1
-
-
 def public_turn(body: Record, case_id: str, turn: int, replies: list[str]) -> Record:
     integer(turn, "turn", 1)
-    require(turn <= turn_count(body) and len(replies) == turn - 1, "Invalid turn history")
-    requests = (
-        body["requests"]
-        if body["interaction"]["mode"] == "single_turn"
-        else body["requests"][:turn]
-    )
-    messages = []
-    for index, request in enumerate(requests):
-        messages.append({"role": "user", "text": request["text"]})
-        if body["interaction"]["mode"] == "multi_turn" and index < len(replies):
-            messages.append({"role": "assistant", "text": replies[index]})
-    return {
-        "case_id": case_id,
-        "turn": turn,
-        "total_turns": turn_count(body),
-        "messages": messages,
-        "delivery": clone(body["delivery"]),
-        "files": assets.inventory(initial_files(body, turn)),
-    }
+    require(len(replies) == turn - 1, "Invalid turn history")
+    dialogue = Dialogue(body)
+    for reply in replies:
+        dialogue.advance(reply, [])
+    return dialogue.packet(case_id, dialogue.visible_files())

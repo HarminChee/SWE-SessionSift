@@ -125,7 +125,14 @@ def make_evaluator():
     )
 ```
 
-Each adapter receives a JSON context and returns:
+Each adapter call covers one criterion and one atomic claim. The framework
+sends the answer, changed files, that criterion, its claim, approved evidence
+lines and any corresponding `config.alternatives[claim_id]`. Original line
+numbers are preserved by blanking unrelated source lines. Each call has a
+distinct binding for the evaluation, criterion, claim and role. The two roles
+receive identical input and cannot see each other's verdicts.
+
+Return one criterion in the following shape.
 
 ```json
 {
@@ -143,7 +150,13 @@ Each adapter receives a JSON context and returns:
 
 Bind `input_id` in the **host adapter**, not by making the model transcribe a
 hash. Submission citations can use `file:relative/path` for UTF-8 files.
-Positive content decisions need both source and actual-submission citations.
+For `satisfied` or a contradiction marked `violated`, cite both authorized
+evidence and actual submission text. For an omission, use `violated`, cite the
+source obligation, set `submission` to an empty list and add `omitted_claim`
+with the exact current claim ID. A disagreement yields `not_decidable`.
+A criterion passes only if both roles support every associated claim.
+Archive prior studies with their original framework and adapter versions.
+Recalibrate before using the per-claim protocol with a new study.
 Exact configured criterion IDs are required; duplicate JSON keys must be
 rejected before adapter return.
 

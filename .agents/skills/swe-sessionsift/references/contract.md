@@ -9,6 +9,7 @@ for a new immutable JSON file. Never parse a nonzero command as a passed gate.
 | --- | --- |
 | `normalize` | `source`; optional explicit `layout` |
 | `anchors` | Direct output of `normalize` or an object with `session` |
+| `recover` | `source` or `session`, `author`, `clearance` and approved inputs or evidence. A hold returns exit 3. |
 | `prepare` | `session`, `proposal`, `evidence` |
 | `calibrate --evaluator ID` | `draft`, `controls` |
 | `review-packet` | `draft`, `calibration` |

@@ -5,11 +5,19 @@ from __future__ import annotations
 import time
 from collections.abc import Callable
 
-from . import assets
-from .contracts import ContractError, InfrastructureError, Record, clone, digest, require, utc_now
+from .contracts import (
+    ContractError,
+    InfrastructureError,
+    Record,
+    clone,
+    digest,
+    obj,
+    require,
+    utc_now,
+)
 from .evaluators import Evaluator, grade, submission
-from .qualification import checked_case, project
-from .recovery import initial_files, turn_count
+from .policy import Dialogue
+from .qualification import checked_case
 from .store import Store
 
 
@@ -22,9 +30,9 @@ class CandidateRun:
         self.harness = clone(harness)
         self._run_id: str | None = None
         self.started_at: float | None = None
-        self.turn = 1
-        self.replies: list[str] = []
-        self.files = initial_files(self.body, 1)
+        self.dialogue = Dialogue(self.body)
+        self.observation_start = 0
+        self.files = clone(self.dialogue.visible_files())
         self.turn_inputs = clone(self.files)
         self.observations: list[Record] = []
         self.artifacts: dict[str, str] = {}
@@ -53,9 +61,8 @@ class CandidateRun:
         if not self.exposed:
             self.store.transition(self.run_id, {"reserved"}, "exposed")
             self.exposed = True
-        packet = project(self.case, self.turn, self.replies)
+        packet = self.dialogue.packet(self.case["id"], self.files)
         packet["run_id"] = self.run_id
-        packet["files"] = assets.inventory(self.files)
         return packet
 
     def observe(self, value: Record) -> None:
@@ -65,23 +72,37 @@ class CandidateRun:
 
     def submit(self, value: Record) -> Record:
         require(self.exposed and not self.closed, "Submission requires an exposed live run")
+        dialogue = self.dialogue
+        number = dialogue.turn
+        value = dict(obj(value))
+        final = value.pop("final", False) if dialogue.policy else False
         value = submission(value)
-        packet = project(self.case, self.turn, self.replies)
+        packet = dialogue.packet(self.case["id"], self.turn_inputs)
         packet["run_id"] = self.run_id
-        packet["files"] = assets.inventory(self.turn_inputs)
-        self._record(f"turn-{self.turn}.json", {"released_input": packet, "submission": value})
-        self.replies.append(value["answer"])
+        require(
+            not dialogue.locked or value["files"] == self.turn_inputs, "Edits require user approval"
+        )
+        additions = dialogue.advance(
+            value["answer"], self.observations[self.observation_start :], final
+        )
+        self.observation_start = len(self.observations)
+        record = {"released_input": packet, "submission": value}
+        if dialogue.policy:
+            record["policy"] = {
+                "final": final,
+                "observed": self.observation_start,
+                "released": dialogue.released,
+            }
+        self._record(f"turn-{number}.json", record)
         self.files = value["files"]
-        if self.turn < turn_count(self.body):
-            self.turn += 1
-            new_files = self.body["releases"][self.turn - 1]["files"]
+        if not dialogue.closed:
             require(
-                not set(new_files) & set(self.files),
+                not set(additions) & set(self.files),
                 "A future input conflicts with candidate output",
             )
-            self.files.update(clone(new_files))
+            self.files.update(clone(additions))
             self.turn_inputs = clone(self.files)
-            return {"run_id": self.run_id, "status": "next_turn", "turn": self.turn}
+            return {"run_id": self.run_id, "status": "next_turn", "turn": dialogue.turn}
         self._record("submission.json", value)
         self._record("observations.json", {"observations": self.observations})
         capture = {
@@ -89,7 +110,7 @@ class CandidateRun:
             "case_id": self.case["id"],
             "artifacts": self.artifacts,
             "captured_at": utc_now(),
-            "turns": len(self.replies),
+            "turns": number,
         }
         self.store.write(f"runs/{self.run_id}/capture.json", capture)
         self.store.finish_capture(self.run_id, capture)
@@ -160,7 +181,12 @@ def score(store: Store, run_id: str, evaluator: Evaluator) -> Record:
     evaluator.store = store
     try:
         result = grade(
-            qualified["draft"], value, evaluator, "run:" + run_id, observations=observations
+            qualified["draft"],
+            value,
+            evaluator,
+            "run:" + run_id,
+            observations=observations,
+            released=audit.get("policy_releases"),
         )
         receipt = {
             "case_id": case["id"],

@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from . import assets
+from .construction import recover
 from .contracts import ContractError, InfrastructureError, Record, loads, require
 from .execution import CandidateRun
 from .qualification import review_packet
@@ -50,6 +51,14 @@ def curator_server():
         """Return source user anchors, not automatic episode boundaries or admitted tasks."""
         try:
             return anchors(session)
+        except (ContractError, KeyError, TypeError) as error:
+            raise ToolError(str(error)) from error
+
+    @server.tool()
+    def recover_tasks(data: dict) -> dict:
+        """Recover local drafts and holds from an authorized export. No model calls or approvals."""
+        try:
+            return recover(data)
         except (ContractError, KeyError, TypeError) as error:
             raise ToolError(str(error)) from error
 
@@ -110,7 +119,8 @@ def candidate_server(
     def writable(path: str) -> str:
         path = assets.relative_path(path)
         require(
-            run.body["delivery"]["kind"] == "files"
+            not run.dialogue.locked
+            and run.body["delivery"]["kind"] == "files"
             and any(
                 fnmatch.fnmatchcase(path, rule) for rule in run.body["delivery"]["allowed_paths"]
             ),
@@ -218,6 +228,7 @@ def candidate_server(
             commands += 1
             try:
                 result, captured = runtime.run_snapshot(argv, run.files)
+                require(not run.dialogue.locked or captured == run.files, "Edits require approval")
                 run.files = captured
                 run.observe({"kind": "native_command", "result": result})
                 return {
@@ -236,11 +247,13 @@ def candidate_server(
                 raise ToolError(str(error)) from error
 
     @server.tool()
-    def submit(answer: str) -> dict:
-        """Capture this turn's answer and complete file snapshot; reveal the next turn or close capture."""
+    def submit(answer: str, final: bool = False) -> dict:
+        """Send a reply. Set final=true to end a conditional task when can_finalize is set."""
         live()
         try:
-            return run.submit({"answer": answer, "files": run.files})
+            return run.submit(
+                {"answer": answer, "files": run.files, **({"final": True} if final else {})}
+            )
         except ContractError as error:
             run.fail("protocol_error", str(error))
             raise ToolError(str(error)) from error

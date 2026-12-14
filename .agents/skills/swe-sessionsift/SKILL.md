@@ -16,9 +16,10 @@ Use the installed CLI or MCP tools. Read the [agent contract](references/contrac
 ## Curator
 
 - Use `normalize` on the source envelope, then pass the result directly to `anchors`. The MCP equivalents are `normalize_session` and `suggest_task_anchors`.
+- With authorized evidence and clearance, use `recover` or `recover_tasks` to generate private drafts. Review every goal and hold.
 - Choose one independently checkable developer goal. Select human user events in source order. Quote each requirement and preserve corrections.
 - For a Modification task, scope the permitted files and identify observable behavior. For an Analytical task, identify the claims and evidence the answer needs. Bind every requirement and claim to a criterion.
-- For single-turn delivery, justify each later request moved upfront. For sequential multi-turn delivery, release each new request and its files after the preceding submission. If release depends on a particular event or authorization, flag the need for a corresponding policy before proceeding.
+- For single-turn delivery, justify each later request moved upfront. For sequential multi-turn delivery, release each new request and its files after the preceding submission. For conditional delivery, bind triggers, prerequisite releases and approval gates in `interaction.policy`. Verify denied requests and unrelated replies before admission.
 - Run `prepare` or `prepare_task` with the session, proposal and independent evidence. Return the draft ID, intended task type, interaction mode and any missing evidence. Keep private details out of candidate messages.
 
 ## Trusted host
@@ -31,7 +32,7 @@ Use the installed CLI or MCP tools. Read the [agent contract](references/contrac
 
 ## Candidate
 
-Use `get_task` and read only released files. Apply edits within the requested scope. Run task code only through the server's isolated `run_command` when available. Use `submit` to send the current reply and file snapshot. Continue only when another turn is released. Return the final run ID to the host.
+Use `get_task` and read only released files. Apply edits within the requested scope. Run task code only through the server's isolated `run_command` when available. Use `submit` to send the current reply and file snapshot. For conditional tasks, set `final=true` when submitting a final answer. Continue only when another turn is released. Return the final run ID to the host.
 
 ## Report
 

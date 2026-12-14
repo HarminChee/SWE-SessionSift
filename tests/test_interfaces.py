@@ -38,6 +38,19 @@ def command(*arguments, data=None):
 
 
 class CLITests(unittest.TestCase):
+    def test_recover_hold_is_machine_readable(self):
+        source, proposal, *_ = case_inputs.fixtures()
+        result = command(
+            "recover",
+            data={
+                "source": source,
+                "author": proposal["author"],
+                "clearance": proposal["clearance"],
+            },
+        )
+        self.assertEqual(result.returncode, 3)
+        self.assertEqual(json.loads(result.stdout)["tasks"][0]["status"], "hold")
+
     def test_version_and_doctor(self):
         self.assertEqual(command("--version").stdout.strip(), __version__.encode("ascii"))
         result = command("doctor")
@@ -162,6 +175,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                         "describe_contract",
                         "normalize_session",
                         "suggest_task_anchors",
+                        "recover_tasks",
                         "prepare_task",
                         "inspect_review_packet",
                     },
@@ -176,6 +190,19 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(response.is_error)
                 content = json.loads(response.content[0].text)
                 self.assertEqual(content["schema"], "sessionsift/session/v1")
+                source, proposal, _, _, _ = case_inputs.fixtures("files")
+                data = {
+                    "source": source,
+                    "author": proposal["author"],
+                    "clearance": proposal["clearance"],
+                    "inputs": {"u1": proposal["releases"][0]["files"]},
+                }
+                drafts = await session.call_tool("recover_tasks", {"data": data})
+                self.assertFalse(drafts.is_error)
+                self.assertEqual(
+                    json.loads(drafts.content[0].text),
+                    json.loads(command("recover", data=data).stdout),
+                )
                 failed = await session.call_tool(
                     "prepare_task",
                     {

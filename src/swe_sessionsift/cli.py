@@ -10,6 +10,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from . import __version__, plugins
+from .construction import recover
 from .contracts import ContractError, InfrastructureError, Record, loads, obj, require
 from .execution import collect, preflight_evaluation, score
 from .privacy import scan
@@ -78,6 +79,7 @@ def parser() -> argparse.ArgumentParser:
     for name, help_text in {
         "normalize": "Validate a session and preserve event order",
         "anchors": "List user requests in a normalized session",
+        "recover": "Recover private drafts and holds from a session",
         "prepare": "Bind requirements and evidence to acceptance criteria",
         "calibrate": "Check an evaluator against its controls",
         "review-packet": "Assemble the evidence for independent review",
@@ -88,6 +90,10 @@ def parser() -> argparse.ArgumentParser:
         command = commands.add_parser(name, help=help_text)
         command.add_argument("--input", type=Path, help="UTF-8 JSON file; default: stdin")
         command.add_argument("--output", type=Path, help="New JSON file; never overwritten")
+        if name == "recover":
+            command.add_argument(
+                "--constructor", help="Explicitly installed constructor entry point"
+            )
         if name == "normalize":
             command.add_argument("--adapter", help="Explicitly installed adapter entry point")
         if name == "calibrate":
@@ -237,6 +243,13 @@ def main(argv: list[str] | None = None) -> int:
                     else obj(data, ("session",))["session"]
                 )
                 result = anchors(session)
+            elif args.command == "recover":
+                result = recover(
+                    data,
+                    constructor=plugins.load("constructors", args.constructor)
+                    if args.constructor
+                    else None,
+                )
             elif args.command == "prepare":
                 obj(data, ("session", "proposal", "evidence"))
                 result = prepare(data["session"], data["proposal"], data["evidence"])
@@ -266,6 +279,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise ContractError("Unknown command")
         emit(result, getattr(args, "output", None))
         if args.command == "calibrate" and result["body"]["status"] != "passed":
+            return 3
+        if args.command == "recover" and any(t["status"] == "hold" for t in result["tasks"]):
             return 3
         if args.command == "privacy-scan" and result["status"] == "hold":
             return 3
