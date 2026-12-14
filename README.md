@@ -20,6 +20,9 @@
   <a href="#mcp">MCP</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#siftbench">SiftBench</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#citation">Citation</a>
 </p>
 
+> [!NOTE]
+> Microsoft is reviewing the open-source portion of **SiftBench** for public release. We plan to share it here soon after approval.
+
 <p align="center">
   <a href="docs/assets/pipeline.png"><img src="docs/assets/pipeline.png" width="100%" alt="Figure 2 from the paper. Recover the developer’s intent, build a case with evidence and checks, then evaluate the agent against the frozen case."></a>
 </p>
@@ -116,7 +119,7 @@ The study includes **5,526** cases from open source sessions and **1,187** from 
 
 The paired comparison holds the task and information fixed and varies when the agent receives it. Differences are in percentage points (pp).
 
-**Data availability.** We plan to release the open source portion of SiftBench separately. Microsoft internal sessions and cases remain private. [Study and release scope](docs/release-boundary.md)
+**Data availability.** The planned release covers only cases built from open-source sessions. Microsoft internal sessions and cases will remain private. [Study and release scope](docs/release-boundary.md)
 
 ## <img src="docs/assets/icons/docs.svg" width="32" alt="">Documentation
 

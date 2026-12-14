@@ -12,7 +12,9 @@
 
 The open source sessions come from DataClaw, Pi-staging and SWE-chat. The product sessions come from 23 Microsoft repositories. The paper reports results on 1,560 sampled cases and a separate comparison of 480 task families with single-turn and multi-turn versions.
 
-We plan to publish the open source cases separately. The framework package contains the implementation and the Agent Skill. Microsoft internal sessions, product cases, evaluator evidence, credentials and run logs remain private. The [MIT license](../LICENSE) applies to the framework. Third-party inputs retain their own terms.
+The SiftBench cases built from open-source sessions are under internal review at Microsoft. We plan to publish them shortly after approval.
+
+The framework package contains the implementation and the Agent Skill. Microsoft internal sessions, product cases, evaluator evidence, credentials and run logs remain private. The [MIT license](../LICENSE) applies to the framework. Third-party inputs retain their own terms.
 
 ## How the implementation maps to the paper
 
