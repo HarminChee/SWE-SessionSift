@@ -8,6 +8,8 @@ from collections.abc import Callable
 from . import assets
 from .contracts import Record, array, byte_digest, clone, digest, fields, obj, require, text
 from .evaluators import FileAssertions, JsonFields, NativeCommands, TwoJudges
+from .evidence import EvidenceIndex, bind_reply
+from .policy import validate_policy
 from .recovery import check_clearance, construction_contract, prepare
 from .sources import normalize, session_body
 
@@ -21,12 +23,12 @@ _EXACT = re.compile(
 )
 _KEEP = re.compile(r"^keep\s+`?([\w./-]+)`?\s+unchanged[.]?$", re.I)
 _FOLLOW = re.compile(
-    r"^(?:also|actually|instead|keep|and|additionally|yes|no|approved|go ahead|please proceed)\b",
+    r"^(?:also|actually|instead|correction|i meant|keep|and|additionally|yes|no|approved|go ahead|please proceed)\b",
     re.I,
 )
-_STOP = set(
-    "the a an to what how is why was were does can could please explain this that of in and for from it are show use with using tell me".split()
-)
+_NEW = re.compile(r"^(?:new task|unrelated|separately|on another topic)[:,]\s*", re.I)
+_CORRECTION = re.compile(r"^(?:actually|instead|correction|i meant)\b", re.I)
+_SENTENCES = re.compile(r'(?:"[^"\n]*"|`[^`\n]*`|[^\n])*?(?:[.?!](?=\s|$)|(?=\n|$))')
 
 
 def _groups(events: list[Record], policies: Record) -> list[list[tuple[Record, str]]]:
@@ -60,45 +62,23 @@ def _groups(events: list[Record], policies: Record) -> list[list[tuple[Record, s
             not groups
             or event["id"] in policies
             or groups[-1][0][0]["id"] in policies
+            or _NEW.match(event["text"].strip())
             or not (question or _FOLLOW.match(event["text"].strip()))
         ):
             groups.append([])
+            question = ""
         groups[-1].append((event, question))
         question = ""
     return groups
 
 
-def _tokens(value: str) -> set[str]:
-    return set(re.findall(r"[^\W_]+", value.casefold())) - _STOP
-
-
-def _match(quote: str, evidence: list[Record]) -> Record | None:
-    terms = _tokens(quote)
-    hits = []
-    for source in evidence:
-        for line_no, line in enumerate(source["text"].splitlines(), 1):
-            words = _tokens(line)
-            overlap = len(terms & words)
-            if overlap and overlap >= min(2, len(terms)):
-                hits.append(
-                    (
-                        (overlap, -len(words - terms)),
-                        {
-                            "source": source["id"],
-                            "start": line_no,
-                            "end": line_no,
-                            "quote": line.strip(),
-                        },
-                    )
-                )
-    hits.sort(key=lambda x: x[0], reverse=True)
-    if not hits or (len(hits) > 1 and hits[0][0] == hits[1][0]):
-        return None
-    return hits[0][1]
-
-
 def _kind(value: str) -> str:
-    if re.search(r"\b(approved|permission|authorize|go ahead|do not proceed)\b", value, re.I):
+    value = _NEW.sub("", value.strip())
+    if re.match(
+        r"(?:i (?:approve|authorize|grant|deny)|approved|permission (?:granted|denied)|authorize|go ahead|do not proceed|do not deploy|stop|proceed)\b",
+        value,
+        re.I,
+    ):
         return "authorization"
     if re.match(r"(keep|must|only|avoid|never|do not)\b", value, re.I):
         return "constraint"
@@ -106,14 +86,24 @@ def _kind(value: str) -> str:
         return "preference"
     if re.match(r"(return|output|report|include)\b", value, re.I):
         return "output"
-    return "goal" if _EDIT.match(value) or value.endswith("?") else "observation"
+    if (
+        _EDIT.match(value)
+        or value.endswith("?")
+        or re.match(
+            r"(?:please )?(?:explain|diagnose|investigate|review|identify|summarize|describe|compare|plan|verify|determine)\b",
+            value,
+            re.I,
+        )
+    ):
+        return "goal"
+    return "observation"
 
 
 def _requirements(group: list[tuple[Record, str]]) -> list[Record]:
     rows = []
     for event, _ in group:
-        for part in re.split(r"(?<=[.?!])\s+|\n+", event["text"]):
-            quote = part.strip()
+        for part in _SENTENCES.finditer(event["text"]):
+            quote = part[0].strip()
             if quote:
                 rows.append(
                     {
@@ -155,11 +145,37 @@ def _interaction(group: list[tuple[Record, str]], policy: Record | None) -> Reco
 
 
 def _infer(
-    group: list[tuple[Record, str]], proposal: Record, evidence: list[Record], native: Record | None
+    group: list[tuple[Record, str]], proposal: Record, index: EvidenceIndex, native: Record | None
 ) -> str | None:
     """Return a reason to hold ambiguous work. Never manufacture missing evidence."""
     rows = proposal["requirements"]
-    editing = bool(native or any(_EDIT.match(row["quote"]) for row in rows))
+    editing = bool(native or any(_EDIT.match(_NEW.sub("", row["quote"])) for row in rows))
+    preserved = set()
+    transitions = proposal["interaction"].get("policy", {}).get("transitions", {})
+    # A clarification may refine one existing goal while other constraints
+    # stay active. Preserve both quotes and check the refined goal only once.
+    bindings: dict[str, tuple[str, str]] = {}
+    consumed = set()
+    if not editing:
+        for n, reply in enumerate(rows):
+            rule = transitions.get(reply["request_id"])
+            if not rule:
+                continue
+            candidates = [
+                (prior["id"], query)
+                for prior in rows[:n]
+                if prior["request_id"] != reply["request_id"]
+                and _kind(prior["quote"]) in {"goal", "output"}
+                and (query := bind_reply(prior["quote"], reply["quote"], rule))
+            ]
+            if len(candidates) > 1 or (candidates and candidates[0][0] in bindings):
+                return "An identifier clarification has multiple possible bindings."
+            if candidates:
+                goal_id, query = candidates[0]
+                bindings[goal_id] = (query, reply["id"])
+                consumed.add(reply["id"])
+            elif rule["effect"] == "correct" or _CORRECTION.match(reply["quote"]):
+                return "An unresolved correction needs a reviewed final requirement."
     checks = {}
     paths = []
     if native is not None:
@@ -168,27 +184,34 @@ def _infer(
         require(
             set(obj(native["tests"])) == {r["id"] for r in rows}, "Bind a host test per requirement"
         )
-    for i, row in enumerate(rows, 1):
+    active = (r for r in rows if r["id"] not in consumed)
+    for i, row in enumerate(active, 1):
         quote = row["quote"]
+        linked = [row["id"]]
+        query = _NEW.sub("", quote)
+        if row["id"] in bindings:
+            query, clarification = bindings[row["id"]]
+            linked.append(clarification)
+        request = next(ev["text"] for ev, _ in group if ev["id"] == row["request_id"])
+        start = request[: request.index(quote)].count("\n") + 1
         key = f"C{i}"
         ref = {
             "source": "event:" + row["request_id"],
-            "start": 1,
-            "end": len(
-                next(ev["text"] for ev, _ in group if ev["id"] == row["request_id"]).splitlines()
-            ),
+            "start": start,
+            "end": start,
             "quote": quote,
         }
+        refs = [ref]
         kind = "target"
         statement = quote
         if native is not None:
             checks[key] = native["tests"][row["id"]]
         elif editing:
-            match = _EXACT.fullmatch(quote)
-            keep = _KEEP.fullmatch(quote)
+            match = _EXACT.fullmatch(query)
+            keep = _KEEP.fullmatch(query)
             if match:
                 path = assets.relative_path(match[1])
-                if path in paths:
+                if path in paths or path in preserved:
                     return "Repeated writes need a reviewed final-state test."
                 paths.append(path)
                 literal = match[2] if match[2] is not None else match[3]
@@ -199,6 +222,9 @@ def _infer(
                 }
             elif keep:
                 name = assets.relative_path(keep[1])
+                if name in paths:
+                    return "A file cannot be both a write target and a preservation constraint."
+                preserved.add(name)
                 inputs = {k: v for r in proposal["releases"] for k, v in r["files"].items()}
                 if name not in inputs:
                     return "Missing baseline file for a preservation requirement."
@@ -212,25 +238,24 @@ def _infer(
                     "An observable modification needs host-approved behavior or regression tests."
                 )
         elif _kind(quote) not in {"constraint", "authorization", "preference"}:
-            found = _match(quote, evidence)
-            if found is None:
-                return "No unique supporting evidence for " + row["id"] + "."
-            ref = found
-            statement = ref["quote"]
+            refs, reason = index.match(query)
+            if reason:
+                return f"{reason} ({row['id']})."
+            statement = refs[-1]["quote"]
             kind = "fact"
-        claim = {"id": f"G{i}", "kind": kind, "text": statement, "citations": [ref]}
+        claim = {"id": f"G{i}", "kind": kind, "text": statement, "citations": refs}
         proposal["claims"].append(claim)
         proposal["criteria"].append(
             {
                 "id": key,
-                "requirement_ids": [row["id"]],
+                "requirement_ids": linked,
                 "claim_ids": [claim["id"]],
                 "pass_rule": (
                     "The check confirms the requested behavior. "
                     if editing
                     else "Address this requirement consistently with the cited material. "
                 )
-                + quote,
+                + query,
                 "fail_rule": "The result omits the requirement or contradicts the evidence.",
                 "unknown_rule": "The available evidence cannot settle this requirement.",
             }
@@ -248,6 +273,20 @@ def _infer(
         proposal["evaluator"] = {"id": FileAssertions.evaluator_id, "config": {"checks": checks}}
     else:
         proposal["evaluator"] = {"id": TwoJudges.evaluator_id, "config": {}}
+    covered = {rid for c in proposal["criteria"] for rid in c["requirement_ids"]}
+    proposal["boundary"] = {
+        "independent_delivery": bool(paths)
+        if editing
+        else any(_kind(r["quote"]) in {"goal", "output"} for r in rows),
+        "dependency_reduction": set(transitions) == set(proposal["request_ids"][1:]),
+        "independent_verdict": covered == {r["id"] for r in rows},
+        "rationale": (
+            f"{len(rows)} source requirements, {len(transitions)} conditional replies, "
+            f"{len(proposal['criteria'])} checks for one {proposal['delivery']['kind']} result."
+        ),
+    }
+    if not proposal["boundary"]["independent_delivery"]:
+        return "No independently evaluable goal or output request."
     return None
 
 
@@ -273,6 +312,8 @@ def recover(data: Record, *, constructor: Callable[[Record], list[Record]] | Non
             item["kind"] in ("document", "observation", "repository"), "Invalid independent source"
         )
         text(item["text"])
+        text(item["id"], "evidence ID")
+        text(item["provenance"], "evidence provenance")
     inputs = obj(data.get("inputs", {}))
     native = obj(data.get("native", {}))
     policies = obj(data.get("policies", {}))
@@ -342,6 +383,7 @@ def recover(data: Record, *, constructor: Callable[[Record], list[Record]] | Non
         "Unknown goal for policy or test configuration",
     )
     tasks = []
+    index = EvidenceIndex(evidence)
     for n, group in enumerate(groups):
         ids = [event["id"] for event, _ in group]
         releases = [{"request_id": key, "files": inputs.get(key, {})} for key in ids]
@@ -354,12 +396,6 @@ def recover(data: Record, *, constructor: Callable[[Record], list[Record]] | Non
                 "request_ids": ids,
                 "releases": releases,
                 "interaction": interaction,
-                "boundary": {
-                    "independent_delivery": True,
-                    "dependency_reduction": True,
-                    "independent_verdict": True,
-                    "rationale": "One human goal and its follow-ups, pending independent review.",
-                },
                 "requirements": _requirements(group),
                 "criteria": [],
                 "claims": [],
@@ -367,7 +403,8 @@ def recover(data: Record, *, constructor: Callable[[Record], list[Record]] | Non
             if interaction is None:
                 reason = "A follow-up needs an explicit trigger or a reviewed task boundary."
             else:
-                reason = _infer(group, proposal, evidence, native.get(ids[0]))
+                validate_policy(interaction, ids, releases)
+                reason = _infer(group, proposal, index, native.get(ids[0]))
         proposal.update(author=author, clearance=clearance)
         task = {"family_id": digest([session["id"], ids]), "request_ids": ids}
         if reason:

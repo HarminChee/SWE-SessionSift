@@ -16,6 +16,7 @@ from .contracts import (
     text,
     unseal,
 )
+from .evidence import EvidenceIndex, bind_reply, validate_event_fact
 from .policy import Dialogue, validate_policy
 from .privacy import check_public
 from .sources import ORIGINS, ROLES, normalize, session_body
@@ -115,6 +116,7 @@ def construction_contract() -> Record:
         },
         "conditional_policy": {
             "max_turns": "2 to 128",
+            "matching": "intent-v1 or literal",
             "transitions": {
                 "later request ID": {
                     "after": ["previously released request ID"],
@@ -171,6 +173,12 @@ def check_clearance(value: Record) -> Record:
 
 
 def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record:
+    # Freeze matcher semantics in newly authored drafts. Earlier drafts without
+    # this field replay with literal matching for their entire lifetime.
+    return _prepare(session, proposal, evidence, replay=False)
+
+
+def _prepare(session: Record, proposal: Record, evidence: list[Record], *, replay: bool) -> Record:
     source = session_body(session)
     fields(proposal, tuple(PROPOSAL_FIELDS))
     ids = array(proposal["request_ids"], "request IDs")
@@ -211,6 +219,12 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
     else:
         require(len(ids) >= 2 and not safe, "Multi-turn needs staged requests, not upfront answers")
     clearance = check_clearance(proposal["clearance"])
+    releases = array(proposal["releases"], "input releases")
+    require(
+        [fields(row, ("request_id", "files"))["request_id"] for row in releases] == ids,
+        "Input releases must match the complete request timeline",
+    )
+    validate_policy(interaction, ids, releases)
 
     sources = {}
     for item in array(evidence, "evidence", empty=True):
@@ -276,6 +290,9 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
             )
         claim_ids.add(key)
     criteria = array(proposal["criteria"], "criteria")
+    requirements_by_id = {r["id"]: r for r in requirements}
+    claims_by_id = {c["id"]: c for c in claims}
+    index = None
     criterion_ids = set()
     covered = set()
     covered_claims = set()
@@ -298,6 +315,18 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
         )
         for field in ("pass_rule", "fail_rule", "unknown_rule"):
             text(row[field])
+        linked = [requirements_by_id[r] for r in reqs]
+        query = " ".join(r["quote"] for r in linked)
+        if len(linked) == 2 and linked[0]["request_id"] != linked[1]["request_id"]:
+            first, last = linked
+            rule = interaction.get("policy", {}).get("transitions", {}).get(last["request_id"])
+            query = bind_reply(first["quote"], last["quote"], rule) or query
+        for ref_id in refs:
+            claim = claims_by_id[ref_id]
+            if claim["kind"] == "fact":
+                if index is None:
+                    index = EvidenceIndex(evidence)
+                validate_event_fact(query, claim, index)
         criterion_ids.add(key)
         covered.update(reqs)
         covered_claims.update(refs)
@@ -323,21 +352,17 @@ def prepare(session: Record, proposal: Record, evidence: list[Record]) -> Record
         or (delivery["kind"] == "files" and bool(allowed)),
         "File delivery requires an explicit scope",
     )
-    releases = array(proposal["releases"], "input releases")
-    require(
-        [row.get("request_id") for row in releases] == ids,
-        "Input releases must match the complete request timeline",
-    )
     files = {}
     for row in releases:
-        fields(row, ("request_id", "files"))
         assets.validate(row["files"])
         require(
             not set(row["files"]) & set(files), "Later releases must not overwrite an earlier file"
         )
         files.update(row["files"])
     assets.validate(files)
-    validate_policy(interaction, ids, releases)
+    if not replay and "policy" in interaction:
+        interaction = clone(interaction)
+        interaction["policy"].setdefault("matching", "intent-v1")
     check_public([event["text"] for event in selected], files)
     evaluator = fields(proposal["evaluator"], ("id", "config"))
     text(evaluator["id"])
@@ -423,7 +448,7 @@ def checked_draft(draft: Record) -> Record:
         for key, row in body["sources"].items()
         if not key.startswith("event:")
     ]
-    replayed = prepare(source, proposal, evidence)["body"]
+    replayed = _prepare(source, proposal, evidence, replay=True)["body"]
     replayed["source_id"] = body["source_id"]
     require(replayed == body, "Draft structure, sources or request projection is inconsistent")
     return body

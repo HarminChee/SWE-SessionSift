@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from . import assets
 from .contracts import Record, array, clone, fields, integer, obj, require, text
 
@@ -10,11 +12,51 @@ def _phrase(value: str) -> str:
     return " ".join(value.casefold().split()).rstrip("?.!")
 
 
+# Normalize only a single, affirmative information request. Preserve object order,
+# qualifiers and identifiers. Never use token overlap to grant permissions.
+_REQUEST = re.compile(
+    r"^(?:please )?(?:(?:(?:can|could|would|will) you (?:please )?)?"
+    r"(?:provide|share|send|give|show|supply|tell|forward|fetch)(?: (?:me|us))?"
+    r"|(?:can|may|could) (?:i|we) (?:please )?(?:see|have|get|access|view)"
+    r"|would you mind (?:sharing|sending|showing|providing)(?: (?:me|us))?"
+    r"|what(?: is| are|'s)|which|i(?: need| would like)) "
+)
+_UNSAFE = re.compile(
+    r"\b(?:not|never|no|without|unless|except|instead|before|after|if|either|or|and|"
+    r"approve|approval|authorize|authorization|permission|allowed|grant|deny|refuse)\b|n't\b"
+)
+_OBJECT = re.compile(
+    r"\b(?:file|document|logs?|snapshot|id|identifier|status|trace|code|details|report|evidence|record|output|message|request)\b"
+)
+_ALIASES = {"identifier": "id", "subsequent": "next", "following": "next", "msg": "message"}
+
+
+def _intent(value: str) -> str | None:
+    phrase = _phrase(value)
+    if len(phrase) > 256 or _UNSAFE.search(phrase):
+        return None
+    phrase = re.sub(r",? please$", "", phrase)
+    phrase, count = _REQUEST.subn("", phrase, count=1)
+    if not count and not value.rstrip().endswith("?"):
+        return None
+    phrase = phrase.removeprefix("the ")
+    if not re.fullmatch(r"[\w.-]+(?: [\w.-]+)*", phrase) or not _OBJECT.search(phrase):
+        return None
+    # Opaque references and paths can be case sensitive. Leave those to aliases.
+    if re.search(r"[\d./_-]", phrase):
+        return None
+    normalized = " ".join(_ALIASES.get(word, word) for word in phrase.split())
+    return re.sub(r"^id of (?:the )?(message|request|trace)$", r"\1 id", normalized)
+
+
 def validate_policy(interaction: Record, ids: list[str], releases: list[Record]) -> None:
     if "policy" not in interaction:
         return
     require(interaction["mode"] == "multi_turn", "A release policy requires multiple turns")
-    policy = fields(interaction["policy"], ("max_turns", "transitions"), ("edit_after",))
+    policy = fields(interaction["policy"], ("max_turns", "transitions"), ("edit_after", "matching"))
+    require(
+        policy.get("matching", "literal") in ("literal", "intent-v1"), "Unknown request matcher"
+    )
     limit = integer(policy["max_turns"], "max_turns", 2)
     require(limit <= 128, "Policy turn limit exceeds 128")
     rules = obj(policy["transitions"])
@@ -54,9 +96,7 @@ def validate_policy(interaction: Record, ids: list[str], releases: list[Record])
         )
 
 
-def _matches(condition: Record, answer: str, observations: list[Record]) -> bool:
-    if "request" in condition and _phrase(condition["request"]) != _phrase(answer):
-        return False
+def _observed(condition: Record, observations: list[Record]) -> bool:
     if "signal" in condition and not any(
         row.get("kind") == "policy_signal" and row.get("name") == condition["signal"]
         for row in observations
@@ -123,6 +163,30 @@ class Dialogue:
             result["total_turns"] = self.turn + len(self.pending)
         return result
 
+    def _eligible(self, answer: str, observations: list[Record]) -> list[Record]:
+        rules = self.policy["transitions"]
+        literal = set()
+        inferred = set()
+        intent = _intent(answer) if self.policy.get("matching") == "intent-v1" else None
+        for event in self.pending:
+            key = event["id"]
+            rule = rules[key]
+            if not set(rule["after"]) <= set(self.released):
+                continue
+            for condition in rule["when"]:
+                if not _observed(condition, observations):
+                    continue
+                phrase = condition.get("request")
+                if phrase is None or _phrase(phrase) == _phrase(answer):
+                    literal.add(key)
+                elif intent and rule["effect"] == "inform" and _intent(phrase) == intent:
+                    inferred.add(key)
+        # Ambiguous paraphrases never release multiple stages. Explicit triggers
+        # retain priority and can intentionally release several replies at once.
+        matched = literal or (inferred if len(inferred) == 1 else set())
+        declined = {key for key in matched if rules[key]["effect"] == "decline"}
+        return [row for row in self.pending if row["id"] in (declined or matched)]
+
     def advance(self, answer: str, observations: list[Record], final: bool = False) -> Record:
         require(not self.closed, "Cannot advance a closed dialogue")
         require(
@@ -134,18 +198,7 @@ class Dialogue:
             return {}
         events = self.pending[:1]
         if self.policy:
-            rules = self.policy["transitions"]
-            events = [
-                row
-                for row in self.pending
-                if set(rules[row["id"]]["after"]) <= set(self.released)
-                and any(
-                    _matches(condition, answer, observations)
-                    for condition in rules[row["id"]]["when"]
-                )
-            ]
-            if any(rules[event["id"]]["effect"] == "decline" for event in events):
-                events = [event for event in events if rules[event["id"]]["effect"] == "decline"]
+            events = self._eligible(answer, observations)
             if not events:
                 self.messages.append(
                     {

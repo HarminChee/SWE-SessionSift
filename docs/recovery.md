@@ -33,16 +33,21 @@ ledger with exact quotes, user turns and proposed requirement types. A
 A `hold` includes the unresolved reason. The CLI writes the report and returns
 exit code 3 if any goal is on hold. Invalid inputs fail with code 2.
 
-The offline constructor groups human messages using intervening questions,
-explicit follow-up phrases and host policies. It splits requirements at line
-and sentence boundaries. Review splits, corrections and the proposed scope
-before accepting a task. The local language patterns target English.
+The offline constructor uses English follow-up cues, assistant questions
+and host policies to group requests. An explicit new task starts a new group.
+Quoted file contents retain internal punctuation. If a user answers “Which
+message ID?” with “43”, the criterion connects the original question and
+the clarification. A mandatory `correct` transition can replace an earlier
+ID of the same type. Earlier constraints remain separate checks. Both source
+quotes keep their original turns. Review ambiguous corrections before use.
 
-- **Analytical tasks.** Rank independent evidence lines by shared terms and
-  specificity. A unique match supplies a proposed factual claim with its exact
-  line citation. Missing or tied matches place the goal on hold. Term overlap
-  is a retrieval heuristic. Reviewers must check that the line supports the
-  claim and that the claim answers the question.
+- **Analytical tasks.** Match explicitly named paths and typed IDs before
+  ranking lines by shared terms. For message delivery, processing and job
+  outcomes, check the recorded state and flag conflicting reports. A unique
+  trace or correlation ID can link two observations. Both lines appear in the
+  claim's citations. A schedule alone cannot establish completion. Missing,
+  tied or conflicting matches put the goal on hold. Reviewers check that
+  the selected evidence answers the question.
 - **Modification tasks.** Explicit requests such as `Set PATH to exactly "VALUE".`
   generate equality checks. `Keep PATH unchanged.` uses the supplied baseline.
   For behavioral tasks, bind a reviewed test plan under `native[initial_id]`.
@@ -81,10 +86,19 @@ in the original session. Replace them with the corresponding event IDs.
 
 A new run exposes the first request. Each reply evaluates the eligible
 transitions against the preceding state. Entries in `when` are alternatives.
-Fields within an entry must all match. A request matches the full message,
+Fields within an entry must all match. Literal requests take priority,
 ignoring case, whitespace differences and trailing question marks, periods
-or exclamation marks. Add aliases for alternative wording. A trusted host
-can record `run.observe({"kind": "policy_signal", "name": "review_complete"})`.
+or exclamation marks.
+
+New policies default to `"matching": "intent-v1"`. For an `inform` transition,
+a limited set of English questions can match one unambiguous request.
+For example, “Could you share the next file?” matches “Next file?”.
+Prerequisites and host signals still apply. Approvals, refusals and
+corrections require explicit triggers. Set `"matching": "literal"` to use
+only the listed phrases. Older frozen policies without this field replay
+with literal matching.
+
+A trusted host can record `run.observe({"kind": "policy_signal", "name": "review_complete"})`.
 An `exit_code` condition matches an observed native command. Signals and exit
 codes apply only to the current turn. Candidate text cannot create host events.
 

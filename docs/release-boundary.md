@@ -26,7 +26,7 @@ The framework package contains the implementation and the Agent Skill. Microsoft
 
 ### Interaction
 
-The [conditional policy](recovery.md#conditional-release) matches approved request phrases, host observations and native exit codes. It records releases and enforces approval gates during replay. Existing sequential tasks advance after each reply. To reproduce a study, use its reviewed triggers, alternatives and stopping conditions.
+The [conditional policy](recovery.md#conditional-release) checks request phrases, host observations and native exit codes. Only information requests allow constrained paraphrases. It records releases and enforces approval gates during replay. Existing sequential tasks advance after each reply. To reproduce a study, use its reviewed triggers, alternatives and stopping conditions.
 
 ### Acceptance
 
