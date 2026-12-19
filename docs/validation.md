@@ -1,5 +1,7 @@
 # Validation
 
+[![Framework checks on main](https://github.com/HarminChee/SWE-SessionSift/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HarminChee/SWE-SessionSift/actions/workflows/ci.yml)
+
 ## Default suite
 
 Run these commands from a Git checkout. The test suite stays outside the installable package.
@@ -8,6 +10,7 @@ Run these commands from a Git checkout. The test suite stays outside the install
 python -m pip install -e ".[dev,mcp]"
 python -m unittest discover -s tests -v
 ruff check .
+ruff format --check .
 python -m build
 ```
 
@@ -59,9 +62,11 @@ Inspect archive membership for accidental study data, credentials, host paths
 or tests depending on a private workspace. Confirm `NOTICE` and the skill
 reference are packaged.
 
-The [source-only CI template](../examples/ci.github-actions.yml) is inactive.
-An authorized maintainer can install it as `.github/workflows/ci.yml` using a
-credential permitted to update workflows. Its matrix covers Windows/Linux,
-Python 3.10/3.13, wheel installation and a separate actual native Docker job.
-Do not call that template an executed CI result. CI itself is not proof of
-data-rights clearance or of the correctness of every possible task oracle.
+## GitHub checks
+
+The [workflow](../.github/workflows/ci.yml) runs on pull requests to
+`main`, pushes to `main` and manual dispatch. It checks Python 3.10 and 3.13
+on Linux and Windows. A separate Linux job runs Ruff, builds a wheel from
+the source distribution and tests the installed wheel with Python 3.12.
+It compares the installed skill with the checkout and pulls a Python image
+for the Docker tests. Only the image ID is passed to the test suite.

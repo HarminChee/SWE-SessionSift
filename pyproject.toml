@@ -35,7 +35,7 @@ packages = ["src/swe_sessionsift"]
 include = [
   "/src", "/examples", "/docs", "/.agents", "/.github",
   "/pyproject.toml", "/README.md", "/LICENSE", "/NOTICE",
-  "/AGENTS.md", "/.gitignore", "/.gitattributes", "/.editorconfig",
+  "/CONTRIBUTING.md", "/AGENTS.md", "/.gitignore", "/.gitattributes", "/.editorconfig",
 ]
 
 [tool.ruff]

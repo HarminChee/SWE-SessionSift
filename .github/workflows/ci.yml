@@ -2,41 +2,59 @@ name: Framework checks
 
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.13"]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e ".[dev,mcp]"
-      - run: ruff check .
       - run: python -m unittest discover -s tests -v
-      - run: python -m build
-      - run: python -m pip install --force-reinstall --no-deps dist/swe_sessionsift-0.4.0.dev1-py3-none-any.whl
-      - run: swe-sessionsift doctor
-      - run: swe-sessionsift contract
-      - run: swe-sessionsift install-skill --to .sessionsift/skills
 
   native:
+    name: Package and Docker
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: python -m pip install -e ".[mcp]"
+      - run: python -m pip install ".[dev,mcp]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m build
+      - name: Install the built wheel
+        run: python -m pip install --force-reinstall --no-deps dist/*.whl
+      - run: swe-sessionsift doctor
+      - run: swe-sessionsift contract
+      - run: swe-sessionsift install-skill --to .sessionsift/skills
+      - run: diff -r .agents/skills .sessionsift/skills
       - name: Resolve a local immutable test image
         run: |
           docker pull python:3.12-slim

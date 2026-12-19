@@ -3,9 +3,13 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.20146"><img src="docs/assets/research-paper.svg" width="304" alt="Microsoft Research · Read the SWE-SessionSift paper on arXiv"></a>
+</p>
+
+<p align="center">
   <a name="environment-engineering-for-coding-agents"></a>
   <strong>Turn real developer sessions into executable tasks for software agents.</strong><br>
-  <sub>Part 3 of Microsoft’s <strong>Environment Engineering for Coding Agents</strong> trilogy</sub>
+  <sub><strong>Environment Engineering for Coding&nbsp;Agents</strong>&nbsp;·&nbsp;Part&nbsp;3&nbsp;of&nbsp;3</sub>
 </p>
 
 <p align="center">
@@ -15,13 +19,12 @@
 </p>
 
 <p align="center">
-  <a href="#quickstart"><strong>Quickstart</strong></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="docs/quickstart.md">Build&nbsp;a&nbsp;case</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#agent-skill">Agent&nbsp;Skill</a>
-  &nbsp;&nbsp;
-  <a href="#mcp">MCP</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#siftbench">SiftBench</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#citation">Citation</a>
+  <strong><a href="#quickstart">Quickstart</a></strong>&nbsp;·&nbsp;<a href="docs/quickstart.md">Build&nbsp;a&nbsp;case</a>&nbsp;·&nbsp;<a href="#mcp">MCP</a>
+  &nbsp;&nbsp;&nbsp;<a href="#agent-skill">Agent&nbsp;Skill</a>&nbsp;·&nbsp;<a href="#siftbench">SiftBench</a>&nbsp;·&nbsp;<a href="#citation">Citation</a>
 </p>
 
 > [!NOTE]
-> Microsoft is reviewing the open-source portion of **SiftBench** for public release. We plan to share it here soon after approval.
+> Microsoft is reviewing the **SiftBench** cases built from open-source sessions. We plan to release them here after approval.
 
 <p align="center">
   <a href="docs/assets/pipeline.png"><img src="docs/assets/pipeline.png" width="100%" alt="Figure 2 from the paper. Recover the developer’s intent, build a case with evidence and checks, then evaluate the agent against the frozen case."></a>
@@ -139,11 +142,11 @@ The paired comparison holds the task and information fixed and varies when the a
 | [Protocol](docs/protocol.md) | Look up record fields, controls, evaluator choices and exit codes. |
 | [Python integrations](docs/extensions.md) | Write a source adapter, candidate harness or evaluator. |
 | [Agent setup](docs/agents.md) | Install the skill and connect separate curator and candidate clients. |
-| [Validation](docs/validation.md) | Run the test suite, Docker checks and package builds. |
+| [Validation](docs/validation.md) | Run tests and Docker checks, build a wheel or [view the latest CI runs](https://github.com/HarminChee/SWE-SessionSift/actions/workflows/ci.yml). |
 
 ## <img src="docs/assets/icons/cite.svg" width="32" alt="">Citation
 
-**SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks**<br>Haomin Qi, Xingliang Wang, Siyu Chen, Xin Zhang, Yu Kang, Pengfei Gao, Qingwei Lin and Saravan Rajmohan<br>Accepted at the 2027 International Conference on Software Engineering (ICSE).
+**[SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks](https://arxiv.org/abs/2612.20146)**<br>Haomin Qi, Xingliang Wang, Siyu Chen, Xin Zhang, Yu Kang, Pengfei Gao, Qingwei Lin and Saravan Rajmohan<br>Microsoft Research<br>Accepted at the 2027 International Conference on Software Engineering (ICSE).
 
 <details>
 <summary><strong>Copy BibTeX</strong></summary>
@@ -155,6 +158,7 @@ The paired comparison holds the task and information fixed and varies when the a
                Kang, Yu and Gao, Pengfei and Lin, Qingwei and Rajmohan, Saravan},
   booktitle = {International Conference on Software Engineering (ICSE)},
   year      = {2027},
+  url       = {https://arxiv.org/abs/2612.20146},
   note      = {Accepted}
 }
 ```
@@ -164,5 +168,5 @@ The paired comparison holds the task and information fixed and varies when the a
 ---
 
 <p align="center">
-  <a href="#quickstart">Quickstart</a> &nbsp; · &nbsp; <a href="LICENSE">MIT License</a> &nbsp; · &nbsp; <a href="NOTICE">Attribution</a>
+  <a href="#quickstart">Quickstart</a> &nbsp; · &nbsp; <a href="CONTRIBUTING.md">Contributing</a> &nbsp; · &nbsp; <a href="LICENSE">MIT License</a> &nbsp; · &nbsp; <a href="NOTICE">Attribution</a>
 </p>

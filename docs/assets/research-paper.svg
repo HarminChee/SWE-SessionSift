@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="40" viewBox="0 0 304 40" role="img" aria-labelledby="title">
+  <title id="title">Microsoft Research · Read the SWE-SessionSift paper on arXiv</title>
+  <style>
+    svg { --bg: #fff; --edge: #cbd5df; --ink: #1f2328; --tint: #f0f6ff; --link: #095bb9 }
+    text { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-weight: 600 }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #161b22; --edge: #424d5c; --ink: #f0f6fc; --tint: #152942; --link: #8cc8ff }
+    }
+  </style>
+  <rect x=".5" y=".5" width="303" height="39" rx="8" fill="var(--bg)"/>
+  <path d="M202 1h94a7 7 0 0 1 7 7v24a7 7 0 0 1-7 7h-94Z" fill="var(--tint)"/>
+  <g transform="translate(13 10)">
+    <rect width="9.5" height="9.5" fill="#f25022"/>
+    <rect x="10.5" width="9.5" height="9.5" fill="#7fba00"/>
+    <rect y="10.5" width="9.5" height="9.5" fill="#00a4ef"/>
+    <rect x="10.5" y="10.5" width="9.5" height="9.5" fill="#ffb900"/>
+  </g>
+  <text x="42" y="25.4" font-size="16" letter-spacing="-.25" fill="var(--ink)">Microsoft Research</text>
+  <g stroke="var(--link)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M216 12.5h7l4.5 4.5v10.5H216z M223 12.5V17h4.5 M219 20.5h5.5 M219 24h4"/>
+    <path d="M280 24l8-8m-7 0h7v7"/>
+  </g>
+  <text x="235" y="25" font-size="14" fill="var(--link)">Paper</text>
+  <g fill="none" stroke="var(--edge)">
+    <rect x=".5" y=".5" width="303" height="39" rx="8"/>
+    <path d="M201.5 1v38"/>
+  </g>
+</svg>
