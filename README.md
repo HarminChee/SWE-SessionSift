@@ -1,30 +1,37 @@
 <p align="center">
-  <a href="#quickstart"><img width="100%" src="docs/assets/sessionsift-terminal.svg" alt="SWE-SessionSift"></a>
+  <a href="#quickstart"><img src="docs/assets/sessionsift-wordmark.svg" width="508" alt="SWE-SessionSift"></a>
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.20146"><img src="docs/assets/research-paper.svg" width="304" alt="Microsoft Research · Read the SWE-SessionSift paper on arXiv"></a>
+  <em>Turn real developer sessions into executable tasks for evaluating software agents.</em><br>
+  Work by <img src="docs/assets/microsoft.svg" width="15" alt=""> <strong>Microsoft</strong>
+</p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.20146"><img width="156" alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2612.20146-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white&amp;labelColor=252F40"></a>
+  <a href="LICENSE"><img width="107" alt="MIT License" src="https://img.shields.io/badge/license-MIT-167D71?style=for-the-badge&amp;labelColor=252F40"></a>
+  <a href="#quickstart"><img width="131" alt="Python 3.10 or later" src="https://img.shields.io/badge/python-3.10%2B-316FA2?style=for-the-badge&amp;logo=python&amp;logoColor=white&amp;labelColor=252F40"></a>
+  <a href="https://github.com/HarminChee/SWE-SessionSift/actions/workflows/ci.yml"><img width="119" alt="Framework checks on main" src="https://img.shields.io/github/actions/workflow/status/HarminChee/SWE-SessionSift/ci.yml?branch=main&amp;label=CI&amp;style=for-the-badge&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=252F40"></a>
+</p>
+
+<p align="center">
+  <a href="#quickstart"><strong>Quickstart</strong></a> ·
+  <a href="#agent-skill">Agent&nbsp;Skill</a> ·
+  <a href="#mcp">MCP</a> ·
+  <a href="#documentation">Docs</a> ·
+  <a href="#citation">Cite</a>
 </p>
 
 <p align="center">
   <a name="environment-engineering-for-coding-agents"></a>
-  <strong>Turn real developer sessions into executable tasks for software agents.</strong><br>
-  <sub><strong>Environment Engineering for Coding&nbsp;Agents</strong>&nbsp;·&nbsp;Part&nbsp;3&nbsp;of&nbsp;3</sub>
+  <strong>Environment Engineering for Coding&nbsp;Agents</strong> <sub>·&nbsp;Part&nbsp;3&nbsp;of&nbsp;3</sub>
 </p>
 
 <p align="center">
   <a href="https://github.com/microsoft/RepoLaunch/tree/main"><img width="32%" src="docs/assets/trilogy/repolaunch.svg" alt="Part 1 · RepoLaunch. Set up dependencies, build the project, and run its tests."></a>
   <a href="https://github.com/microsoft/RepoLaunch/tree/change2task"><img width="32%" src="docs/assets/trilogy/change2task.svg" alt="Part 2 · Change2Task. Turn merged pull requests into executable tasks with patches."></a>
-  <a href="#siftbench"><img width="32%" src="docs/assets/trilogy/swe-sessionsift.svg" alt="Part 3 · SWE-SessionSift · You are here. Build tasks from real developer sessions and study agent behavior on SiftBench."></a>
+  <a href="#recover-tasks-from-a-session"><img width="32%" src="docs/assets/trilogy/swe-sessionsift.svg" alt="Part 3 · SWE-SessionSift. Build tasks from real sessions and study agent performance."></a>
 </p>
-
-<p align="center">
-  <strong><a href="#quickstart">Quickstart</a></strong>&nbsp;·&nbsp;<a href="docs/quickstart.md">Build&nbsp;a&nbsp;case</a>&nbsp;·&nbsp;<a href="#mcp">MCP</a>
-  &nbsp;&nbsp;&nbsp;<a href="#agent-skill">Agent&nbsp;Skill</a>&nbsp;·&nbsp;<a href="#siftbench">SiftBench</a>&nbsp;·&nbsp;<a href="#citation">Citation</a>
-</p>
-
-> [!NOTE]
-> Microsoft is reviewing the **SiftBench** cases built from open-source sessions. We plan to release them here after approval.
 
 <p align="center">
   <a href="docs/assets/pipeline.png"><img src="docs/assets/pipeline.png" width="100%" alt="Figure 2 from the paper. Recover the developer’s intent, build a case with evidence and checks, then evaluate the agent against the frozen case."></a>
@@ -117,23 +124,6 @@ The server waits for a client on standard input. To have your client start it, u
 
 Use a fresh, isolated client for the candidate. Keep the case file, private evidence and scoring tools on the host. [Configure the two roles →](docs/agents.md)
 
-## <img src="docs/assets/icons/siftbench.svg" width="32" alt="">SiftBench
-
-<p align="center">
-  <img src="docs/assets/siftbench.svg" width="100%" alt="SiftBench study · 12,660 developer sessions · 6,713 execution-ready cases · 10 task categories">
-</p>
-
-The study includes **5,526** cases from open source sessions and **1,187** from Microsoft product sessions.
-
-| Study result | Open source | Internal product |
-| :--- | ---: | ---: |
-| Analytical task completion | 72.9% | 56.0% |
-| Change in completion with staged information on paired tasks | −5.5 pp | −11.9 pp |
-
-The paired comparison holds the task and information fixed and varies when the agent receives it. Differences are in percentage points (pp).
-
-**Data availability.** The planned release covers only cases built from open-source sessions. Microsoft internal sessions and cases will remain private. [Study and release scope](docs/release-boundary.md)
-
 ## <img src="docs/assets/icons/docs.svg" width="32" alt="">Documentation
 
 | Guide | Use it to |
@@ -146,20 +136,22 @@ The paired comparison holds the task and information fixed and varies when the a
 
 ## <img src="docs/assets/icons/cite.svg" width="32" alt="">Citation
 
-**[SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks](https://arxiv.org/abs/2612.20146)**<br>Haomin Qi, Xingliang Wang, Siyu Chen, Xin Zhang, Yu Kang, Pengfei Gao, Qingwei Lin and Saravan Rajmohan<br>Microsoft Research<br>Accepted at the 2027 International Conference on Software Engineering (ICSE).
+**[SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks](https://arxiv.org/abs/2612.20146)**<br>
+Haomin Qi, Xingliang Wang, Siyu Chen, Xin Zhang, Yu Kang, Pengfei Gao, Qingwei Lin and Saravan Rajmohan<br>
+*arXiv:2612.20146 · 2026*
 
 <details>
 <summary><strong>Copy BibTeX</strong></summary>
 
 ```bibtex
-@inproceedings{qi2027swesessionsift,
-  title     = {{SWE-SessionSift}: Sifting Real Developer Session into Software Agent Tasks},
-  author    = {Qi, Haomin and Wang, Xingliang and Chen, Siyu and Zhang, Xin and
-               Kang, Yu and Gao, Pengfei and Lin, Qingwei and Rajmohan, Saravan},
-  booktitle = {International Conference on Software Engineering (ICSE)},
-  year      = {2027},
-  url       = {https://arxiv.org/abs/2612.20146},
-  note      = {Accepted}
+@misc{qi2026swesessionsiftsiftingrealdeveloper,
+  title={SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks},
+  author={Haomin Qi and Xingliang Wang and Siyu Chen and Xin Zhang and Yu Kang and Pengfei Gao and Qingwei Lin and Saravan Rajmohan},
+  year={2026},
+  eprint={2612.20146},
+  archivePrefix={arXiv},
+  primaryClass={cs.SE},
+  url={https://arxiv.org/abs/2612.20146},
 }
 ```
 

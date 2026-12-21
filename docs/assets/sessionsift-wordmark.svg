@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 804 114" role="img" aria-labelledby="title">
+  <title id="title">SWE-SessionSift</title>
+  <style>
+    .type { stroke: #182434 }
+    .track { stroke: #0969da }
+    .head { stroke: #008477 }
+    @media (prefers-color-scheme: dark) {
+      .type { stroke: #e6edf3 }
+      .track { stroke: #58a6ff }
+      .head { stroke: #39d5bc }
+    }
+  </style>
+  <g class="type" fill="none" stroke-width="12" stroke-linejoin="round">
+    <!-- SWE- -->
+    <path d="M58 35Q58 17 39 17H31Q13 17 13 33Q13 46 29 48L42 50Q59 52 59 66Q59 82 40 82H31Q12 82 12 64"/>
+    <path d="M74 12L85 81H93L109 36L125 81H133L144 12"/>
+    <path d="M206 18H162V81H207M162 49H201"/>
+    <path d="M219 55H251" stroke-width="10"/>
+    <!-- Session -->
+    <path d="M313 35Q313 17 294 17H286Q268 17 268 33Q268 46 284 48L297 50Q314 52 314 66Q314 82 295 82H286Q267 82 267 64"/>
+    <path d="M369 70Q368 82 351 82H348Q330 82 330 63V54Q330 35 349 35H351Q370 35 370 54V58H330"/>
+    <path d="M424 49Q424 35 408 35H402Q387 35 387 46Q387 55 399 57L411 59Q425 61 425 70Q425 82 409 82H403Q386 82 386 68"/>
+    <path d="M479 49Q479 35 463 35H457Q442 35 442 46Q442 55 454 57L466 59Q480 61 480 70Q480 82 464 82H458Q441 82 441 68"/>
+    <path d="M498 11V23M498 31V87"/>
+    <path d="M535 35H537Q557 35 557 55V62Q557 82 537 82H535Q515 82 515 62V55Q515 35 535 35Z"/>
+    <path d="M574 30V87M574 60Q574 35 595 35Q612 35 612 54V87"/>
+    <!-- ift -->
+    <path d="M701 11V23M701 31V87"/>
+    <path d="M730 87V31Q730 17 745 17H752M716 42H750"/>
+    <path d="M768 18V67Q768 82 783 82H792M755 41H792"/>
+  </g>
+  <!-- The S traces a developer session from the request to a checked task. -->
+  <g fill="none" stroke-width="10">
+    <path class="track" d="M678 26Q675 17 661 17H650Q632 17 632 33Q632 46 648 48L662 50Q680 52 680 66Q680 82 661 82H650Q637 82 634 73"/>
+    <circle class="track" cx="679" cy="34" r="7" stroke-width="6"/>
+    <circle class="head" cx="633" cy="65" r="7" stroke-width="6"/>
+  </g>
+</svg>

@@ -2,16 +2,16 @@
   <title id="title">Part 3 · SWE-SessionSift · You are here</title>
   <desc id="desc">Build tasks from real sessions and study agent performance.</desc>
   <style>
-    svg { --bg: #fff3e7; --edge: #dc5718; --ink: #ae3c0a; --mid: #ffad68; --soft: #fff9ec }
+    svg { --bg: #edf6ff; --edge: #0969da; --ink: #095db8; --mid: #a5d4ff; --soft: #fff; --check: #008477 }
     text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: 700 }
     .part { font-size: 15px; letter-spacing: 1.2px; fill: var(--ink) }
     .name, .copy { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
-    .name { font-size: 25px; letter-spacing: -.7px; fill: #20221f }
+    .name { font-size: 25px; letter-spacing: -.7px; fill: #182434 }
     .copy { font-size: 16.5px; font-weight: 400; fill: #41484e }
     .compact { display: none }
     @media (prefers-color-scheme: dark) {
-      svg { --bg: #301e16; --edge: #ff8848; --ink: #ff9759; --mid: #903c17; --soft: #391f15 }
-      .name { fill: #faf7f1 }
+      svg { --bg: #11263d; --edge: #58a6ff; --ink: #7abaff; --mid: #1e507d; --soft: #102e4a; --check: #39d5bc }
+      .name { fill: #e6edf3 }
       .copy { fill: #d7dce2 }
     }
     @media (max-width: 209px) {
@@ -28,7 +28,7 @@
   <g class="symbol" transform="translate(24 17)" stroke="var(--ink)" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
     <path fill="var(--mid)" d="M15 3h28l3 3v20l-3 3h-1v9l-10-9H15l-3-3V6Z"/>
     <path fill="var(--soft)" d="M5 13h27l3 3v19l-3 3H18L8 46v-8H5l-3-3V16Z"/>
-    <path stroke-width="3.5" d="m11 25 5 5 10-10" fill="none"/>
+    <path stroke="var(--check)" stroke-width="3.5" d="m11 25 5 5 10-10" fill="none"/>
   </g>
   <g class="wide">
     <text class="part" x="84" y="47">PART 03</text>
